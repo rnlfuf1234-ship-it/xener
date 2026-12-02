@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>XENER 모바일</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0D9488;--pdark:#0F766E;--deep:#0B3B36;--mint:#5EEAD4;--light:#CCFBF1;--ink:#17221F;--sub:#6B7A76;--faint:#9AA8A4;--line:#ECEFEA;--ivory:#F6F7F4;--danger:#DC2626;--dangerBg:#FDECEC;--amber:#B45309;--amberBg:#FFF7E6;--blue:#2563EB;--blueBg:#E8F2FE;--green:#059669;--greenBg:#ECFDF5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans KR',sans-serif;background:#DDE2DF;display:flex;justify-content:center}
+#ph{width:100%;max-width:420px;min-height:100vh;background:var(--ivory);position:relative;padding-bottom:96px}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.hidden{display:none!important}
+.status{font-size:14px;font-weight:700;padding:14px 22px 0}
+h1{font-size:21px;font-weight:900;padding:10px 20px 2px}
+.subt{font-size:11.5px;color:var(--sub);padding:0 20px 14px}
+.bell{position:absolute;right:20px;top:46px;width:38px;height:38px;border-radius:19px;background:#fff;box-shadow:0 4px 12px rgba(26,38,34,.1);display:flex;align-items:center;justify-content:center;font-size:15px}
+.bell::after{content:"";position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:5px;background:var(--danger)}
+.card{background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(26,38,34,.07);margin:0 20px 12px;padding:16px}
+/* 히어로 */
+.hero{margin:0 20px 16px;border-radius:20px;height:192px;position:relative;overflow:hidden;color:#fff;background:#204B44}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,18,.12) 18%,rgba(4,25,22,.82) 100%)}
+.hero .chip{position:absolute;left:14px;top:14px;background:rgba(9,18,16,.82);border-radius:11px;padding:4px 11px;font-size:10px;font-weight:700}
+.hero .dots{position:absolute;right:16px;top:78px;display:flex;gap:6px}
+.hero .dots i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
+.hero .dots i.on{width:6px;height:6px;background:#fff}
+.hero .tt{position:absolute;left:16px;bottom:62px;font-size:16.5px;font-weight:900;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.hero .ss{position:absolute;left:16px;bottom:42px;font-size:11px;color:#D7E5E1}
+.hero .bt{position:absolute;left:16px;right:16px;bottom:10px;display:flex;gap:8px}
+.hero .bt button{border-radius:10px;padding:9px 0;font-size:11.5px;font-weight:700;flex:1}
+.hero .bt .o{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;flex:0 0 96px}
+.hero .bt .p{background:var(--primary);color:#fff}
+/* 타일 */
+.tiles{display:flex;justify-content:space-between;padding:0 24px 6px}
+.tile{text-align:center;width:72px}
+.tile .im{width:64px;height:64px;border-radius:20px;margin:0 auto 7px;box-shadow:0 5px 12px rgba(26,38,34,.12);overflow:hidden;background:#fff}
+.tile .im img{width:100%;height:100%;object-fit:cover}
+.tile span{font-size:11px;font-weight:500;color:var(--ink)}
+/* 성과 배너 */
+.ban{margin:14px 20px 14px;border-radius:18px;padding:16px;color:#fff;background:linear-gradient(100deg,#115E59,#0B3B36);position:relative;overflow:hidden}
+.ban .pg{display:inline-block;background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:9.5px;font-weight:700;color:var(--mint);margin-bottom:6px}
+.ban .v{font-size:17px;font-weight:900}
+.ban .v b{font-size:24px;color:var(--mint)}
+.ban .s{font-size:10.5px;color:#9DBDB8;margin-top:4px}
+.ban .obj{position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(-6deg);width:86px;height:86px;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.ban .obj img{width:100%;height:100%;object-fit:cover}
+/* 스탯 */
+.stat{display:flex}
+.stat>div{flex:1;border-left:1px solid var(--line);padding-left:14px}
+.stat>div:first-child{border:none;padding-left:0}
+.stat b{display:block;font-size:19px;font-weight:900}
+.stat span{font-size:10px;color:var(--sub)}
+.chv{position:absolute;right:16px;top:14px;color:var(--faint);font-weight:700;font-size:16px}
+/* 알림 리스트 */
+.nrow{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;font-weight:500}
+.nrow:last-child{border:none}
+.nrow .tm{margin-left:auto;font-size:10px;color:var(--faint);font-weight:400}
+.dot{display:inline-block;width:8px;height:8px;border-radius:4px;flex:none;position:relative;top:0}
+/* 바텀 네비 */
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;border-top:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;padding:10px 12px 8px;z-index:10;box-shadow:0 -6px 20px rgba(26,38,34,.06)}
+#nav button{flex:1;text-align:center;font-size:10px;color:var(--faint);font-weight:500}
+#nav button i{display:block;width:22px;height:22px;border:1.7px solid #C7CEC9;border-radius:7px;margin:0 auto 4px}
+#nav button.on{color:var(--pdark);font-weight:700}
+#nav button.on i{background:var(--primary);border-color:var(--primary)}
+.hbar{width:118px;height:5px;border-radius:3px;background:var(--ink);margin:6px auto 2px}
+/* 검수 카드 화면 */
+.back{font-size:22px;font-weight:700;color:var(--ink);vertical-align:-2px;margin-right:6px}
+.hd2{display:flex;align-items:center;padding:8px 20px 0}
+.hd2 h1{padding:0;font-size:20px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:10px;font-weight:700}
+.sub2{font-size:10.5px;color:var(--faint);padding:2px 20px 12px 48px}
+.prow{display:flex;align-items:center;gap:11px}
+.av{width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.prow b{font-size:14px;display:block}
+.prow .s2{font-size:10px;color:var(--sub)}
+.bub{padding:2px}
+.bub .o{font-size:13px;line-height:1.6}
+.bub .k{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:var(--sub);font-size:11px}
+.warnline{margin:0 20px 12px;background:var(--dangerBg);color:#991B1B;border-radius:11px;padding:9px 13px;font-size:10.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.draft{background:var(--amberBg);border-radius:16px;margin:0 20px 12px;padding:14px}
+.draft .t{display:inline-block;background:#FDE68A;color:#92400E;font-size:9.5px;font-weight:700;border-radius:9px;padding:2px 9px;margin-bottom:7px}
+.draft .b{font-size:12px;line-height:1.7}
+.draft .f{font-size:10px;color:var(--amber);font-weight:500;margin-top:7px}
+.simc{margin:0 20px 14px;padding:13px 15px}
+.simc b{display:block;font-size:10.5px;color:var(--pdark);margin-bottom:4px}
+.simc span{font-size:11px;color:var(--sub);line-height:1.6}
+.bigbtn{display:block;width:calc(100% - 40px);margin:0 20px 10px;background:var(--primary);color:#fff;border-radius:15px;padding:13px;font-size:14px;font-weight:700;text-align:center;box-shadow:0 10px 24px -6px rgba(13,148,136,.45);position:relative;overflow:hidden;transition:transform .1s}
+.bigbtn small{display:block;font-size:9px;color:#BDF0E7;font-weight:400;margin-top:2px}
+.bigbtn .prog{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22)}
+.bigbtn.holding{transform:scale(.97)}
+.subbtns{display:flex;gap:9px;padding:0 20px 12px}
+.subbtns button{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:11.5px;font-weight:700;color:var(--sub);box-shadow:0 2px 8px rgba(26,38,34,.05)}
+.subbtns button.t{color:var(--pdark)}
+.nextc{display:flex;align-items:center;margin:0 20px;padding:13px 15px;font-size:11.5px;font-weight:500;color:var(--sub)}
+.splash{position:fixed;inset:0;z-index:200;background:linear-gradient(170deg,#0F766E,#07332E);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;animation:spfade .4s .8s forwards}
+@keyframes spfade{to{opacity:0;visibility:hidden}}
+.splash .mk{width:72px;height:72px;border-radius:21px;background:#fff;color:var(--pdark);font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.splash b{font-size:25px;font-weight:900;letter-spacing:1px}
+.splash span{font-size:11.5px;color:#9DBDB8;margin-top:6px}
+.sheetw{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:120}
+.sheet{width:100%;max-width:420px;background:#fff;border-radius:22px 22px 0 0;padding:12px 20px 30px}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#D8DEDA;margin:0 auto 14px}
+.sheet h3{font-size:16px;font-weight:900;margin-bottom:12px}
+.sheet label{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:var(--ivory);margin-bottom:8px;font-size:13px;font-weight:500}
+.sheet label.on{background:var(--light);outline:1.5px solid var(--primary);font-weight:700;color:var(--pdark)}
+.sheet .note{font-size:10px;color:var(--faint);margin:6px 2px 12px}
+.sheet .go{display:block;width:100%;background:var(--primary);color:#fff;border-radius:13px;padding:14px;font-size:13px;font-weight:700;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:106px;background:var(--deep);color:#fff;border-radius:12px;padding:10px 16px;font-size:11.5px;z-index:99;width:max-content;max-width:88vw}
+.toast.red{background:#7F1D1D;color:#FECACA}
+.rowi{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowi:last-child{border:none}
+.rowi b{font-size:13px;display:block}
+.rowi .s2{font-size:10.5px;color:var(--sub)}
+.rowi .r{margin-left:auto;text-align:right;font-size:10px;font-weight:700}
+.chips{display:flex;gap:6px;padding:0 20px 12px;flex-wrap:wrap}
+.chips span{border-radius:13px;padding:5px 11px;font-size:10px;font-weight:700;background:#ECEFEA;color:var(--sub)}
+.chips span.on{background:var(--pdark);color:#fff}
+.aibub{background:#0E4740;color:#F4FAF8;border-radius:14px;border-top-right-radius:4px;padding:10px 12px;font-size:11.5px;line-height:1.6;margin:0 0 10px 44px}
+.aibub .t{display:inline-block;background:var(--primary);border-radius:8px;font-size:8.5px;font-weight:700;padding:1px 7px;margin-bottom:4px}
+.aibub .b2{display:block;font-size:9px;color:var(--mint);margin-top:4px}
+.pbub{background:#fff;border-radius:14px;border-top-left-radius:4px;padding:10px 12px;font-size:12px;line-height:1.6;box-shadow:0 2px 8px rgba(26,38,34,.07);margin:0 44px 10px 0}
+.pbub .k{border-top:1px solid var(--line);margin-top:5px;padding-top:5px;color:var(--sub);font-size:10.5px}
+</style>
+</head>
+<body>
+<div id="ph"></div>
+<div id="nav">
+ <button data-v="home" onclick="go('home')"><i></i>홈</button>
+ <button data-v="rev" onclick="go('rev')"><i></i>검수</button>
+ <button data-v="book" onclick="go('book')"><i></i>예약</button>
+ <button data-v="noti" onclick="go('noti')"><i></i>알림</button>
+ <button data-v="me" onclick="go('me')"><i></i>프로필</button>
+</div>
+<script>
+/* XENER 모바일 — 피그마 D-08 확정 시안(v0.5) 그대로. 웹 콘솔과 localStorage 공유 */
+const LS='xener_demo_v1';
+let S=null,view='home',selRev=null,selConv=null,toastT=null,holdT=null;
+function load(){try{const r=localStorage.getItem(LS);if(r){S=JSON.parse(r);return true;}}catch(e){}
+ document.getElementById('ph').innerHTML='<div style="padding:70px 30px;text-align:center;font-size:13px;color:#6B7A76">먼저 웹 콘솔(index.html)을 한 번 열어 데이터를 만들어 주세요.<br><br><a href="index.html" style="color:#0F766E;font-weight:700">웹 콘솔 열기 →</a></div>';return false;}
+function save(){localStorage.setItem(LS,JSON.stringify(S));}
+function cust(id){return S.customers.find(c=>c.id===id)||{id,nm:'(확인 필요 고객)',mask:'-',ctr:'-',lang:'-',ch:'-',chc:'#94A3B8',av:'?',avb:'#E2E8F0',avc:'#475569',phone:'-',tags:[],tl:[]};}
+function reviews(){return S.convs.filter(c=>c.st==='review').sort((a,b)=>(a.slaStart||0)-(b.slaStart||0));}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function toast(m,c){clearTimeout(toastT);let t=document.querySelector('.toast');if(t)t.remove();t=document.createElement('div');t.className='toast '+(c||'');t.textContent=m;document.body.appendChild(t);toastT=setTimeout(()=>t.remove(),3000);}
+function go(v){view=v;selRev=null;selConv=null;render();}
+function slaTxt(c){const left=30*60000-(Date.now()-(c.slaStart||Date.now()));const mm=Math.floor(Math.abs(left)/60000);return left<0?['SLA 초과 +'+mm+'분','#991B1B']:['SLA '+mm+'분 남음',mm<10?'#991B1B':'#B45309'];}
+function render(){
+ if(!load())return;
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(view==='inbox'&&b.dataset.v==='home')||(view==='perf'&&b.dataset.v==='home')));
+ const p=document.getElementById('ph');
+ p.innerHTML=({home:vHome,rev:()=>selRev?vRevCard():vRevList(),book:vBook,noti:vNoti,me:vMe,inbox:()=>selConv?vChat():vInbox(),perf:vPerf})[view]();
+}
+/* ===== 홈 (D-08 확정 시안) ===== */
+function vHome(){
+ const rq=reviews();
+ return `<div class="status">9:41</div><div class="bell">🔔</div>
+ <h1>안녕하세요, 김코디님</h1><div class="subt">오늘도 24시간, AI가 먼저 응대하고 있어요</div>
+ <div class="hero"><img src="assets/hero.png" alt=""><div class="ov"></div>
+  <span class="chip">야간 당번 D-DAY</span>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+  <div class="tt">오늘 밤, 검수는 김코디님 담당</div>
+  <div class="ss">22:00–08:00 · 위험 상담 알림이 이 폰으로 와요</div>
+  <div class="bt"><button class="o" onclick="go('me')">당번 안내</button><button class="p" onclick="go('rev')">검수함 열기 · 대기 ${rq.length}건</button></div></div>
+ <div class="tiles">
+  <div class="tile" onclick="go('rev')"><div class="im"><img src="assets/shield.png"></div><span>검수함</span></div>
+  <div class="tile" onclick="go('book')"><div class="im"><img src="assets/cal.png"></div><span>예약 확인</span></div>
+  <div class="tile" onclick="view='inbox';render()"><div class="im"><img src="assets/chat.png"></div><span>상담 보기</span></div>
+  <div class="tile" onclick="view='perf';render()"><div class="im"><img src="assets/chart.png"></div><span>주간 성과</span></div>
+ </div>
+ <div class="ban" onclick="view='perf';render()"><span class="pg">1/3</span>
+  <div class="v">이번 주 자동화 <b>82%</b> 달성</div>
+  <div class="s">목표 80%를 넘었어요 · 자세히 보기</div>
+  <div class="obj"><img src="assets/chart.png"></div></div>
+ <div class="card" style="position:relative" onclick="view='perf';render()"><span class="chv">›</span>
+  <div style="font-size:12.5px;font-weight:700;margin-bottom:12px">11월 나의 상담</div>
+  <div class="stat"><div><b>${S.cnt.auto}</b><span>처리 건</span></div><div><b>3.8초</b><span>평균 응답</span></div><div><b>31%</b><span>예약 전환</span></div><div><b>${S.cnt.done+28}</b><span>검수 처리</span></div></div></div>
+ <div class="card" style="padding:6px 16px">
+  ${rq.length?`<div class="nrow" onclick="view='rev';selRev='${rq[0].id}';render()"><span class="dot" style="background:var(--danger)"></span>${cust(rq[0].cust).nm} · ${rq[0].risk} 문의 검수 대기<span class="tm">18분 전</span></div>`:''}
+  <div class="nrow" onclick="go('book')"><span class="dot" style="background:var(--pdark)"></span>A클리닉 회신 — Chen Wei 예약 확정 가능<span class="tm">1시간 전</span></div>
+ </div>
+ <div class="hbar"></div>`;
+}
+/* ===== 검수 목록 ===== */
+function vRevList(){
+ const q=reviews();
+ return `<div class="status">22:41</div>
+ <div class="hd2"><h1>검수</h1><span class="pill" style="background:var(--light);color:var(--pdark);margin-left:10px">야간 당번 · 나</span>
+ <span style="margin-left:auto;font-size:10px;color:var(--faint)">위험도 → SLA 순</span></div>
+ <div class="subt">오늘 처리 완료 ${S.cnt.done}건 · 웹과 동일 규칙</div>
+ ${q.length?q.map(c=>{const u=cust(c.cust);const sl=slaTxt(c);
+  return `<div class="card" onclick="selRev='${c.id}';render()"><div class="prow">
+   <div class="av" style="background:${u.avb};color:${u.avc}">${u.av}</div>
+   <div><b>${u.nm}</b><span class="s2">${u.ch} · ${c.risk}</span></div>
+   <span style="margin-left:auto;font-size:10.5px;font-weight:700;color:${sl[1]}">⏱ ${sl[0].replace('SLA ','')}</span></div></div>`;}).join('')
+ :`<div class="card" style="text-align:center;padding:34px"><div style="font-size:30px;margin-bottom:8px">✅</div><b style="font-size:13.5px">처리할 상담이 없습니다</b><div style="font-size:11px;color:var(--sub);margin-top:4px">오늘 처리 완료 ${S.cnt.done}건</div></div>`}
+ <div class="ban"><div class="v" style="font-size:14px">이번 주 검수 <b style="font-size:19px">${S.cnt.done+28}건</b> · 평균 9분</div><div class="s">SLA 준수 95%</div><div class="obj"><img src="assets/shield.png"></div></div>
+ <div class="hbar"></div>`;
+}
+/* ===== 검수 카드 (D-08 확정 시안) ===== */
+function vRevCard(){
+ const q=reviews();const c=S.convs.find(x=>x.id===selRev);
+ if(!c||c.st!=='review'){selRev=null;return vRevList();}
+ const u=cust(c.cust);const m=[...c.msgs].reverse().find(x=>x.w==='p');
+ const sl=slaTxt(c);const idx=q.findIndex(x=>x.id===c.id)+1;const nxt=q.find(x=>x.id!==c.id);
+ return `<div class="status">22:41</div>
+ <div class="hd2"><span class="back" onclick="selRev=null;render()">‹</span><h1>검수</h1>
+  <span class="pill" style="background:var(--dangerBg);color:${sl[1]};margin-left:auto">${sl[0]}</span></div>
+ <div class="sub2">${idx} / ${q.length}건 처리 중</div>
+ <div class="card"><div class="prow">
+  <div class="av" style="background:${u.avb};color:${u.avc}">${u.av}</div>
+  <div><b>${u.nm}</b><span class="s2">${u.ch} · ${u.lang} · 11/20 A클리닉 방문</span></div>
+  <span class="pill" style="background:var(--dangerBg);color:#991B1B;margin-left:auto">${c.risk}</span></div></div>
+ <div class="card bub"><div class="o">${esc(m.orig)}</div><div class="k">${esc(m.ko)}</div></div>
+ <div class="warnline"><span class="dot" style="background:var(--danger)"></span>의료 판단 금지 — 병원 확인이 원칙 (S-05)</div>
+ <div class="draft"><span class="t">AI 초안 · 발송 안 됨</span>
+  <div class="b">${esc(c.draft||'')}</div>
+  <div class="f">근거 · ${c.basis||'사후 안내(용어집)'}</div></div>
+ <div class="card simc"><b>유사 사례 · 10/14</b><span>병원 확인 후 "48시간 내 호전, 지속 시 내원" 안내로 종결</span></div>
+ <button class="bigbtn" id="apv">승인 · 발송<small>길게 눌러 발송 (오터치 방지)</small><span class="prog" id="apv-p"></span></button>
+ <div class="subbtns">
+  <button onclick="toast('간단 수정은 웹 검수함에서 — 이 건을 잡아 둡니다')">수정</button>
+  <button onclick="mHold('${c.id}')">보류</button>
+  <button onclick="mAssign('${c.id}')">이관</button>
+  <button class="t" onclick="toast('웹에서 처리 — 사람 처리 중으로 잡아 둡니다')">웹에서</button>
+ </div>
+ ${c.assigned?`<div class="card" style="padding:10px 14px;font-size:10.5px;color:#1E40AF;background:var(--blueBg)">이관됨 — ${c.assigned} 담당 (수락 완료 · 이력 기록)</div>`:''}
+ ${nxt?`<div class="card nextc" onclick="selRev='${nxt.id}';render()">다음 — ${cust(nxt.cust).nm} · ${nxt.risk}${(30*60000-(Date.now()-nxt.slaStart))<0?' · SLA 초과':''}<span style="margin-left:auto;font-weight:700;color:var(--faint)">›</span></div>`:''}
+ <div class="hbar"></div>`;
+}
+/* 길게 누르기 승인 */
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('#apv');if(!b)return;
+ b.classList.add('holding');const p=document.getElementById('apv-p');
+ p.style.transition='width .65s linear';p.style.width='100%';
+ holdT=setTimeout(()=>{mApprove(selRev);},680);
+});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{
+ clearTimeout(holdT);const b=document.getElementById('apv');
+ if(b){b.classList.remove('holding');const p=document.getElementById('apv-p');if(p){p.style.transition='width .15s';p.style.width='0';}}
+}));
+function mApprove(id){
+ const c=S.convs.find(x=>x.id===id);if(!c)return;
+ const u=cust(c.cust);
+ const banned=(S.banned||[]).find(b=>(c.draft||'').includes(b));
+ if(banned){toast('발송 차단 — 금지 표현 "'+banned+'"','red');return;}
+ c.msgs.push({w:'me',txt:c.draft,lang:u.lang});
+ c.msgs.push({w:'sys',t:'모바일 승인 발송 · 김코디 · 이력 저장'});
+ c.st='human';c.risk=null;S.cnt.done++;save();selRev=null;
+ toast('발송 완료 — '+u.lang+'로 번역되어 나갔습니다');render();
+}
+function mAssign(id){
+ const w=document.createElement('div');w.className='sheetw';
+ w.innerHTML=`<div class="sheet"><div class="grab"></div><h3>다른 코디에게 이관</h3>
+  ${['박코디','이코디'].map(n=>`<label data-n="${n}">${n} — 수락해야 이관됩니다</label>`).join('')}
+  <div class="note">2회 이상 이관되면 관리자 알림 (S-12)</div></div>`;
+ w.onclick=e=>{if(e.target===w)w.remove();};
+ w.querySelectorAll('label').forEach(l=>l.onclick=()=>{const n=l.dataset.n;w.remove();toast(n+'에게 이관 요청 — 수락 대기…');
+  setTimeout(()=>{const c=S.convs.find(x=>x.id===id);if(!c)return;c.assigned=n;
+   c.msgs.push({w:'sys',t:'이관 — 김코디 → '+n+' (수락됨) · 이력 기록'});save();
+   toast(n+' 수락 — 이관 완료');if(view==='rev')render();},1600);});
+ document.body.appendChild(w);
+}
+function mHold(id){
+ const w=document.createElement('div');w.className='sheetw';
+ w.innerHTML=`<div class="sheet"><div class="grab"></div><h3>보류</h3>
+  <label class="on"><input type="radio" name="mh" checked style="accent-color:#0D9488">병원 회신 대기</label>
+  <label><input type="radio" name="mh" style="accent-color:#0D9488">내부 확인 필요</label>
+  <label><input type="radio" name="mh" style="accent-color:#0D9488">기타</label>
+  <div class="note">SLA 타이머가 멈추고, 24시간 뒤 자동으로 다시 떠오릅니다 (잊힘 방지)</div>
+  <button class="go">보류하기</button></div>`;
+ w.onclick=e=>{if(e.target===w)w.remove();};
+ w.querySelectorAll('label').forEach(l=>l.onclick=()=>{w.querySelectorAll('label').forEach(x=>x.classList.remove('on'));l.classList.add('on');l.querySelector('input').checked=true;});
+ w.querySelector('.go').onclick=()=>{const c=S.convs.find(x=>x.id===id);c.slaStart=Date.now()+16*3600000;save();selRev=null;w.remove();toast('보류 — 24시간 뒤 다시 떠오릅니다');render();};
+ document.body.appendChild(w);
+}
+/* ===== 예약 ===== */
+function vBook(){
+ const conf=S.bookings.filter(b=>b.st==='확정');
+ return `<div class="status">14:02</div><h1>예약</h1><div class="subt">상태 변경·확정은 웹에서 — 모바일은 확인까지</div>
+ ${conf.length?`<div class="hero" style="height:168px"><img src="assets/hero.png"><div class="ov"></div>
+  <span class="chip">오늘 방문 ${conf.length}명</span>
+  <div class="tt">${cust(conf[0].cust).nm} · ${conf[0].hosp}</div>
+  <div class="ss">${conf[0].proc} · ${conf[0].date} · 리마인드 발송 완료</div>
+  <div class="bt"><button class="p" onclick="toast('오늘 일정: ${conf.map(b=>cust(b.cust).nm).join(', ')}')">오늘 일정 보기</button></div></div>`:''}
+ ${S.bookings.map(b=>{const u=cust(b.cust);const col={'대기':'var(--faint)','제안됨':'var(--blue)','병원 확인 중':'var(--amber)','확정':'var(--green)','방문 완료':'var(--pdark)'}[b.st];
+  return `<div class="card"><div class="prow">
+   <div><b>${u.nm} · ${b.hosp}</b><span class="s2">${b.proc} · ${b.date}</span>
+    <div style="margin-top:5px;font-size:10px;font-weight:700;color:${col}"><span class="dot" style="background:${col};width:6px;height:6px"></span> ${b.st}${b.over?' · ⏱ 24시간 초과':''}${b.rec?' · 확인 기록 ✓':''}</div></div>
+   ${b.st==='병원 확인 중'?`<button class="pill" style="margin-left:auto;background:var(--blueBg);color:#1E40AF;padding:9px 13px" onclick="toast('확인함 표시 — 확정 처리는 웹에서 (기록 필요)')">확인함</button>`:''}
+  </div></div>`;}).join('')}
+ <div class="hbar"></div>`;
+}
+/* ===== 알림 ===== */
+function vNoti(){
+ const rq=reviews();
+ return `<div class="status">14:02</div><h1>알림</h1><div class="subt">탭하면 해당 건으로 바로 이동 (딥링크)</div>
+ <div class="card" style="padding:6px 16px">
+ ${(S.notis||[]).slice(0,7).map(n=>{const col={red:'var(--danger)',blue:'var(--blue)',green:'var(--green)',amber:'var(--amber)'}[n[0]]||'var(--sub)';
+  const go2=n[3]==='#/review'?"view='rev';selRev=null;render()":n[3]==='#/booking'?"go('book')":"go('home')";
+  return `<div class="nrow" onclick="${go2}"><span class="dot" style="background:${col}"></span>${n[1]}<span class="tm">${n[2]}</span></div>`;}).join('')||'<div class="nrow" style="color:var(--faint)">알림 없음</div>'}
+ </div>
+ <div class="ban"><div class="v" style="font-size:13px">어제 요약 — 자동답변 198 · 검수 5 · 확정 3</div><div class="s">당번이 아니어서 밤 알림은 쉬었어요</div></div>
+ <div class="hbar"></div>`;
+}
+/* ===== 프로필 ===== */
+function vMe(){
+ return `<div class="status">14:02</div><h1>프로필</h1>
+ <div class="card"><div class="prow"><div class="av" style="background:var(--light);color:var(--pdark);width:48px;height:48px">김</div>
+  <div><b style="font-size:15px">김코디</b><span class="s2">상담 코디네이터 · 중국어 담당</span></div></div></div>
+ <div class="ban" style="background:linear-gradient(100deg,#CCFBF1,#99F6E4);color:var(--pdark)">
+  <div class="v" style="font-size:13px;color:var(--pdark)">이번 주 야간 당번 — 수요일</div>
+  <div class="s" style="color:#0F766E">당번 날은 방해금지를 무시하고 알림이 와요</div>
+  <div class="obj"><img src="assets/shield.png"></div></div>
+ ${[['알림 · 당번 설정','야간 푸시는 당번만 (S-10)'],['언어권 담당 변경 요청','운영 관리자 승인'],['비밀번호 변경','웹에서'],['이 기기 관리','분실 시 웹에서 로그아웃']].map(x=>`<div class="card" onclick="toast('데모 — 웹 설정에서 관리합니다')" style="padding:13px 16px"><b style="font-size:12.5px">${x[0]}</b><div style="font-size:10px;color:var(--faint);margin-top:2px">${x[1]}</div></div>`).join('')}
+ <div class="card" style="text-align:center;color:var(--danger);font-weight:700;font-size:12.5px;padding:13px" onclick="toast('데모 — 로그아웃')">로그아웃</div>
+ <div class="hbar"></div>`;
+}
+/* ===== 인박스 ===== */
+function vInbox(){
+ return `<div class="status">14:02</div>
+ <div class="hd2"><span class="back" onclick="go('home')">‹</span><h1>상담</h1></div>
+ <div class="ban"><div class="v" style="font-size:13px">지금 AI가 응대 중 <b style="font-size:20px">${S.convs.filter(c=>c.st==='ai').length}건</b></div>
+  <div class="s">검수 대기 ${reviews().length} · 오늘 자동답변 ${S.cnt.auto}</div><div class="obj"><img src="assets/chat.png"></div></div>
+ <div class="chips">${[['all','전체'],['ai','AI'],['review','검수'],['human','사람']].map(f=>`<span class="${(window._mf||'all')===f[0]?'on':''}" onclick="window._mf='${f[0]}';render()">${f[1]}</span>`).join('')}</div>
+ <div class="card" style="padding:4px 16px">
+ ${S.convs.filter(c=>{const f=window._mf||'all';return f==='all'?true:f==='human'?(c.st==='human'||c.st==='done'):c.st===f;})
+  .map(c=>{const u=cust(c.cust);const pre=[...c.msgs].reverse().find(m=>m.w==='p'||m.w==='ai'||m.w==='me'||m.w==='photo');
+  const si=c.st==='ai'?['AI 응대 중','var(--pdark)']:c.st==='review'?['위험 · 검수함','#991B1B']:c.st==='human'?['사람 처리 중','#1E40AF']:['완료','var(--green)'];
+  return `<div class="rowi" onclick="selConv='${c.id}';render()">
+   <div class="av" style="background:${u.avb};color:${u.avc};width:38px;height:38px;font-size:13px">${u.av}</div>
+   <div style="min-width:0"><b>${u.nm} <span class="dot" style="background:${u.chc};width:6px;height:6px"></span></b>
+    <span class="s2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:190px">${esc(pre?(pre.ko||pre.txt||''):'')}</span>
+    <span style="font-size:9.5px;font-weight:700;color:${si[1]}">${si[0]}</span></div>
+   <div class="r" style="color:var(--faint);font-weight:400">${c.last}</div></div>`;}).join('')}
+ </div>
+ <div class="subt" style="padding-top:8px">긴 응대는 웹에서 — 모바일은 확인·짧은 답장까지</div>
+ <div class="hbar"></div>`;
+}
+function vChat(){
+ const c=S.convs.find(x=>x.id===selConv);const u=cust(c.cust);
+ return `<div class="status">14:02</div>
+ <div class="hd2"><span class="back" onclick="selConv=null;render()">‹</span><h1 style="font-size:17px">${u.nm}</h1>
+  <span style="margin-left:8px;font-size:10px;color:var(--faint)">${u.ch} · ${u.lang}</span></div>
+ <div style="padding:12px 20px 4px">
+ ${c.msgs.map(m=>{
+  if(m.w==='photo')return `<div class="pbub" style="padding:8px"><div style="width:160px;height:108px;border-radius:10px;background:linear-gradient(135deg,#E8EDEA,#D3DCD7);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:10px;font-weight:700">사진 (데모)</div><div class="k" style="border:none;margin-top:5px;padding:0">${esc(m.ko)}</div></div>`;
+  if(m.w==='typing')return `<div class="aibub" style="padding:8px 14px"><span style="display:inline-flex;gap:4px"><i style="width:6px;height:6px;border-radius:3px;background:#9DBDB8;display:inline-block"></i><i style="width:6px;height:6px;border-radius:3px;background:#9DBDB8;display:inline-block"></i><i style="width:6px;height:6px;border-radius:3px;background:#9DBDB8;display:inline-block"></i></span></div>`;
+  if(m.w==='p')return `<div class="pbub">${esc(m.orig)}<div class="k">${esc(m.ko)}</div></div>`;
+  if(m.w==='ai')return `<div class="aibub"><span class="t">AI 발송</span><div>${esc(m.txt)}</div><span class="b2">근거 · ${m.basis}</span></div>`;
+  if(m.w==='me')return `<div class="aibub" style="background:var(--primary)"><div>${esc(m.txt)}</div><span class="b2" style="color:#BDF0E7">번역 발송됨</span></div>`;
+  if(m.w==='sys')return `<div style="text-align:center;font-size:10px;color:#1E40AF;background:var(--blueBg);border-radius:12px;padding:6px 12px;margin-bottom:10px">${m.t}</div>`;
+  if(m.w==='offer')return `<div class="aibub" style="background:#0B3B36"><div style="font-size:10px;font-weight:900;color:#5EEAD4;margin-bottom:4px">📅 예약 제안 카드</div><div>${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.date)} · 약 ${m.price}만원</div><span class="b2" style="color:#BDF0E7">${m.resp==='accept'?'✓ 환자 수락':m.resp==='other'?'↺ 다른 날짜 요청':'응답 대기'}</span></div>`;
+  if(m.w==='confirm')return `<div class="aibub" style="background:#059669"><div style="font-size:10px;font-weight:900;margin-bottom:4px">✓ 예약 확정 안내 (M-04)</div><div>${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.date)}</div><span class="b2" style="color:#D1FAE5">D-1 리마인드 예약됨</span></div>`;
+  if(m.w==='remind')return `<div class="aibub" style="background:#D97706"><div style="font-size:10px;font-weight:900;margin-bottom:4px">⏰ D-1 리마인드 (M-06)</div><div>${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.dateTxt||'')}</div><span class="b2" style="color:#FEF3C7">자동 발송됨</span></div>`;
+  if(m.w==='noshow')return `<div class="aibub" style="background:#DC2626"><div style="font-size:10px;font-weight:900;margin-bottom:4px">↺ 노쇼 재접촉 (M-11)</div><div>${esc(m.hosp)} · ${esc(m.proc)}</div><span class="b2" style="color:#FECACA">${m.resp==='rebook'?'환자 재예약 원함':m.resp==='later'?'나중에':'응답 대기'}</span></div>`;
+  if(m.w==='aftercare')return `<div class="aibub" style="background:#0B3B36"><div style="font-size:10px;font-weight:900;margin-bottom:4px">🩹 사후 안내 (M-12)</div><div>${esc(m.hosp)} · ${esc(m.proc)}</div><span class="b2" style="color:#BDF0E7">3일 후 팔로업 예약</span></div>`;
+  if(m.w==='follow')return `<div class="aibub" style="background:#7C3AED"><div style="font-size:10px;font-weight:900;margin-bottom:4px">💬 사후 팔로업 (M-10)</div><div>${esc(m.hosp)} · ${esc(m.proc)}</div><span class="b2" style="color:#EDE9FE">${m.resp==='good'?'이상 없음':m.resp==='bad'?'불편 호소 — 검수함':'응답 대기'}</span></div>`;
+  return '';}).join('')}</div>
+ <div style="display:flex;gap:8px;padding:4px 20px 14px">
+  <input id="m-in" placeholder="짧은 답장 — 입력하면 AI 발송 멈춤" style="flex:1;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:12px;font-family:inherit" onfocus="mTake('${c.id}')">
+  <button style="background:var(--primary);color:#fff;border-radius:13px;padding:0 17px;font-weight:700" onclick="mSend('${c.id}')">▲</button></div>
+ <div class="hbar"></div>`;
+}
+function mTake(id){const c=S.convs.find(x=>x.id===id);if(c.st==='ai'){c.st='human';save();toast('AI 발송이 멈췄습니다 — 사람 처리 중');}}
+function mSend(id){const i=document.getElementById('m-in');const t=i.value.trim();if(!t)return;
+ const banned=(S.banned||[]).find(b=>t.includes(b));
+ if(banned){toast('발송 차단 — 금지 표현 "'+banned+'"','red');return;}
+ const c=S.convs.find(x=>x.id===id);c.msgs.push({w:'me',txt:t});c.st='human';save();i.value='';render();}
+/* ===== 주간 성과 ===== */
+function vPerf(){
+ return `<div class="status">14:02</div>
+ <div class="hd2"><span class="back" onclick="go('home')">‹</span><h1>주간 성과</h1>
+  <span style="margin-left:auto;font-size:10px;color:var(--faint)">11/17 – 11/23</span></div>
+ <div class="subt">S-29 계산식 동일 · 전체는 웹에서</div>
+ <div class="ban"><span class="pg">이번 주</span><div class="v">자동화 <b>82%</b> 달성</div><div class="s">목표 80% · 전주 +2%p</div><div class="obj"><img src="assets/chart.png"></div></div>
+ <div class="card"><div class="stat">
+  <div><b>42건</b><span>내 처리</span></div><div><b>9분</b><span>평균 응답</span></div><div><b>31%</b><span>예약 전환</span></div><div><b>0건</b><span>정정</span></div></div></div>
+ <div class="card"><div style="font-size:12.5px;font-weight:700;margin-bottom:14px">일별 처리</div>
+  <div style="display:flex;align-items:flex-end;gap:12px;height:96px">
+  ${[38,46,42,54,58,30,24].map((h,i)=>`<div style="flex:1;text-align:center"><div style="height:${h}px;background:${i===4?'var(--primary)':'#B9E4DD'};border-radius:5px 5px 0 0"></div><span style="font-size:9px;color:var(--sub)">${['월','화','수','목','금','토','일'][i]}</span></div>`).join('')}</div></div>
+ <div class="hbar"></div>`;
+}
+if(load()){
+ render();
+ if(!sessionStorage.getItem('xm_sp')){sessionStorage.setItem('xm_sp','1');
+  const sp=document.createElement('div');sp.className='splash';
+  sp.innerHTML='<div class="mk">X</div><b>XENER</b><span>상담 운영 플랫폼</span>';
+  document.body.appendChild(sp);setTimeout(()=>sp.remove(),1400);}
+}
+</script>
+<script src="sync.js"></script>
+</body>
+</html>
