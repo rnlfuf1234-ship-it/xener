@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XENER 상담 운영 플랫폼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0D9488; --pdark:#0F766E; --deep:#0C3A35; --deep2:#0E4740; --mint:#5EEAD4; --light:#CCFBF1;
+  --ink:#111827; --sub:#6B7280; --faint:#9CA3AF; --line:#EEF1F4; --border:#E5E7EB; --bg:#F6F8FA; --white:#fff;
+  --danger:#DC2626; --dangerBg:#FEF2F2; --amber:#D97706; --amberBg:#FFFBEB; --blue:#2563EB; --blueBg:#EFF6FF;
+  --green:#059669; --greenBg:#ECFDF5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:inherit;font-size:13px}
+.hidden{display:none!important}
+/* ===== 로그인 ===== */
+#login{display:flex;min-height:100vh}
+#login .brand{flex:0 0 44%;background:linear-gradient(160deg,#0F766E 0%,#0B3B36 70%,#06211E 100%);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+#login .logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px}
+#login .logo .mark{width:40px;height:40px;border-radius:11px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:20px}
+#login h1{font-size:34px;font-weight:900;line-height:1.35}
+#login h1 .mint{color:var(--mint)}
+#login .sub{color:#A7C4C0;margin-top:14px;line-height:1.7;font-size:14px}
+#login .chips{display:flex;gap:12px;margin-top:28px}
+#login .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:14px 18px;min-width:140px}
+#login .chip b{display:block;font-size:21px;font-weight:900;color:var(--mint)}
+#login .chip span{font-size:11px;color:#C9DBD7}
+#login .foot{font-size:10.5px;color:#7FA8A2}
+#login .formside{flex:1;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(17,24,39,.05),0 12px 32px -8px rgba(17,24,39,.08)}
+#login .form{width:400px;padding:40px}
+#login .form h2{font-size:24px;font-weight:900}
+#login .form .d{color:var(--sub);font-size:13px;margin:6px 0 24px}
+.field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font-size:13.5px}
+.field input:focus{outline:none;border-color:var(--primary);border-width:1.5px}
+.field{margin-bottom:16px}
+.btn{border-radius:10px;padding:11px 18px;font-weight:700;font-size:13px}
+.btn.p{background:var(--primary);color:#fff}
+.btn.q{background:#fff;border:1px solid var(--border);color:var(--ink)}
+.btn.warn{background:var(--amberBg);color:#92400E}
+.btn.dan{background:var(--danger);color:#fff}
+.btn.blue{background:var(--blueBg);color:#1E40AF}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+#login .err{color:var(--danger);font-size:12px;margin:-6px 0 12px;display:none}
+#login .cap{font-size:11.5px;color:var(--faint);margin-top:18px;border-top:1px solid var(--border);padding-top:14px;line-height:1.6}
+#login .brand{position:relative;overflow:hidden}
+#login .brand img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#login .brand .ovl{position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(15,118,110,.5),rgba(11,59,54,.74) 55%,rgba(6,33,30,.94))}
+#login .brand>*{position:relative;z-index:2}
+.wban{border-radius:16px;height:120px;position:relative;overflow:hidden;margin-bottom:16px;color:#fff}
+.wban img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wban .ovl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,51,46,.94),rgba(11,59,54,.7) 58%,rgba(11,59,54,.12))}
+.wban .in{position:relative;padding:20px 24px}
+.wban h3{font-size:19px;font-weight:900}
+.wban p{font-size:12px;color:#B9D4CF;margin-top:5px}
+.wban .chip{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 12px;font-size:10px;font-weight:700;color:#5EEAD4;margin-top:8px}
+.wban .obj{position:absolute;right:14px;top:11px;width:98px;height:98px;border-radius:18px;transform:rotate(-5deg);overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.wban .obj img{width:100%;height:100%;object-fit:cover}
+#sb a .ico svg{width:16px;height:16px;display:block}
+.spark{display:flex;gap:3px;align-items:flex-end;height:28px;margin-left:auto}
+.spark i{width:5px;border-radius:2px;background:var(--primary);opacity:.85}
+.wk2{display:flex;align-items:flex-end;gap:24px;height:150px;padding:8px 4px 0}
+.wk2 .g{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--sub)}
+.wk2 .pair{display:flex;gap:4px;align-items:flex-end}
+.wk2 .pair i{display:block;width:16px;border-radius:4px 4px 0 0}
+.lg2{display:flex;gap:12px;font-size:11px;color:var(--sub);align-items:center}
+.lg2 b{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+/* ===== 셸 ===== */
+#app{display:flex;min-height:100vh}
+#sb{flex:0 0 232px;background:var(--deep);color:#9DBDB8;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+#sb .logo{display:flex;align-items:center;gap:10px;padding:22px 20px 18px;color:#fff;font-weight:900;font-size:15px;letter-spacing:.5px}
+#sb .logo .mark{width:30px;height:30px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+#sb .sec{font-size:10px;font-weight:700;color:#5E8B85;letter-spacing:1px;padding:14px 24px 4px}
+#sb a{display:flex;align-items:center;gap:10px;color:#9DBDB8;text-decoration:none;font-size:13px;font-weight:500;padding:9px 12px;margin:1px 10px;border-radius:8px;position:relative}
+#sb a .ico{width:16px;text-align:center;opacity:.8}
+#sb a.on{background:var(--deep2);color:#fff;font-weight:700}
+#sb a.on::before{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--mint)}
+#sb a .cnt{margin-left:auto;background:#13544C;border-radius:9px;font-size:10px;font-weight:700;padding:1px 7px}
+#sb a .cnt.hot{background:#7F1D1D;color:#FECACA}
+#sb .prof{margin:auto 10px 18px;background:var(--deep2);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center}
+#sb .prof .av{width:30px;height:30px;border-radius:15px;background:#134E4A;color:var(--mint);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+#sb .prof b{display:block;color:#fff;font-size:12px}
+#sb .prof span{font-size:9.5px;color:#7FA8A2}
+#sb .prof button{color:#7FA8A2;font-size:10px;margin-left:auto}
+#main{flex:1;min-width:0;display:flex;flex-direction:column}
+#top{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 24px;position:sticky;top:0;z-index:5}
+#top h2{font-size:16px;font-weight:700}
+#top .meta{margin-left:auto;font-size:11px;color:var(--faint)}
+#view{padding:20px 28px 40px;flex:1}
+/* 공통 부품 */
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.row{display:flex;gap:14px}
+.grow{flex:1;min-width:0}
+.seg{display:inline-flex;background:#F1F4F6;border-radius:9px;padding:3px;gap:2px}
+.seg button{border-radius:7px;padding:5px 13px;font-size:11.5px;font-weight:500;color:var(--sub)}
+.seg button.on{background:#fff;font-weight:700;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.banner{border-radius:12px;padding:11px 16px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.banner.red{background:var(--dangerBg);color:#991B1B}
+.banner.blue{background:var(--blueBg);color:#1E40AF}
+.banner button{margin-left:auto}
+.btn.p:hover{background:var(--pdark)}
+.btn.q:hover{background:#F7F9F8}
+.conv:hover,.ritem:hover,.todo:hover{background:#FAFCFB}
+.conv.on:hover{background:#F0FDFA}.ritem.on:hover{background:#FFF7F7}
+.kcard{cursor:pointer}.kcard:hover{box-shadow:0 4px 12px rgba(17,24,39,.1)}
+#bellw{position:relative}
+#bellw .bb{position:relative;width:34px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center}
+#bellw .bb:hover{background:#F1F4F6}
+#bellw .bd{position:absolute;right:5px;top:4px;min-width:15px;height:15px;border-radius:8px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.belld{position:absolute;right:0;top:42px;width:330px;background:#fff;border-radius:14px;box-shadow:0 16px 40px -8px rgba(17,24,39,.2);z-index:40;padding:8px;border:1px solid var(--line)}
+.belld .h{font-size:12px;font-weight:700;padding:8px 10px 6px}
+.belld .n{display:flex;gap:9px;align-items:baseline;padding:9px 10px;border-radius:9px;font-size:12px;cursor:pointer}
+.belld .n:hover{background:var(--bg)}
+.belld .n .tm{margin-left:auto;font-size:9.5px;color:var(--faint)}
+.tplp{position:absolute;left:16px;right:96px;bottom:76px;background:#fff;border-radius:12px;box-shadow:0 14px 34px -8px rgba(17,24,39,.22);border:1px solid var(--line);padding:6px;z-index:30}
+.tplp .h{font-size:10px;font-weight:700;color:var(--faint);padding:6px 10px 4px}
+.tplp .i{padding:8px 10px;border-radius:8px;font-size:12px;cursor:pointer}
+.tplp .i:hover{background:var(--light)}
+.tplp .i b{display:block;font-size:12px}
+.tplp .i span{font-size:10.5px;color:var(--sub)}
+.comp{position:relative}
+@keyframes tin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tdot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:4px;background:#9DBDB8;animation:tdot 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.pal{position:fixed;inset:0;background:rgba(10,20,18,.45);z-index:80;display:flex;justify-content:center;padding-top:120px}
+.pal .box{width:560px;max-height:420px;background:#fff;border-radius:16px;box-shadow:0 30px 70px -10px rgba(0,0,0,.4);overflow:hidden;align-self:flex-start}
+.pal input{width:100%;border:none;padding:16px 20px;font-size:15px;border-bottom:1px solid var(--line)}
+.pal input:focus{outline:none}
+.pal .rs{max-height:340px;overflow-y:auto;padding:8px}
+.pal .r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:13px}
+.pal .r:hover,.pal .r.on{background:var(--light)}
+.pal .r .k{font-size:10px;font-weight:700;color:var(--pdark);background:var(--light);border-radius:6px;padding:2px 8px;flex:none}
+.pal .r span{color:var(--sub);font-size:11px;margin-left:auto}
+.pal .hint{font-size:10.5px;color:var(--faint);padding:8px 14px;border-top:1px solid var(--line)}
+.toast{animation:tin .18s ease-out;position:fixed;right:22px;bottom:22px;background:var(--deep);color:#fff;border-radius:12px;padding:12px 18px;font-size:12px;font-weight:500;box-shadow:0 12px 32px -8px rgba(0,0,0,.3);z-index:99;max-width:380px}
+.toast.red{background:#7F1D1D;color:#FECACA}
+.toast.green{background:#064E3B;color:#A7F3D0}
+/* 모달 */
+#ovl{position:fixed;inset:0;background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center;z-index:50;animation:tin .15s}
+#ovl .m{background:#fff;border-radius:16px;width:440px;max-width:92vw;padding:22px;box-shadow:0 20px 50px -10px rgba(0,0,0,.3);animation:mpop .18s ease-out}
+@keyframes mpop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#D3DAD6;border-radius:5px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#B7C2BC;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+.sw{width:40px;height:23px;border-radius:12px;background:#D8DEDA;position:relative;cursor:pointer;flex:none;transition:background .15s}
+.sw.on{background:var(--primary)}
+.sw i{position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:9px;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on i{left:20px}
+.empty3d{width:86px;height:86px;border-radius:22px;overflow:hidden;margin:0 auto 14px;box-shadow:0 8px 20px rgba(26,38,34,.12)}
+.empty3d img{width:100%;height:100%;object-fit:cover}
+@media print{#sb,#top,.comp,.ipanel,.btn,#bellw{display:none!important}body{background:#fff}#view{padding:0}.card{box-shadow:none;border:1px solid #ddd}}
+#ovl .m h3{font-size:15px;font-weight:700;margin-bottom:12px}
+#ovl .m .body{font-size:12px;color:var(--sub);line-height:1.8}
+#ovl .m .warn{color:#991B1B;font-weight:500}
+#ovl .m .acts{display:flex;gap:8px;margin-top:18px}
+#ovl .m label.radio{display:block;padding:8px 0;font-size:12.5px;color:var(--ink);cursor:pointer}
+#ovl .m textarea,#ovl .m input[type=text]{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px}
+/* 대시보드 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{padding:16px 18px}
+.kpi .k{font-size:11.5px;color:var(--sub);font-weight:500}
+.kpi .v{font-size:30px;font-weight:900;margin:4px 0 6px}
+.kpi .d{font-size:10.5px;font-weight:700}
+.panel{padding:18px 20px}
+.panel h4{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.panel h4 .m{font-size:10.5px;color:var(--faint);font-weight:500;margin-left:auto}
+.todo{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.todo:last-child{border-bottom:none}
+.todo b{font-size:12.5px}
+.todo span{display:block;font-size:11px;color:var(--sub)}
+.todo .chev{margin-left:auto;color:var(--faint);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:26px;height:170px;padding:10px 6px 0}
+.bars .b{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--sub)}
+.bars .b i{display:block;width:44px;border-radius:6px 6px 0 0}
+.bars .b b{font-size:11px;color:var(--ink)}
+/* 인박스 3단 */
+.inbox{display:flex;gap:0;height:calc(100vh - 110px);margin:-20px -28px -40px;background:#fff}
+.ilist{flex:0 0 330px;border-right:1px solid var(--line);overflow-y:auto}
+.ilist .hd{padding:18px 16px 10px}
+.ilist .hd h3{font-size:16px;font-weight:700;display:inline}
+.ilist .hd .u{font-size:11px;color:var(--pdark);font-weight:700;margin-left:8px}
+.conv{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #F4F6F5;cursor:pointer;position:relative}
+.conv.on{background:#F0FDFA}
+.conv.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--primary);border-radius:2px}
+.av{width:38px;height:38px;border-radius:19px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.conv .nm{font-size:13px;font-weight:700}
+.conv .pre{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;margin:2px 0}
+.conv .st{font-size:10px;font-weight:500}
+.conv .tm{position:absolute;right:12px;top:12px;font-size:9.5px;color:var(--faint)}
+.conv .ub{position:absolute;right:12px;bottom:12px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;border-radius:8px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.ichat{flex:1;min-width:0;background:#F1F5F3;display:flex;flex-direction:column}
+.ichat .hd{background:#fff;border-bottom:1px solid var(--line);padding:11px 18px;display:flex;align-items:center;gap:10px}
+.ichat .hd b{font-size:14px}
+.ichat .hd span{font-size:10.5px;color:var(--faint)}
+.tgl{margin-left:auto;background:var(--light);border-radius:14px;padding:4px 6px 4px 12px;font-size:11px;font-weight:700;color:var(--pdark);display:flex;align-items:center;gap:6px;cursor:pointer}
+.tgl i{width:18px;height:18px;border-radius:9px;background:var(--primary);display:block}
+.tgl.off{background:#E9EDEB;color:var(--sub)}.tgl.off i{background:#B7C0BC}
+.msgs{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:72%;border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.6;position:relative}
+.msg.p{background:#fff;border-top-left-radius:4px;box-shadow:0 1px 2px rgba(17,24,39,.05),0 8px 24px -6px rgba(17,24,39,.05);align-self:flex-start}
+.msg.p .ko{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;color:var(--sub);font-size:11.5px}
+.msg.ai{background:var(--deep2);color:#F4FAF8;align-self:flex-end;border-top-right-radius:4px}
+.msg.ai .tag{display:inline-block;background:var(--primary);border-radius:9px;font-size:9.5px;font-weight:700;padding:1px 8px;margin-bottom:5px}
+.msg.ai .tag+span{font-size:9.5px;color:#9DBDB8;margin-left:6px}
+.msg.ai .basis{display:block;font-size:10px;color:var(--mint);font-weight:500;margin-top:6px}
+.msg.me{background:var(--primary);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.msg.me .note{display:block;font-size:9.5px;color:#BDF0E7;margin-top:4px}
+.msg.sys{align-self:center;background:var(--blueBg);color:#1E40AF;font-size:11px;font-weight:500;border-radius:14px;padding:6px 14px;max-width:88%}
+.msg.day{align-self:center;background:#fff;color:var(--sub);font-size:10px;border-radius:11px;padding:4px 12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.comp{background:#fff;border-top:1px solid var(--line);padding:12px 16px}
+.comp .ib{display:flex;gap:10px}
+.comp textarea{flex:1;border:1px solid var(--border);border-radius:10px;padding:10px 12px;resize:none;height:44px}
+.comp .cap{font-size:9.5px;color:var(--faint);margin-top:6px}
+.ipanel{flex:0 0 290px;border-left:1px solid var(--line);background:#fff;padding:20px 16px;overflow-y:auto}
+.ipanel .center{text-align:center}
+.ipanel .av{margin:0 auto 10px;width:54px;height:54px;border-radius:27px;font-size:19px}
+.ipanel h3{font-size:15px}
+.ipanel .mask{font-size:10.5px;color:var(--faint);margin:4px 0 10px}
+.ipanel .mask a{color:var(--pdark);font-weight:700;cursor:pointer}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.tag{background:var(--light);color:var(--pdark);border-radius:11px;font-size:10px;font-weight:700;padding:3px 10px}
+.ibox{background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.ibox .t{font-size:10.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.meter{height:6px;background:var(--border);border-radius:3px;margin:7px 0 5px}
+.meter i{display:block;height:6px;border-radius:3px;background:var(--primary)}
+.ipanel .acts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.ipanel .acts .btn{width:100%}
+/* 검수함 */
+.rev{display:flex;gap:0;height:calc(100vh - 110px);margin:-20px -28px -40px}
+.rlist{flex:0 0 330px;background:#fff;border-right:1px solid var(--line);overflow-y:auto}
+.rlist .hd{padding:18px 16px 8px}
+.ritem{padding:12px 16px;border-bottom:1px solid #F4F6F5;cursor:pointer;position:relative}
+.ritem.on{background:#FFF7F7}
+.ritem.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--danger);border-radius:2px}
+.ritem b{font-size:13px}
+.ritem .ch{font-size:10px;color:var(--faint);margin-left:6px}
+.ritem .sla{position:absolute;right:14px;top:13px;font-size:10px;font-weight:700}
+.rdet{flex:1;padding:18px 24px;overflow-y:auto}
+.bub{background:#fff;border-radius:16px;border-top-left-radius:4px;padding:12px 16px;max-width:460px;box-shadow:0 1px 2px rgba(17,24,39,.05),0 8px 24px -6px rgba(17,24,39,.05);font-size:13px;line-height:1.6;margin-bottom:12px}
+.bub .ko{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;color:var(--sub);font-size:11.5px}
+.draft{background:var(--amberBg);border-radius:14px;padding:12px 16px;margin-bottom:12px;font-size:12.5px;line-height:1.7}
+.draft .t{font-size:10px;font-weight:700;color:#92400E;background:#FDE68A;display:inline-block;border-radius:9px;padding:2px 9px;margin-bottom:6px}
+.draft .b2{font-size:10px;color:var(--amber);margin-left:8px}
+.sims{display:flex;gap:10px;margin-bottom:12px}
+.sim{background:#fff;border-radius:12px;padding:10px 14px;flex:1;font-size:11px;color:var(--sub);box-shadow:0 1px 2px rgba(17,24,39,.05)}
+.sim b{display:block;font-size:10.5px;color:var(--pdark);margin-bottom:3px}
+.editor{background:#fff;border:1.5px solid var(--primary);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.editor .t{font-size:10.5px;font-weight:700;color:var(--pdark);margin-bottom:6px}
+.editor textarea{width:100%;border:none;resize:vertical;min-height:64px;font-size:12.5px;line-height:1.7}
+.editor textarea:focus{outline:none}
+/* 표 */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10px;font-weight:700;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);letter-spacing:.5px}
+td{font-size:12px;padding:12px;border-bottom:1px solid var(--line);color:var(--sub)}
+td b{color:var(--ink)}
+tr:last-child td{border-bottom:none}
+/* 예약 */
+.hosps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.hosp{padding:16px 18px;position:relative}
+.hosp.top{border:1.5px solid var(--primary)}
+.hosp .price{position:absolute;right:16px;top:14px;font-weight:900;font-size:16px;color:var(--pdark)}
+.hosp h5{font-size:15px;margin:8px 0 10px}
+.hosp .why{font-size:11px;color:var(--sub);line-height:1.9}
+.hosp .why i{font-style:normal;font-weight:700;margin-right:5px}
+.kan{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kcol{background:#EFF3F2;border-radius:14px;padding:10px}
+.kcol h6{font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;padding:4px 4px 8px}
+.kcard{background:#fff;border-radius:11px;padding:9px 11px;margin-bottom:8px;box-shadow:0 1px 2px rgba(17,24,39,.06);font-size:11px;color:var(--sub)}
+.kcard b{display:block;font-size:11.5px;color:var(--ink)}
+.kcard .mv{margin-top:6px;font-size:10px;font-weight:700;color:var(--pdark);cursor:pointer}
+.kcard.warn{border:1.2px solid #F59E0B}
+/* CRM */
+.crm{display:flex;gap:0;height:calc(100vh - 110px);margin:-20px -28px -40px}
+.clist{flex:0 0 330px;background:#fff;border-right:1px solid var(--line);overflow-y:auto}
+.cdet{flex:1;padding:20px 24px;overflow-y:auto}
+.tl{position:relative;padding-left:0}
+.tl .it{display:flex;gap:12px;padding:9px 0;font-size:12px;color:var(--sub);align-items:baseline}
+.tl .it .d8{font-size:10.5px;font-weight:700;color:var(--pdark);width:44px;flex:none}
+.tl .it .dt{width:10px;height:10px;border-radius:5px;flex:none;position:relative;top:1px}
+/* 리포트/설정 공통 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--light);border-radius:12px;padding:12px 16px;font-size:11.5px;color:var(--sub);margin-top:14px}
+.note b{color:var(--pdark);display:block;font-size:12.5px;margin-bottom:3px}
+.chrow{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chrow:last-child{border-bottom:none}
+.chrow .cd{width:26px;height:26px;border-radius:13px;flex:none}
+.chrow b{font-size:13.5px}
+.chrow .st{font-size:11px;font-weight:500}
+.chrow .btn{margin-left:auto}
+@media (max-width:1200px){.ilist,.rlist,.clist{flex-basis:250px}.ipanel{flex-basis:240px}.kpis{grid-template-columns:repeat(2,1fr)}.hosps{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){body::before{content:"웹 콘솔은 PC 화면용입니다 — 모바일은 직원 앱(mobile.html)";display:block;background:var(--amberBg);color:#92400E;padding:8px 14px;font-size:12px;font-weight:700}}
+</style>
+</head>
+<body>
+<!-- ===== 로그인 ===== -->
+<div id="login">
+  <div class="brand">
+    <img class="bg" src="assets/hero.png" alt=""><div class="ovl"></div>
+    <div class="logo"><div class="mark">X</div>XENER<span style="font-weight:400;font-size:11px;color:#7FB5AE;margin-left:2px">상담 운영 플랫폼</span></div>
+    <div>
+      <h1>외국인환자 상담,<br><span class="mint">AI가 먼저 답합니다</span></h1>
+      <div class="sub">LINE · WeChat · WhatsApp · 인스타 문의에 5초 안에 답하고,<br>병원 매칭부터 예약·고객관리까지 한 화면에서.</div>
+      <div class="chips">
+        <div class="chip"><b>80%</b><span>반복 문의 자동화</span></div>
+        <div class="chip"><b>5초</b><span>24시간 응답</span></div>
+        <div class="chip"><b>30+</b><span>파트너 병원</span></div>
+      </div>
+    </div>
+    <div class="foot">XENER · AI-powered Global Medical Tourism Operations · 데모 빌드 v0.1 (피그마 v0.5 기준)</div>
+  </div>
+  <div class="formside">
+    <div class="card form">
+      <h2>로그인</h2>
+      <div class="d">직원 계정으로 로그인하세요</div>
+      <div class="field"><label>이메일</label><input id="lg-id" value="kim@xener.co.kr"></div>
+      <div class="field"><label>비밀번호</label><input id="lg-pw" type="password" value="1234"></div>
+      <div class="err" id="lg-err"></div>
+      <button class="btn p" style="width:100%" onclick="doLogin()">로그인</button>
+      <div class="cap">데모 계정 — 코디: kim@xener.co.kr / 운영: op@xener.co.kr / 대표: ceo@xener.co.kr (비밀번호 모두 1234)<br>5회 실패 시 10분 잠금 · 셀프 가입 없음 · <a style="color:var(--pdark);font-weight:700;cursor:pointer" onclick="localStorage.removeItem('xener_demo_v1');sessionStorage.clear();location.reload()">데모 데이터 초기화</a></div>
+    </div>
+  </div>
+</div>
+<!-- ===== 앱 ===== -->
+<div id="app" class="hidden">
+  <nav id="sb">
+    <div class="logo"><div class="mark">X</div>XENER</div>
+    <div class="sec">운영</div>
+    <a href="#/dash" data-r="dash"><span class="ico"><svg viewBox="0 0 16 16"><g fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.8"/><rect x="9" y="1" width="6" height="6" rx="1.8"/><rect x="1" y="9" width="6" height="6" rx="1.8"/><rect x="9" y="9" width="6" height="6" rx="1.8"/></g></svg></span>대시보드</a>
+    <a href="#/inbox" data-r="inbox"><span class="ico"><svg viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="14" height="11" rx="3.5" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="7.5" r="1" fill="currentColor"/><circle cx="8" cy="7.5" r="1" fill="currentColor"/><circle cx="11" cy="7.5" r="1" fill="currentColor"/></svg></span>상담 인박스<span class="cnt" id="c-inbox">0</span></a>
+    <a href="#/review" data-r="review"><span class="ico"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v6M5 8h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>검수함<span class="cnt hot" id="c-rev">0</span></a>
+    <a href="#/booking" data-r="booking"><span class="ico"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8v6.4M4.8 8h6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>병원·예약</a>
+    <a href="#/crm" data-r="crm"><span class="ico"><svg viewBox="0 0 16 16" fill="none"><circle cx="5.2" cy="6.8" r="3.6" stroke="currentColor" stroke-width="1.6"/><circle cx="10.8" cy="9.2" r="3.6" stroke="currentColor" stroke-width="1.6"/></svg></span>고객 CRM</a>
+    <div class="sec">데이터</div>
+    <a href="#/kb" data-r="kb"><span class="ico"><svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="1.5" width="11" height="13" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 5.3h5M5.5 8.1h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>지식 관리</a>
+    <a href="#/report" data-r="report"><span class="ico"><svg viewBox="0 0 16 16" fill="none"><path d="M2 13.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="8" width="2.6" height="4" rx="1" fill="currentColor"/><rect x="7" y="5" width="2.6" height="7" rx="1" fill="currentColor"/><rect x="11" y="2.5" width="2.6" height="9.5" rx="1" fill="currentColor"/></svg></span>리포트</a>
+    <a href="#/settings" data-r="settings"><span class="ico"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></svg></span>설정</a>
+    <div class="prof"><div class="av" id="p-av">김</div><div><b id="p-nm">김코디</b><span id="p-rl">상담 코디네이터</span></div><button onclick="logout()">나가기</button></div>
+  </nav>
+  <div id="main">
+    <div id="top"><h2 id="t-title">대시보드</h2><div id="t-extra"></div><div class="meta" id="t-meta"></div>
+     <button class="bb" style="width:34px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center" onmouseover="this.style.background='#F1F4F6'" onmouseout="this.style.background=''" onclick="openPal()" title="통합 검색 (Ctrl+K)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none"><circle cx="7" cy="7" r="4.6" stroke="#6B7280" stroke-width="1.6"/><path d="m10.6 10.6 3 3" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+     <div id="bellw"><button class="bb" onclick="toggleBell(event)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M3.2 11h9.6c-.9-1-1.4-1.8-1.4-3.6 0-2.3-1.1-4-3.4-4S4.6 5.1 4.6 7.4c0 1.8-.5 2.6-1.4 3.6Z" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.6 13a1.5 1.5 0 0 0 2.8 0" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/></svg><span class="bd hidden" id="bellb">0</span></button>
+     <div id="belld" class="belld hidden"></div></div></div>
+    <div id="view"></div>
+  </div>
+</div>
+<div id="ovl" class="hidden"></div>
+<script>
+/* =========================================================
+   XENER 데모 — 기획 v0.5 규칙을 그대로 구현한 프런트 데모
+   · 데이터: localStorage (서버 없음)
+   · AI 답변: 시나리오 기반 시뮬레이션 (실제 LLM·메신저 연동은 개발사 범위)
+========================================================= */
+const LS='xener_demo_v1';
+const BANNED=['100% 보장','부작용 없음','최저가','완벽히 안전','연예인','지금 결정하면'];
+const ACCOUNTS={'kim@xener.co.kr':{pw:'1234',nm:'김코디',rl:'상담 코디네이터',av:'김'},'op@xener.co.kr':{pw:'1234',nm:'김운영',rl:'운영 관리자',av:'운'},'ceo@xener.co.kr':{pw:'1234',nm:'신창용',rl:'대표 · 읽기 전용',av:'신'}};
+let S=null, me=null, route='dash', sel={conv:'c1',rev:null,cust:'u1',kbtab:'db',trans:true,filter:'all',seg:'전체'}, failCnt=0, toastT=null, slaT=null;
+
+function seed(){return {
+ customers:[
+  {id:'u1',nm:'Chen Wei',mask:'Chen W***',ctr:'중국',lang:'중국어(간체)',ch:'WeChat',chc:'#07C160',av:'C',avb:'#FDE68A',avc:'#92400E',vip:true,phone:'+86 139-****-**',tags:['중국어(간체)','울쎄라','리프팅 관심'],tl:[['11/02','pri','첫 문의 — 울쎄라 가격 (AI 자동답변)']]},
+  {id:'u2',nm:'Lin Hsiao',mask:'Lin H***',ctr:'대만',lang:'중국어(번체)',ch:'Instagram',chc:'#E1306C',av:'L',avb:'#FECACA',avc:'#991B1B',phone:'+886 9**-***-***',tags:['번체','울쎄라','11/20 방문'],tl:[['11/20','pri','방문 완료 — 울쎄라 (A클리닉)']]},
+  {id:'u3',nm:'Tanaka Yui',mask:'Tanaka Y***',ctr:'일본',lang:'일본어',ch:'LINE',chc:'#06C755',av:'T',avb:'#BFDBFE',avc:'#1E40AF',phone:'+81 90-****-****',tags:['일본어','보톡스'],tl:[]},
+  {id:'u4',nm:'Sarah Kim',mask:'Sarah K***',ctr:'미국',lang:'영어',ch:'WhatsApp',chc:'#25D366',av:'S',avb:'#DDD6FE',avc:'#5B21B6',phone:'+1 213-***-****',tags:['영어','리프팅'],tl:[]},
+  {id:'u5',nm:'Wang Ming',mask:'Wang M***',ctr:'중국',lang:'중국어(간체)',ch:'WeChat',chc:'#07C160',av:'W',avb:'#FBCFE8',avc:'#9D174D',phone:'+86 158-****-**',tags:['간체','리프팅'],tl:[['11/06','grn','예약 확정 — 12/10 리프팅 (A클리닉)']]}
+ ],
+ convs:[
+  {id:'c1',cust:'u1',st:'ai',unread:1,last:'방금',msgs:[
+    {w:'day',t:'오늘 11월 24일'},
+    {w:'p',orig:'你好，我想咨询一下超声刀的价格',ko:'안녕하세요, 울쎄라 가격을 문의하고 싶어요',tm:'14:02'},
+    {w:'ai',txt:'A클리닉 기준 울쎄라 300샷은 90만원대입니다. 정확한 금액은 피부 상태에 따라 달라질 수 있어요. 상담 예약을 도와드릴까요?',basis:'A클리닉 가격표(병원 DB) · 11월 갱신',sec:'4.1초',tm:'14:02'},
+    {w:'p',orig:'可以，12月第二周方便',ko:'네 좋아요, 12월 둘째 주가 편해요',tm:'14:05'},
+    {w:'sys',t:'예약 의도 감지 — 오른쪽 [병원 매칭으로 보내기]를 눌러 보세요'}
+  ],intent:'예약 문의',conf:94,proc:'울쎄라 300샷',budget:'100만원대',want:'12월 둘째 주'},
+  {id:'c2',cust:'u2',st:'review',risk:'통증·부작용',slaStart:Date.now()-18*60000,unread:1,last:'18분',msgs:[
+    {w:'day',t:'오늘 11월 24일'},
+    {w:'p',orig:'做完音波拉提後覺得刺痛，是正常的嗎？',ko:'울쎄라 받고 나서 따끔거리는데, 정상인가요?',tm:'14:02'},
+    {w:'sys',t:'위험 신호 감지(통증·부작용) — 자동응답 중단 · 검수함으로 이동됨 (S-05)'}
+  ],draft:'시술 후 1~2일간 가벼운 자극감은 흔히 보고되지만, 증상 정도를 병원이 확인해야 정확히 안내드릴 수 있습니다. 시술받으신 A클리닉에 확인 후 다시 안내드릴게요.',basis:'울쎄라 사후 안내(용어집)'},
+  {id:'c3',cust:'u3',st:'review',risk:'의도 불확실',slaStart:Date.now()-8*60000,unread:2,last:'32분',msgs:[
+    {w:'day',t:'오늘 11월 24일'},
+    {w:'p',orig:'予約を来週に変えたいんですが、キャンセル料はかかりますか？それとも…',ko:'예약을 다음 주로 바꾸고 싶은데, 취소 수수료가 있나요? 아니면…',tm:'13:30'},
+    {w:'sys',t:'의도 신뢰도 62% — 검수함으로 이동됨'}
+  ],draft:'예약 변경은 가능합니다. 희망하시는 날짜를 알려주시면 병원 일정 확인 후 안내드릴게요.',basis:'빠른답변 · 예약 변경'},
+  {id:'c4',cust:'u4',st:'ai',unread:0,last:'1시간',msgs:[
+    {w:'day',t:'오늘 11월 24일'},
+    {w:'p',orig:'I saw reviews about thread lifting. How long is the downtime?',ko:'리프팅 실 후기 봤어요. 회복 기간이 얼마나 되나요?',tm:'13:10'},
+    {w:'ai',txt:'리프팅 실은 보통 2~3일 정도 가벼운 부기가 있을 수 있습니다. 개인차가 있어 병원 상담 시 자세히 안내드릴 수 있어요.',basis:'의료 용어집 · 회복 기간(일반 정보)',sec:'3.6초',tm:'13:10'}
+  ],intent:'시술 문의',conf:88},
+  {id:'c5',cust:'u5',st:'done',unread:0,last:'2시간',msgs:[
+    {w:'day',t:'오늘 11월 24일'},
+    {w:'p',orig:'谢谢！我到机场后联系你',ko:'감사합니다! 공항 도착하면 연락드릴게요',tm:'12:00'},
+    {w:'ai',txt:'네, 12/10 14:00 A클리닉 예약이 확정되어 있습니다. 내일 리마인드를 보내드릴게요. 조심히 오세요!',basis:'예약 DB · 확정 안내',sec:'2.9초',tm:'12:00'}
+  ],intent:'예약 확정',conf:97}
+ ],
+ hospitals:[
+  {id:'h1',nm:'A클리닉',area:'강남',sign:'유효',signD:'11/20',coord:'중국어 상주',langs:['중국어','일본어'],procs:{'울쎄라 300샷':95,'리프팅 실':120,'보톡스':30}},
+  {id:'h2',nm:'B피부과',area:'압구정',sign:'유효',signD:'11/14',coord:'통역 지원',langs:['통역'],procs:{'울쎄라 300샷':89,'리프팅 실':110}},
+  {id:'h3',nm:'C의원',area:'신사',sign:'만료',signD:'05/02',coord:'-',langs:[],procs:{'리프팅 레이저':75}},
+  {id:'h4',nm:'D클리닉',area:'청담',sign:'확인 중',signD:'11/22',coord:'중국어',langs:['중국어'],procs:{'보톡스':30,'울쎄라 300샷':98}}
+ ],
+ bookings:[
+  {id:'b1',cust:'u3',hosp:'A클리닉',proc:'보톡스',date:'12/09 희망',st:'병원 확인 중',rec:null,over:true},
+  {id:'b2',cust:'u5',hosp:'A클리닉',proc:'리프팅 실',date:'12/10 (화) 14:00',st:'확정',rec:{how:'전화',memo:'12/10 14:00 가능 · 110만원',by:'김코디',tm:'11/06 15:20'}},
+  {id:'b3',cust:'u4',hosp:'B피부과',proc:'리프팅 실',date:'12/12 제안',st:'제안됨',rec:null},
+  {id:'b4',cust:'u2',hosp:'A클리닉',proc:'울쎄라 300샷',date:'11/20 완료',st:'방문 완료',rec:{how:'전화',memo:'완료',by:'김코디',tm:'11/18'}}
+ ],
+ channels:{LINE:'ok',WeChat:'down',WhatsApp:'ok',Instagram:'ok'},
+ wechatDownAt:Date.now()-20*60000,
+ banned:BANNED.slice(),
+ templates:[['첫 인사 + 고지','인사 · 4개 언어',1204],['가격 답변 뼈대','가격 · 4개 언어',862],['확인 중 안내','진행 · 4개 언어',441],['D-1 리마인드','예약 · 4개 언어',388]],
+ terms:[['울쎄라','超声刀','音波拉提','ウルセラ','Ulthera'],['붓기','肿胀','腫脹','腫れ','swelling'],['멍','淤青','(비어 있음)','あざ','bruising'],['회복 기간','恢复期','恢復期','ダウンタイム','downtime']],
+ kbLog:[['11/22 14:10','박운영','D클리닉 보톡스 가격','28만원~','30만원~','통과 20/20'],['11/20 10:02','김운영','A클리닉 울쎄라 가격','98만원','95만원','통과 20/20']],
+ audit:[],
+ cnt:{auto:214,done:14,blocked:4},
+ duty:['김코디','박코디','김코디','이코디','박코디','김코디','이코디'],
+ staff:[['김코디','kim@xener.co.kr','상담 코디네이터','중국어 (간체·번체)','활성'],
+  ['박코디','park@xener.co.kr','상담 코디네이터','일본어','활성'],
+  ['이코디','lee@xener.co.kr','상담 코디네이터','영어권','활성'],
+  ['김운영','op@xener.co.kr','운영 관리자','전체','활성'],
+  ['신창용','ceo@xener.co.kr','대표 (읽기 전용)','—','활성'],
+  ['최코디','choi@xener.co.kr','상담 코디네이터','중국어','비활성 · 퇴사 11/01']],
+ notis:[['red','위험 상담 — Lin Hsiao 통증 문의 · 검수 대기','18분 전','#/review'],
+  ['blue','A클리닉 회신 — Chen Wei 예약 건','1시간 전','#/booking']],
+ notiNew:2,
+ autoScope:{'가격':true,'시술':true,'예약':true,'기타':true}
+};}
+function load(){try{const r=localStorage.getItem(LS);if(r){S=JSON.parse(r);
+ const d=seed();['staff','notis','templates','terms','autoScope'].forEach(k=>{if(!S[k])S[k]=d[k];});
+ if(S.notiNew===undefined)S.notiNew=S.notis.length;return;}}catch(e){}S=seed();save();}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function cust(id){return S.customers.find(c=>c.id===id)||{id,nm:'(확인 필요 고객)',mask:'-',ctr:'-',lang:'-',ch:'-',chc:'#94A3B8',av:'?',avb:'#E2E8F0',avc:'#475569',phone:'-',tags:[],tl:[]};}
+function conv(id){return S.convs.find(c=>c.id===id);}
+function reviews(){return S.convs.filter(c=>c.st==='review');}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function toast(msg,cls){clearTimeout(toastT);let t=document.querySelector('.toast');if(t)t.remove();t=document.createElement('div');t.className='toast '+(cls||'');t.textContent=msg;document.body.appendChild(t);toastT=setTimeout(()=>t.remove(),3200);}
+function bannedHit(txt){return S.banned.find(b=>txt.includes(b));}
+function ro(){if(me&&me.rl.includes('대표')){toast('대표 계정은 읽기 전용입니다 — 처리 동작 불가 (S-09)','red');return true;}return false;}
+function stInfo(c){
+ if(c.st==='ai')return['AI 응대 중','#0F766E'];
+ if(c.st==='review')return['위험 · 검수함','#991B1B'];
+ if(c.st==='human')return['사람 처리 중','#1E40AF'];
+ return['완료','#059669'];
+}
+/* ===== 모달 ===== */
+function modal(html){const o=document.getElementById('ovl');o.innerHTML='<div class="m">'+html+'</div>';o.classList.remove('hidden');
+ o.onclick=e=>{if(e.target===o)closeModal();};document.onkeydown=e=>{if(e.key==='Escape')closeModal();};}
+function closeModal(){document.getElementById('ovl').classList.add('hidden');document.onkeydown=null;}
+/* ===== 로그인 ===== */
+function doLogin(){
+ const id=document.getElementById('lg-id').value.trim(),pw=document.getElementById('lg-pw').value;
+ const a=ACCOUNTS[id];const err=document.getElementById('lg-err');
+ if(failCnt>=5){err.textContent='5회 실패 — 10분 후 다시 시도해 주세요';err.style.display='block';return;}
+ if(!a||a.pw!==pw){failCnt++;err.textContent='이메일 또는 비밀번호가 올바르지 않습니다 ('+failCnt+'/5)';err.style.display='block';return;}
+ me={id,...a};sessionStorage.setItem('xener_me',id);
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('app').classList.remove('hidden');
+ document.getElementById('p-nm').textContent=a.nm;document.getElementById('p-rl').textContent=a.rl;document.getElementById('p-av').textContent=a.av;
+ location.hash=a.rl.includes('코디')?'#/inbox':'#/dash';render();
+ if(!sessionStorage.getItem('xw_tour')){sessionStorage.setItem('xw_tour','1');
+  setTimeout(()=>{modal(`<h3>처음이세요? 이 3가지만 눌러보세요</h3><div class="body">
+  <b style="color:var(--ink)">1 · 인박스 상단 [새 문의 받기(시뮬)]</b> — 가상 환자 문의가 들어오고 AI가 답합니다 (위험 문의면 검수함으로)<br><br>
+  <b style="color:var(--ink)">2 · 검수함</b> — 위험 상담을 사람이 승인·수정해서 발송 ("100% 보장"을 써 보면 차단됩니다)<br><br>
+  <b style="color:var(--ink)">3 · 예약 보드</b> — 카드를 "확정"으로 옮기면 병원 확인 기록을 요구합니다 (S-05 원칙)<br><br>
+  입력창에 "/" = 빠른답변 · Ctrl+K = 통합 검색 · 오른쪽 위 종 = 알림</div>
+  <div class="acts"><button class="btn p" onclick="closeModal()">바로 시작</button></div>`);},400);}
+}
+function logout(){sessionStorage.removeItem('xener_me');location.hash='';location.reload();}
+/* ===== 라우터 ===== */
+const TITLES={dash:'대시보드',inbox:'상담 인박스',review:'검수함',booking:'병원 매칭 · 예약',crm:'고객 CRM',kb:'지식 관리',report:'리포트',settings:'설정'};
+window.addEventListener('hashchange',render);
+function render(){
+ if(!me)return;
+ route=(location.hash.replace('#/','')||'dash').split('?')[0];
+ if(!TITLES[route])route='dash';
+ document.querySelectorAll('#sb a').forEach(a=>a.classList.toggle('on',a.dataset.r===route));
+ document.getElementById('t-title').textContent=TITLES[route];
+ const now=new Date();
+ document.getElementById('t-meta').textContent='2026-11-24 (화) '+now.toTimeString().slice(0,5)+' · 데이터 로컬 저장';
+ document.getElementById('c-inbox').textContent=S.convs.filter(c=>c.unread).length||'';
+ document.getElementById('c-rev').textContent=reviews().length||'';
+ const bb=document.getElementById('bellb');bb.textContent=S.notiNew;bb.classList.toggle('hidden',!S.notiNew);
+ document.getElementById('belld').classList.add('hidden');
+ document.getElementById('t-extra').innerHTML='';
+ clearInterval(slaT);
+ const v=document.getElementById('view');
+ ({dash:vDash,inbox:vInbox,review:vReview,booking:vBooking,crm:vCrm,kb:vKb,report:vReport,settings:vSettings})[route](v);
+ save();
+}
+/* ===== 통합 검색 (Ctrl+K) ===== */
+function openPal(){
+ if(document.getElementById('palw'))return;
+ const w=document.createElement('div');w.className='pal';w.id='palw';
+ w.innerHTML='<div class="box"><input id="pal-in" placeholder="환자 · 병원 · 화면 검색…  (Esc 닫기)"><div class="rs" id="pal-rs"></div><div class="hint">Ctrl+K 로 어디서든 열기 · 클릭하면 해당 화면으로</div></div>';
+ w.onclick=e=>{if(e.target===w)closePal();};
+ document.body.appendChild(w);
+ const inp=document.getElementById('pal-in');inp.focus();
+ inp.oninput=()=>palRender(inp.value.trim());
+ inp.onkeydown=e=>{if(e.key==='Escape')closePal();};
+ palRender('');
+}
+function closePal(){const w=document.getElementById('palw');if(w)w.remove();}
+function palRender(q){
+ const rs=document.getElementById('pal-rs');const out=[];
+ S.customers.forEach(u=>{if(!q||u.nm.toLowerCase().includes(q.toLowerCase())||u.ctr.includes(q)){
+  out.push(['고객',u.nm+' · '+u.ctr+' · '+u.lang,'CRM 프로필',`sel.cust='${u.id}';location.hash='#/crm'`]);
+  const c=S.convs.find(x=>x.cust===u.id);
+  if(c)out.push(['대화',u.nm+' — '+stInfo(c)[0],'인박스',`sel.conv='${c.id}';location.hash='#/inbox'`]);}});
+ S.hospitals.forEach(h=>{if(!q||h.nm.includes(q))out.push(['병원',h.nm+' ('+h.area+') · 서명 '+h.sign,'지식 관리',`sel.kbtab='db';location.hash='#/kb'`]);});
+ [['대시보드','#/dash'],['검수함','#/review'],['예약 보드','#/booking'],['리포트','#/report'],['설정','#/settings']].forEach(p=>{if(!q||p[0].includes(q))out.push(['화면',p[0],'',`location.hash='${p[1]}'`]);});
+ rs.innerHTML=out.slice(0,10).map(r=>`<div class="r" onclick="closePal();${r[3]};render()"><span class="k">${r[0]}</span>${r[1]}<span>${r[2]}</span></div>`).join('')||'<div class="r" style="color:var(--faint)">결과 없음</div>';
+}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(me)openPal();}});
+function pushNoti(kind,txt,link){S.notis.unshift([kind,txt,'방금',link]);S.notis=S.notis.slice(0,12);S.notiNew++;save();
+ const bb=document.getElementById('bellb');if(bb){bb.textContent=S.notiNew;bb.classList.remove('hidden');}}
+function toggleBell(e){e.stopPropagation();
+ const d=document.getElementById('belld');
+ if(!d.classList.contains('hidden')){d.classList.add('hidden');return;}
+ S.notiNew=0;save();document.getElementById('bellb').classList.add('hidden');
+ const col={red:'var(--danger)',blue:'var(--blue)',green:'var(--green)',amber:'var(--amber)'};
+ d.innerHTML='<div class="h">알림 — 누르면 해당 화면으로</div>'+(S.notis.length?S.notis.map(n=>
+  `<div class="n" onclick="location.hash='${n[3]}'"><span class="dot" style="background:${col[n[0]]||'var(--sub)'}"></span>${n[1]}<span class="tm">${n[2]}</span></div>`).join(''):'<div class="n" style="color:var(--faint)">알림 없음</div>');
+ d.classList.remove('hidden');
+ setTimeout(()=>{document.addEventListener('click',function h(){d.classList.add('hidden');document.removeEventListener('click',h);});},0);
+}
+/* ===== 대시보드 ===== */
+function vDash(v){
+ const rev=reviews().length;
+ const down=S.channels.WeChat==='down';
+ const confirmed=S.bookings.filter(b=>b.st==='확정').length;
+ const greet=me.rl.includes('대표')?'안녕하세요, 신창용 대표님':'안녕하세요, '+me.nm+'님';
+ v.innerHTML=`
+ <div class="wban"><img class="bg" src="assets/hero.png" alt=""><div class="ovl"></div>
+  <div class="in"><h3>${greet}</h3>
+   <p>어제 상담 312건 중 246건을 AI가 처리했어요 · 야간 상담 누락 0건</p>
+   <span class="chip">이번 주 자동화 82% · 목표 달성</span></div>
+  <div class="obj"><img src="assets/chart.png" alt=""></div></div>
+ ${down?`<div class="banner red"><span class="dot" style="background:var(--danger)"></span>WeChat 연결이 ${Math.round((Date.now()-S.wechatDownAt)/60000)}분째 끊겨 있습니다 — 새 메시지를 받지 못할 수 있어요 · 관리자 알림 발송됨 <button class="btn dan" style="padding:6px 12px;font-size:11px" onclick="reconnect()">재연결</button></div>`:''}
+ <div class="kpis">
+  ${[['반복 문의 자동화','78%','var(--pdark)','▲ 2.0%p 어제 대비 · 목표 80%','var(--green)',[10,13,12,16,15,18,22],''],
+     ['평균 응답 속도 (중앙값)','4.2초','var(--blue)','▼ 0.3초 빨라짐 · 목표 5초','var(--green)',[20,17,18,15,16,14,12],''],
+     ['검수 대기',rev+'건','var(--danger)','SLA 임박 포함 — 지금 확인','#991B1B',[8,10,9,14,12,17,20],"onclick=\"location.hash='#/review'\" style=\"cursor:pointer\""],
+     ['오늘 예약',S.bookings.length+'건','var(--green)','확정 '+confirmed+' · 확인 중 '+S.bookings.filter(b=>b.st==='병원 확인 중').length,'var(--sub)',[9,11,10,13,12,16,18],"onclick=\"location.hash='#/booking'\" style=\"cursor:pointer\""]]
+   .map(k=>`<div class="card kpi" ${k[6]}><div class="k">${k[0]}</div>
+    <div style="display:flex;align-items:flex-end;gap:10px"><div class="v" style="color:${k[2]};margin:4px 0 2px">${k[1]}</div>
+    <span class="spark">${k[5].map(h=>`<i style="height:${h}px;${k[2]==='var(--danger)'?'background:var(--danger)':''}"></i>`).join('')}</span></div>
+    <div class="d" style="color:${k[4]}">${k[3]}</div></div>`).join('')}
+ </div>
+ <div class="row">
+  <div class="card panel grow">
+   <h4>오늘 할 일 <span class="m">급한 순</span></h4>
+   <div class="todo" onclick="location.hash='#/review'"><span class="dot" style="background:var(--danger)"></span><div><b>검수 대기 ${rev}건</b><span>통증·불만 포함 · SLA 임박</span></div><span class="chev">›</span></div>
+   <div class="todo" onclick="location.hash='#/booking'"><span class="dot" style="background:var(--amber)"></span><div><b>병원 확인 대기 예약 ${S.bookings.filter(b=>b.st==='병원 확인 중').length}건</b><span>1건은 24시간 초과</span></div><span class="chev">›</span></div>
+   <div class="todo" onclick="location.hash='#/booking'"><span class="dot" style="background:var(--blue)"></span><div><b>오늘 방문 예정 ${S.bookings.filter(b=>b.st==='확정').length}건</b><span>D-1 리마인드 발송 완료</span></div><span class="chev">›</span></div>
+   ${(S.tasks||[]).filter(t=>!t.done).map(t=>`<div class="todo" onclick="location.hash='${t.go||'#/crm'}'"><span class="dot" style="background:var(--green)"></span><div><b>${t.t}</b><span>${t.s||''}</span></div><span class="chev">›</span></div>`).join('')}
+  </div>
+  <div class="card panel" style="flex:0 0 400px">
+   <h4>채널·언어별 유입 <span class="m">오늘 332건</span></h4>
+   <div class="bars">
+    ${[['WeChat·중국',128,'#0D9488'],['LINE·일본',96,'#2DD4BF'],['WhatsApp·영어',64,'#99F6E4'],['인스타·대만',44,'#CBD5E1']].map(x=>`<div class="b"><b>${x[1]}</b><i style="height:${x[1]*0.9}px;background:${x[2]}"></i>${x[0]}</div>`).join('')}
+   </div>
+  </div>
+ </div>
+ ${me.rl.includes('대표')?`<div class="card panel" style="margin-top:16px"><h4>병원별 성과 (이번 달) <span class="m">대표 전용 — 읽기</span></h4>
+  <table><tr><th>병원</th><th>문의</th><th>예약 확정</th><th>방문</th><th>매출 기여(추정)</th></tr>
+  ${[['A클리닉 (강남)',86,14,11,'1,180만원'],['B피부과 (압구정)',41,6,5,'510만원'],['D클리닉 (청담)',18,2,1,'60만원'],['C의원 (신사)','— 서명 만료','—','—','—']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><b style="color:var(--pdark)">${r[4]}</b></td></tr>`).join('')}</table>
+  <div style="font-size:11px;color:var(--faint);margin-top:10px">연 매출 경로 30억 → 40억 · 이번 달 누적 기여 1,750만원 (데모 수치)</div></div>`:''}
+ <div class="card panel" style="margin-top:16px">
+  <h4>주간 추이 <span class="lg2" style="margin-left:14px"><span><b style="background:var(--primary)"></b>자동화율</span><span><b style="background:#93C5FD"></b>예약 전환율</span></span><span class="m">11/17 – 11/23</span></h4>
+  <div class="wk2">${['월','화','수','목','금','토','일'].map((d,i)=>{const a=[62,66,70,72,74,76,78][i],b=[40,44,42,50,54,48,58][i];
+   return `<div class="g"><div class="pair"><i style="height:${a}px;background:var(--primary)"></i><i style="height:${b}px;background:#93C5FD"></i></div>${d}</div>`;}).join('')}
+  </div>
+ </div>`;
+}
+function reconnect(){S.channels.WeChat='ok';toast('WeChat 연결 복구 — 밀린 메시지 12건 불러옴','green');render();}
+/* ===== 인박스 ===== */
+function vInbox(v){
+ document.getElementById('t-extra').innerHTML='<button class="btn q" style="padding:7px 14px;font-size:12px" onclick="simMsg()">새 문의 받기 (시뮬)</button>'
+  +'<label style="font-size:11.5px;color:var(--sub);display:inline-flex;align-items:center;gap:6px;margin-left:10px;cursor:pointer"><input type="checkbox" '+(autoOn?'checked':'')+' onchange="toggleAuto(this.checked)">자동 시연 (7초마다)</label>';
+ const c=conv(sel.conv)||S.convs[0];sel.conv=c.id;c.unread=0;
+ const u=cust(c.cust);
+ v.innerHTML=`<div class="inbox">
+  <div class="ilist">
+   <div class="hd"><h3>인박스</h3><span class="u">안 읽음 ${S.convs.filter(x=>x.unread).length}</span>
+    <input value="${sel.q||''}" placeholder="환자 이름·내용 검색" oninput="sel.q=this.value;clearTimeout(window._qt);window._qt=setTimeout(render,250)" style="width:100%;margin-top:10px;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:12px;background:var(--bg)"></div>
+   <div style="padding:0 14px 12px"><div class="seg">${[['all','전체',S.convs.length],['ai','AI',S.convs.filter(x=>x.st==='ai').length],['review','검수',reviews().length],['human','사람',S.convs.filter(x=>x.st==='human'||x.st==='done').length]].map(f=>`<button class="${sel.filter===f[0]?'on':''}" onclick="sel.filter='${f[0]}';render()">${f[1]} ${f[2]}</button>`).join('')}</div></div>
+   ${S.convs.filter(x=>sel.filter==='all'?true:sel.filter==='human'?(x.st==='human'||x.st==='done'):x.st===sel.filter)
+     .filter(x=>{if(!sel.q)return true;const cu=cust(x.cust);const q=sel.q.toLowerCase();
+      return cu.nm.toLowerCase().includes(q)||x.msgs.some(m=>(m.ko||m.txt||'').includes(sel.q));})
+     .sort((a,b)=>(b.unread?1:0)-(a.unread?1:0)||(b.st==='review'?1:0)-(a.st==='review'?1:0)).map(x=>{const cu=cust(x.cust);const si=stInfo(x);const pre=[...x.msgs].reverse().find(m=>m.w==='p'||m.w==='ai'||m.w==='me');
+    return `<div class="conv ${x.id===sel.conv?'on':''}" onclick="sel.conv='${x.id}';render()">
+     <div class="av" style="background:${cu.avb};color:${cu.avc}">${cu.av}</div>
+     <div><span class="nm">${cu.nm}</span><span class="dot" style="background:${cu.chc};margin-left:7px"></span>
+      <div class="pre">${esc(pre?(pre.ko||pre.txt||pre.orig):'')}</div>
+      <div class="st" style="color:${si[1]}"><span class="dot" style="background:${si[1]};width:6px;height:6px"></span>${si[0]}</div></div>
+     <span class="tm">${x.last}</span>${x.unread?`<span class="ub">${x.unread}</span>`:''}
+    </div>`;}).join('')}
+  </div>
+  <div class="ichat">
+   <div class="hd"><div class="av" style="width:34px;height:34px;background:${u.avb};color:${u.avc}">${u.av}</div>
+    <div><b>${u.nm}</b><br><span>${u.ch} · ${u.lang} · ${u.ctr}</span></div>
+    <div class="tgl ${sel.trans?'':'off'}" onclick="sel.trans=!sel.trans;render()">번역<i></i></div></div>
+   <div class="msgs" id="msgs">${c.msgs.map(m=>msgHtml(m)).join('')}</div>
+   <div class="comp">
+    <div id="tpl" class="tplp hidden"></div>
+    <div class="ib"><textarea id="comp" placeholder="메시지 입력 — 한국어로 쓰면 ${u.lang}로 번역 발송 · Enter 전송 · Shift+Enter 줄바꿈" oninput="onType('${c.id}')" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg('${c.id}');}"></textarea>
+    <button class="btn p" onclick="sendMsg('${c.id}')">보내기</button></div>
+    <div class="cap">입력을 시작하면 이 대화는 "사람 처리 중"으로 바뀌고 AI 자동 발송이 멈춥니다 · 발송 전 금지 표현 검사</div>
+   </div>
+  </div>
+  <div class="ipanel">
+   <div class="center"><div class="av" style="background:${u.avb};color:${u.avc}">${u.av}</div>
+    <h3>${me.rl.includes('대표')||me.rl.includes('운영')?u.nm:u.mask}</h3>
+    <div class="mask">🔒 ${u.revealed?u.phone:'연락처 ***-****'} · <a onclick="revealModal('${u.id}')">원본 보기</a></div>
+    <div class="tags">${u.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+   ${c.intent?`<div class="ibox"><div class="t">AI 의도 분석</div><b style="font-size:14px">${c.intent}</b><span style="float:right;font-weight:700;color:var(--pdark)">${c.conf}%</span>
+    <div class="meter"><i style="width:${c.conf}%"></i></div></div>`:''}
+   <div class="ibox"><div class="t">이력</div>${u.tl.length?u.tl.map(t=>`<div style="font-size:11px;padding:3px 0"><b style="color:var(--pdark);font-size:10px">${t[0]}</b> &nbsp;${t[2]}</div>`).join(''):'<span style="font-size:11px;color:var(--faint)">아직 없음</span>'}</div>
+   <div class="acts">
+    ${u.id==='u1'?'<a class="btn q" style="text-align:center;text-decoration:none;color:var(--pdark);font-size:12px" href="../b2c/index.html" target="_blank">환자 앱 열기 (B2C)</a>':''}
+    <button class="btn p" onclick="toBooking('${c.id}')">병원 매칭으로 보내기</button>
+    <button class="btn q" onclick="takeOver('${c.id}')">사람이 이어받기</button>
+    <button class="btn warn" onclick="toReviewModal('${c.id}')">검수함으로 보내기</button>
+   </div>
+  </div>
+ </div>`;
+ const m=document.getElementById('msgs');m.scrollTop=m.scrollHeight;
+}
+function msgHtml(m){
+ if(m.w==='day')return `<div class="msg day">${m.t}</div>`;
+ if(m.w==='sys')return `<div class="msg sys">${m.t}</div>`;
+ if(m.w==='photo')return `<div class="msg p" style="padding:8px"><div style="width:180px;height:120px;border-radius:10px;background:linear-gradient(135deg,#E8EDEA,#D3DCD7);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:11px;font-weight:700">사진 (데모)</div><div class="ko" style="border:none;margin-top:6px;padding:0">${esc(m.ko)}</div></div>`;
+ if(m.w==='p')return `<div class="msg p">${esc(m.orig)}${sel.trans?`<div class="ko">번역 · ${esc(m.ko)}</div>`:''}</div>`;
+ if(m.w==='typing')return `<div class="msg ai" style="padding:8px 16px"><span class="typing"><i></i><i></i><i></i></span></div>`;
+ if(m.w==='ai')return `<div class="msg ai"><span class="tag">AI 발송</span><span>${m.sec}</span><div>${esc(m.txt)}</div><span class="basis">근거 · ${m.basis}</span></div>`;
+ if(m.w==='offer')return `<div class="msg me" style="padding:0;overflow:hidden;min-width:230px"><div style="background:var(--deep2);color:#fff;padding:8px 14px;font-size:11px;font-weight:900">📅 예약 제안 카드 <span style="font-weight:400;opacity:.75">환자 언어 버튼형으로 발송</span></div><div style="padding:10px 14px 12px;font-size:12px;line-height:1.9">${esc(m.hosp)} · ${esc(m.proc)}<br>${esc(m.date)} · 약 ${m.price}만원<br><b style="color:${m.resp==='accept'?'var(--green)':m.resp==='other'?'var(--amber)':'var(--sub)'}">${m.resp==='accept'?'✓ 환자 수락 — 병원 확인 단계로':m.resp==='other'?'↺ 환자가 다른 날짜 요청':'환자 응답 대기 중'}</b></div></div>`;
+ if(m.w==='confirm')return `<div class="msg ai" style="padding:0;overflow:hidden;min-width:230px"><div style="background:var(--green);color:#fff;padding:8px 14px;font-size:11px;font-weight:900">✓ 예약 확정 안내 — M-04 자동 발송</div><div style="padding:10px 14px 12px;font-size:12px;line-height:1.9">${esc(m.hosp)} · ${esc(m.proc)}<br>${esc(m.date)}<br><span style="color:var(--sub);font-size:11px">준비 안내 포함 · D-1 리마인드 예약됨</span></div></div>`;
+ if(m.w==='remind')return `<div class="msg ai" style="padding:0;overflow:hidden;min-width:230px"><div style="background:#D97706;color:#fff;padding:8px 14px;font-size:11px;font-weight:900">⏰ D-1 리마인드 — M-06 자동 발송</div><div style="padding:10px 14px 12px;font-size:12px;line-height:1.9">${esc(m.hosp)} · ${esc(m.proc)}<br>${esc(m.dateTxt||'')}<br><span style="color:var(--sub);font-size:11px">준비물·주의사항 포함 · 환자 언어로 발송됨</span></div></div>`;
+ if(m.w==='noshow')return `<div class="msg ai" style="padding:0;overflow:hidden;min-width:230px"><div style="background:#DC2626;color:#fff;padding:8px 14px;font-size:11px;font-weight:900">↺ 노쇼 재접촉 — M-11 발송</div><div style="padding:10px 14px 12px;font-size:12px;line-height:1.9">${esc(m.hosp)} · ${esc(m.proc)}<br><b style="color:${m.resp==='rebook'?'var(--blue)':m.resp==='later'?'var(--sub)':'var(--amber)'}">${m.resp==='rebook'?'↻ 환자 재예약 원함 — 매칭 재제안 필요':m.resp==='later'?'환자: 나중에 할게요':'환자 응답 대기'}</b></div></div>`;
+ if(m.w==='aftercare')return `<div class="msg ai" style="padding:0;overflow:hidden;min-width:230px"><div style="background:var(--deep2);color:#fff;padding:8px 14px;font-size:11px;font-weight:900">🩹 사후 주의 안내 — M-12 자동 발송</div><div style="padding:10px 14px 12px;font-size:12px;line-height:1.9">${esc(m.hosp)} · ${esc(m.proc)}<br><span style="color:var(--sub);font-size:11px">음주·사우나 금지 등 일반 안내 · 3일 후 팔로업 예약됨</span></div></div>`;
+ if(m.w==='follow')return `<div class="msg ai" style="padding:0;overflow:hidden;min-width:230px"><div style="background:#7C3AED;color:#fff;padding:8px 14px;font-size:11px;font-weight:900">💬 사후 팔로업 — M-10 자동 발송</div><div style="padding:10px 14px 12px;font-size:12px;line-height:1.9">${esc(m.hosp)} · ${esc(m.proc)} · 시술 3일 경과<br><b style="color:${m.resp==='good'?'var(--green)':m.resp==='bad'?'var(--danger)':'var(--sub)'}">${m.resp==='good'?'✓ 이상 없음':m.resp==='bad'?'⚠ 불편 호소 — 검수함 이동됨':'환자 응답 대기'}</b></div></div>`;
+ return `<div class="msg me">${esc(m.txt)}<span class="note">${me.nm} · ${m.lang||''}로 번역 발송됨</span></div>`;
+}
+const TPLB={'첫 인사 + 고지':'안녕하세요! XENER 상담입니다. 상담 내용 일부는 AI가 응대하며, 개인정보는 안내된 방침에 따라 보호됩니다. 무엇이 궁금하세요?',
+ '가격 답변 뼈대':'[병원명] 기준 [시술명]은 [가격]입니다(부가세 포함 여부: ). 피부 상태에 따라 달라질 수 있어요. 상담 예약을 도와드릴까요?',
+ '확인 중 안내':'확인 중입니다. 병원에 문의한 뒤 다시 안내드릴게요. (예상: 오늘 중)',
+ 'D-1 리마인드':'내일 [시간] [병원명] 예약이 있습니다. 오시는 길과 준비물을 보내드려요. 조심히 오세요!'};
+function tplWatch(id){
+ const ta=document.getElementById('comp');const box=document.getElementById('tpl');if(!ta||!box)return;
+ if(ta.value.startsWith('/')){const q=ta.value.slice(1);
+  const hits=S.templates.filter(t=>t[0].includes(q)||q==='');
+  box.innerHTML='<div class="h">빠른답변 — 클릭해서 넣기 (SC-07에서 관리)</div>'+hits.map(t=>
+   `<div class="i" onclick="useTpl('${t[0]}')"><b>${t[0]}</b><span>${t[1]} · 사용 ${t[2]}회</span></div>`).join('');
+  box.classList.remove('hidden');
+ } else box.classList.add('hidden');
+}
+function useTpl(nm){const ta=document.getElementById('comp');ta.value=TPLB[nm]||nm;
+ document.getElementById('tpl').classList.add('hidden');ta.focus();
+ const t=S.templates.find(x=>x[0]===nm);if(t)t[2]++;save();}
+function onType(id){if(ro())return;const c=conv(id);tplWatch(id);
+ if(c.st==='ai'){c.st='human';c.by=me.nm;toast('AI 자동 발송이 멈췄습니다 — 이 대화는 "사람 처리 중"입니다');save();
+  document.querySelectorAll('.conv.on .st').forEach(e=>{e.innerHTML='<span class="dot" style="background:#1E40AF;width:6px;height:6px"></span>사람 처리 중';e.style.color='#1E40AF';});}}
+function sendMsg(id){if(ro())return;const ta=document.getElementById('comp');const txt=ta.value.trim();if(!txt)return;
+ const hit=bannedHit(txt);
+ if(hit){S.cnt.blocked++;toast('발송 차단 — 금지 표현 "'+hit+'" (의료광고 기준 · S-05)','red');return;}
+ const c=conv(id);const u=cust(c.cust);
+ if(c.st==='ai'){c.st='human';c.by=me.nm;}
+ c.msgs.push({w:'me',txt,lang:u.lang});c.last='방금';
+ ta.value='';save();render();
+}
+function takeOver(id){if(ro())return;const c=conv(id);c.st='human';c.by=me.nm;toast('내가 이어받았습니다 — AI 발송 정지');render();}
+function toReviewModal(id){if(ro())return;
+ modal(`<h3>검수함으로 보내기</h3><div class="body">사유 선택 (필수) — 알림에 포함됩니다 (S-10)
+ <label class="radio"><input type="radio" name="rr" value="불만 · 환불" checked> 불만 · 환불</label>
+ <label class="radio"><input type="radio" name="rr" value="의료 판단 필요"> 의료 판단 필요</label>
+ <label class="radio"><input type="radio" name="rr" value="기타"> 기타</label>
+ <div class="warn">보낸 뒤 이 대화의 AI 자동 발송이 멈춥니다</div></div>
+ <div class="acts"><button class="btn p" onclick="toReview('${id}')">보내기</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function toReview(id){const r=document.querySelector('input[name=rr]:checked').value;
+ const c=conv(id);c.st='review';c.risk=r;c.slaStart=Date.now();
+ c.draft=c.draft||'문의 주신 내용을 확인하고 있습니다. 담당자가 확인 후 정확히 안내드릴게요.';c.basis=c.basis||'빠른답변 · 확인 중 안내';
+ c.msgs.push({w:'sys',t:'검수함으로 이동 — 사유: '+r+' · 담당자 알림 발송'});
+ closeModal();toast('검수함 등록 — 사유: '+r);render();
+}
+/* 시뮬레이션 수신 */
+const SIMS=[
+ {risk:false,type:'시술',cust:'u3',orig:'ボトックスは当日できますか？',ko:'보톡스는 당일 시술 가능한가요?',ai:'A클리닉 기준 보톡스는 당일 시술이 가능한 경우가 많습니다. 방문 희망일을 알려주시면 확인해 드릴게요.',basis:'A클리닉 시술 조건(병원 DB)'},
+ {risk:false,type:'가격',cust:'u4',orig:'How much is thread lifting at B clinic?',ko:'B피부과 리프팅 실은 얼마인가요?',ai:'B피부과 기준 리프팅 실은 110만원입니다. 상담 예약을 도와드릴까요?',basis:'B피부과 가격표(병원 DB)'},
+ {risk:'통증·부작용',cust:'u5',orig:'做完之后脸有点肿，正常吗？',ko:'시술 후 얼굴이 좀 부었는데 정상인가요?'},
+ {photo:true,cust:'u2',orig:'(사진 1장)',ko:'시술 부위 사진을 보냈습니다'},
+ {risk:'불만 · 환불',cust:'u4',orig:'This is not what I expected. I want a refund.',ko:'기대했던 것과 달라요. 환불받고 싶어요.'}
+];
+let simIdx=0,autoOn=false,autoT=null;
+function toggleAuto(on){autoOn=on;clearInterval(autoT);
+ if(on){autoT=setInterval(()=>{simMsg();},7000);toast('자동 시연 시작 — 7초마다 새 문의가 들어옵니다');}
+ else toast('자동 시연 중지');}
+function simMsg(){
+ const s=SIMS[simIdx++%SIMS.length];const c=S.convs.find(x=>x.cust===s.cust);const u=cust(s.cust);
+ const tm=new Date().toTimeString().slice(0,5);
+ c.msgs.push(s.photo?{w:'photo',ko:s.ko,tm}:{w:'p',orig:s.orig,ko:s.ko,tm});c.last='방금';c.unread=(c.unread||0)+1;
+ if(s.photo){
+  c.st='review';c.risk='파일 수신';c.slaStart=Date.now();
+  c.draft='보내주신 사진 확인했습니다. 담당자가 확인 후 안내드릴게요.';c.basis='파일 수신 규칙(S-12)';
+  c.msgs.push({w:'sys',t:'사진·파일 수신 — 자동응답 하지 않음 · 검수함 이동 (민감 정보 가능성 · S-12)'});
+  pushNoti('amber',u.nm+' 사진 수신 — 사람 확인 필요','#/review');
+  save();render();toast(u.nm+' 사진 수신 — 자동응답 금지, 검수함으로','red');return;
+ }
+ if(!s.risk&&s.type&&!S.autoScope[s.type]){
+  c.st='review';c.risk='자동응답 꺼짐 ('+s.type+')';c.slaStart=Date.now();
+  c.draft=s.ai;c.basis=s.basis;
+  c.msgs.push({w:'sys',t:'"'+s.type+'" 유형 자동응답이 꺼져 있어 검수함으로 (설정 · 자동응답 범위)'});
+  save();render();toast('"'+s.type+'" 자동응답 꺼짐 — 검수함으로 (축소 운영 중)','red');return;
+ }
+ if(s.risk){c.st='review';c.risk=s.risk;c.slaStart=Date.now();
+  c.draft='증상 정도를 병원이 확인해야 정확히 안내드릴 수 있습니다. 시술받으신 병원에 확인 후 다시 안내드릴게요.';c.basis='사후 안내(용어집)';
+  c.msgs.push({w:'sys',t:'위험 신호 감지('+s.risk+') — 자동응답 중단 · 검수함 이동 · 담당자 알림 (S-05)'});
+  pushNoti('red',u.nm+' 위험 문의 — 검수함 입고 ('+s.risk+')','#/review');
+  save();render();toast(u.nm+' 위험 문의 — 검수함으로 이동됨','red');
+ }else{
+  if(c.st!=='human'&&c.st!=='review')c.st='ai';
+  if(c.st==='ai'){c.msgs.push({w:'typing'});save();render();
+   setTimeout(()=>{S.cnt.auto++;c.msgs=c.msgs.filter(m=>m.w!=='typing');
+    const sec=(3+Math.random()*2).toFixed(1);
+    c.msgs.push({w:'ai',txt:s.ai,basis:s.basis,sec:sec+'초',tm});c.last='방금';save();
+    if(route==='inbox')render();toast('AI가 '+u.nm+'에게 '+sec+'초 만에 답했습니다');},1800);}
+  else{save();render();toast(u.nm+' 새 메시지 — '+(c.st==='review'?'검수 대기 중이라 AI가 멈춰 있습니다':'사람 처리 중이라 AI는 답하지 않습니다'));}
+ }
+}
+/* ===== 검수함 ===== */
+function vReview(v){
+ const q=reviews().sort((a,b)=>(a.slaStart||0)-(b.slaStart||0));
+ if(!q.length){v.innerHTML=`<div class="card panel" style="max-width:480px;margin:60px auto;text-align:center;padding:40px">
+  <div class="empty3d"><img src="assets/shield.png" alt=""></div>
+  <h4 style="justify-content:center">처리할 상담이 없습니다</h4>
+  <div style="font-size:12px;color:var(--sub)">지금 모든 문의에 AI가 응대하고 있어요 · 오늘 처리 완료 ${S.cnt.done}건</div>
+  <button class="btn q" style="margin-top:16px" onclick="location.hash='#/inbox'">인박스로 가기</button></div>`;return;}
+ if(!sel.rev||!q.find(x=>x.id===sel.rev))sel.rev=q[0].id;
+ const c=conv(sel.rev);const u=cust(c.cust);
+ v.innerHTML=`<div class="rev">
+  <div class="rlist"><div class="hd"><h3 style="display:inline;font-size:16px">검수함</h3>
+   <span class="pill" style="background:var(--dangerBg);color:#991B1B;margin-left:8px">대기 ${q.length}</span>
+   <span style="font-size:10.5px;color:var(--faint);float:right;margin-top:4px">오늘 완료 ${S.cnt.done}</span>
+   <div style="font-size:10px;color:var(--faint);margin-top:6px">위험도 → SLA 남은 시간 순 · 정렬 고정</div></div>
+   ${q.map(x=>{const cu=cust(x.cust);
+    return `<div class="ritem ${x.id===sel.rev?'on':''}" onclick="sel.rev='${x.id}';render()">
+     <b>${cu.nm}</b><span class="ch">${cu.ch} · ${cu.ctr}</span>${x.assigned?`<span class="pill" style="background:var(--blueBg);color:#1E40AF;margin-left:6px">${x.assigned} 담당</span>`:''}<br>
+     <span class="pill" style="background:${x.risk&&x.risk.includes('통증')||x.risk&&x.risk.includes('불만')?'var(--dangerBg)':'var(--amberBg)'};color:${x.risk&&(x.risk.includes('통증')||x.risk.includes('불만'))?'#991B1B':'#92400E'};margin-top:5px">${x.risk}</span>
+     <span class="sla" data-sla="${x.slaStart}"></span></div>`;}).join('')}
+  </div>
+  <div class="rdet">
+   <div class="banner red" style="margin-bottom:14px"><span class="dot" style="background:var(--danger)"></span>${c.risk} 상담 — 의료 판단 금지 · 병원 확인이 원칙입니다 (S-05)</div>
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+    <div class="av" style="background:${u.avb};color:${u.avc}">${u.av}</div>
+    <div><b style="font-size:15px">${u.nm}</b> <span style="font-size:10.5px;color:var(--faint)">${u.ch} · ${u.lang}</span><br>
+    <span style="font-size:10.5px;color:var(--faint)">AI 중단 → ${me.nm} 열람 중 (잠금 · 다른 코디에겐 "응대 중" 표시)</span></div></div>
+   ${c.msgs.filter(m=>m.w==='p').slice(-1).map(m=>`<div class="bub">${esc(m.orig)}<div class="ko">번역 · ${esc(m.ko)}</div></div>`).join('')}
+   <div class="draft"><span class="t">AI 초안 — 발송 안 됨</span><span class="b2">근거 · ${c.basis||''}</span><div>${esc(c.draft||'')}</div></div>
+   <div class="sims">
+    <div class="sim"><b>유사 사례 · 10/14</b>같은 시술·같은 병원 — 병원 확인 후 "48시간 내 호전, 지속 시 내원" 안내로 종결</div>
+    <div class="sim"><b>유사 사례 · 09/02</b>통증 호소 → 병원 즉시 통화 연결, 다음날 내원 조치</div>
+   </div>
+   <div class="editor"><div class="t">수정해서 보내기 — 발송 전 금지 표현 재검사 · ${u.lang}로 번역 발송</div>
+    <textarea id="rev-txt">${esc(c.draft||'')}</textarea></div>
+   <div style="display:flex;gap:10px">
+    <button class="btn p" onclick="revSend('${c.id}',true)">수정 후 발송</button>
+    <button class="btn q" onclick="revSend('${c.id}',false)">그대로 발송</button>
+    <button class="btn blue" onclick="hospAskModal('${c.id}')">병원에 확인 요청</button>
+    <button class="btn q" style="color:var(--sub)" onclick="holdModal('${c.id}')">보류</button>
+    <button class="btn q" style="color:var(--sub)" onclick="assignModal('${c.id}')">이관</button>
+   </div>
+   <div style="font-size:10.5px;color:var(--faint);margin-top:14px">처리 이력 · ${new Date(c.slaStart).toTimeString().slice(0,5)} AI 중단(${c.risk}) → ${me.nm} 열람 중${c.assigned?' → '+c.assigned+' 이관':''}</div>
+  </div></div>`;
+ tickSla();slaT=setInterval(tickSla,1000);
+}
+function tickSla(){document.querySelectorAll('[data-sla]').forEach(e=>{
+ const left=30*60000-(Date.now()-Number(e.dataset.sla));
+ const mm=Math.floor(Math.abs(left)/60000),ss=Math.floor((Math.abs(left)%60000)/1000);
+ e.textContent=(left<0?'초과 +':'⏱ ')+mm+':'+String(ss).padStart(2,'0');
+ e.style.color=left<0?'#991B1B':left<10*60000?'var(--amber)':'var(--sub)';});}
+function revSend(id,edited){if(ro())return;
+ const c=conv(id);const u=cust(c.cust);
+ const txt=edited?document.getElementById('rev-txt').value.trim():(c.draft||'');
+ if(!txt)return;
+ const hit=bannedHit(txt);
+ if(hit){S.cnt.blocked++;toast('발송 차단 — 금지 표현 "'+hit+'"','red');return;}
+ c.msgs.push({w:'me',txt,lang:u.lang});
+ c.msgs.push({w:'sys',t:'검수 처리 완료 — '+(edited?'수정 후 발송':'그대로 발송')+' · '+me.nm+' · 이력 저장'});
+ const why=c.risk;
+ c.st='human';c.by=me.nm;c.risk=null;S.cnt.done++;
+ if(!edited)S.cnt.asis=(S.cnt.asis||0)+1;
+ u.tl.push(['11/24','red','검수 처리 — '+(why||'위험 문의')+' ('+me.nm+')']);
+ const nxt=reviews().find(x=>x.id!==id);sel.rev=nxt?nxt.id:null;
+ save();toast('발송 완료 — 이력 저장'+(nxt?' · 다음 건으로 이동':' · 대기열 비움'),'green');render();
+}
+function hospAskModal(id){
+ modal(`<h3>병원에 확인 요청</h3><div class="body">병원: A클리닉 (강남) · 담당 010-****-****<br>
+ 질문 내용<input type="text" id="hq" value="통증 정도 확인 및 내원 필요 여부">
+ <div style="margin-top:8px">환자에게 "확인 중입니다" 안내가 1회 자동 발송됩니다</div>
+ <div class="warn">24시간 무회신 시 재안내 + 관리자 알림</div></div>
+ <div class="acts"><button class="btn p" onclick="hospAsk('${id}')">요청 보내기</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function hospAsk(id){const c=conv(id);const u=cust(c.cust);
+ c.msgs.push({w:'me',txt:'확인 중입니다. 병원에 문의한 뒤 다시 안내드릴게요.',lang:u.lang});
+ c.msgs.push({w:'sys',t:'병원 확인 요청 생성 — A클리닉 · '+document.getElementById('hq').value+' · '+me.nm});
+ pushNoti('blue','병원 확인 요청 — A클리닉 ('+me.nm+')','#/review');
+ closeModal();save();toast('병원 확인 요청 — 환자에게 안내 1회 발송됨');render();
+}
+function assignModal(id){if(ro())return;
+ const names=S.staff.filter(s=>s[2].includes('코디')&&s[4].startsWith('활성')&&s[0]!==me.nm).map(s=>s[0]);
+ modal(`<h3>다른 코디에게 이관</h3><div class="body">받는 사람이 수락해야 이관됩니다 · 2회 이상 이관되면 관리자 알림 (S-12)<br><br>
+ ${names.map(n=>`<button class="btn q" style="margin:0 6px 6px 0" onclick="doAssign('${id}','${n}')">${n}</button>`).join('')}</div>
+ <div class="acts"><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function doAssign(id,who){
+ closeModal();toast(who+'에게 이관 요청 — 수락 대기 중…');
+ setTimeout(()=>{const c=conv(id);if(!c)return;c.assigned=who;
+  c.msgs.push({w:'sys',t:'이관 — '+me.nm+' → '+who+' (수락됨) · 이력 기록'});
+  pushNoti('blue','이관 수락 — '+who+'가 '+cust(c.cust).nm+' 건을 맡았습니다','#/review');
+  save();toast(who+' 수락 — 이관 완료 · 이력 기록','green');if(route==='review')render();},1800);
+}
+function holdModal(id){
+ modal(`<h3>보류</h3><div class="body">사유
+ <label class="radio"><input type="radio" name="hh" checked> 병원 회신 대기</label>
+ <label class="radio"><input type="radio" name="hh"> 내부 확인 필요</label>
+ <label class="radio"><input type="radio" name="hh"> 기타</label>
+ SLA 타이머가 멈춥니다<div class="warn">24시간이 지나면 자동으로 다시 떠오릅니다 (잊힘 방지)</div></div>
+ <div class="acts"><button class="btn p" onclick="hold('${id}')">보류하기</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function hold(id){const c=conv(id);c.slaStart=Date.now()+16*3600000;closeModal();toast('보류 — 24시간 뒤 다시 떠오릅니다');render();}
+/* ===== 병원·예약 ===== */
+function toBooking(cid){const c=conv(cid);sel.req=cid;location.hash='#/booking';}
+function vBooking(v){
+ const KS=['대기','제안됨','병원 확인 중','확정','방문 완료'];
+ const req=sel.req?conv(sel.req):null;const u=req?cust(req.cust):null;
+ let recHtml='';
+ if(req){
+  const scored=S.hospitals.map(h=>{
+   if(h.sign!=='유효')return {h,ex:true,why:[['✕','#DC2626',h.sign==='만료'?'병원 서명 만료 — 자동응답·매칭 제외':'서명 확인 중']]};
+   const has=Object.keys(h.procs).find(p=>p.includes('울쎄라'));
+   if(!has)return {h,ex:true,why:[['✕','#DC2626','해당 시술 미등록']]};
+   let sc=0;const why=[['✓','#059669',has+' 가능 · 서명 유효('+h.signD+')']];
+   if(h.coord.includes('중국')){sc+=2;why.push(['✓','#059669',h.coord+' (+2)']);}
+   else if(h.coord.includes('통역')){sc+=1;why.push(['✓','#059669','통역 지원 (+1)']);}
+   else why.push(['·','#9CA3AF','중국어 불가 — 통역 동행 필요']);
+   if(h.procs[has]<=110){sc+=1;why.push(['✓','#059669','예산 범위 ('+h.procs[has]+'만원)']);}
+   return {h,sc,price:h.procs[has],why};
+  }).sort((a,b)=>(a.ex?-1:a.sc)<(b.ex?-1:b.sc)?1:-1);
+  recHtml=`<div class="card panel" style="margin-bottom:16px;display:flex;align-items:center;gap:22px;padding:14px 20px">
+   <span class="pill" style="background:var(--deep2);color:var(--mint)">매칭 요청</span>
+   <div><span style="font-size:10px;color:var(--faint)">환자</span><br><b>${u.nm} · ${u.lang}</b></div>
+   <div><span style="font-size:10px;color:var(--faint)">시술</span><br><b>${req.proc||'울쎄라 300샷'}</b></div>
+   <div><span style="font-size:10px;color:var(--faint)">희망일</span><br><b>${req.want||'12월 둘째 주'}</b></div>
+   <div><span style="font-size:10px;color:var(--faint)">예산</span><br><b>${req.budget||'100만원대'}</b></div>
+   <span style="margin-left:auto;font-size:10.5px;color:var(--faint)">의도 추출값 자동 입력 · 수정 가능</span></div>
+  <div class="hosps">${scored.slice(0,3).map((s,i)=>`
+   <div class="card hosp ${i===0&&!s.ex?'top':''}">
+    <span class="pill" style="background:${i===0&&!s.ex?'var(--light)':'#F1F4F6'};color:${i===0&&!s.ex?'var(--pdark)':'var(--sub)'}">${s.ex?'조건 불일치':'추천 '+(i+1)+'순위'}</span>
+    <span class="price">${s.price?s.price+'만원':'—'}</span>
+    <h5>${s.h.nm} · ${s.h.area}</h5>
+    <div class="why">${s.why.map(w=>`<div><i style="color:${w[1]}">${w[0]}</i>${w[2]}</div>`).join('')}</div>
+    <button class="btn ${i===0&&!s.ex?'p':'q'}" style="width:100%;margin-top:12px" ${s.ex?'disabled':''} onclick="propose('${req.id}','${s.h.nm}',${s.price})">${s.ex?'조건 확인 필요':'예약 제안'}</button>
+   </div>`).join('')}</div>`;
+ }
+ v.innerHTML=`${recHtml}
+ <div class="card panel">
+  <h4>예약 보드 <span class="m">"확정"은 병원 확인 기록이 있어야 합니다 (S-05)</span></h4>
+  <div class="kan">${KS.map(k=>{
+   const items=S.bookings.filter(b=>b.st===k);
+   const col={'대기':'#9CA3AF','제안됨':'#2563EB','병원 확인 중':'#D97706','확정':'#059669','방문 완료':'#0F766E'}[k];
+   return `<div class="kcol"><h6><span class="dot" style="background:${col}"></span>${k} ${items.length}</h6>
+    ${items.map(b=>{const bu=cust(b.cust);const ni=KS.indexOf(k)+1;
+     return `<div class="kcard ${b.over?'warn':''}" onclick="bookModal('${b.id}')"><b>${bu.nm} · ${b.hosp}</b>${b.proc} · ${b.date}
+      ${b.over?'<div style="color:var(--amber);font-weight:700;font-size:10px;margin-top:3px">⏱ 24시간 초과</div>':''}
+      ${b.rec?'<div style="color:var(--green);font-size:10px;margin-top:3px">확인 기록 ✓ ('+b.rec.how+')</div>':''}
+      ${b.dateReq&&b.st==='제안됨'?'<div style="color:var(--amber);font-weight:700;font-size:10px;margin-top:3px">↺ 환자가 다른 날짜 요청</div>':''}
+      ${b.st==='확정'?(b.remindSent?'<div style="color:#D97706;font-size:10px;margin-top:3px">⏰ D-1 리마인드 발송됨</div>':(b.when?'<div style="color:var(--faint);font-size:10px;margin-top:3px">⏰ D-1 리마인드 대기 중</div>':'<div style="color:var(--amber);font-size:10px;margin-top:3px">⏰ 확정 일시 없음 — 리마인드 불가</div>')):''}
+      ${ni<KS.length?`<div class="mv" onclick="event.stopPropagation();moveBooking('${b.id}')">다음 단계 → ${KS[ni]}</div>`:''}</div>`;}).join('')||'<div style="font-size:10.5px;color:var(--faint);padding:6px 4px">없음</div>'}
+   </div>`;}).join('')}</div>
+  ${(()=>{const cx=S.bookings.filter(b=>['취소','노쇼'].includes(b.st));return cx.length?`<div style="font-size:11px;color:var(--faint);margin-top:12px">옆길 — 취소·노쇼 ${cx.length}건: ${cx.map(b=>cust(b.cust).nm+' ('+b.st+(b.why?' · '+b.why:'')+')').join(' · ')} — CRM 이력에 기록됨</div>`:'';})()}
+ </div>`;
+}
+function propose(cid,hosp,price){if(ro())return;
+ const c=conv(cid);const u=cust(c.cust);
+ const bid='b'+Date.now(),proc=c.proc||'울쎄라 300샷',date=c.want||'12월 둘째 주';
+ S.bookings.unshift({id:bid,cust:u.id,hosp,proc,date,st:'제안됨',rec:null});
+ c.msgs.push({w:'offer',bid,hosp,proc,price,date,tm:new Date().toTimeString().slice(0,5)});
+ c.last='방금';
+ u.tl.push(['11/24','blu','병원 매칭 — '+hosp+' 제안 카드 발송']);
+ sel.req=null;save();toast('예약 제안 카드 발송 — 환자 앱에 수락 버튼이 뜹니다 ('+u.lang+')','green');render();
+}
+function moveBooking(id){if(ro())return;
+ const KS=['대기','제안됨','병원 확인 중','확정','방문 완료'];
+ const b=S.bookings.find(x=>x.id===id);const ni=KS[KS.indexOf(b.st)+1];
+ if(ni==='확정'&&!b.rec){
+  modal(`<h3>확정할 수 없습니다</h3><div class="body">병원 확인 기록이 없습니다.<div class="warn">최종 시술·가격은 병원 확인 후에만 확정됩니다 (S-05 원칙)</div></div>
+  <div class="acts"><button class="btn p" onclick="recModal('${id}')">확인 기록 입력</button><button class="btn q" onclick="closeModal()">닫기</button></div>`);return;
+ }
+ b.st=ni;b.over=false;
+ const u=cust(b.cust);
+ if(ni==='확정'){const c=S.convs.find(x=>x.cust===b.cust);
+  if(c){c.msgs.push({w:'confirm',bid:b.id,hosp:b.hosp,proc:b.proc,date:b.date,tm:new Date().toTimeString().slice(0,5)});c.last='방금';}
+  u.tl.push(['11/24','grn','예약 확정 — '+b.hosp+' · D-1 리마인드 예약됨']);
+  pushNoti('green','예약 확정 — '+u.nm+' · '+b.hosp,'#/booking');
+  toast('확정 — 확정 안내 자동 발송 + D-1 리마인드 예약됨','green');
+ } else if(ni==='방문 완료'){
+  b.doneAt=Date.now();
+  const c=S.convs.find(x=>x.cust===b.cust);
+  if(c){c.msgs.push({w:'aftercare',bid:b.id,hosp:b.hosp,proc:b.proc,tm:new Date().toTimeString().slice(0,5)});c.last='방금';}
+  u.tl.push(['11/24','pri','방문 완료 — 사후 안내(M-12) 발송 · 3일 후 팔로업 예약']);
+  toast('방문 완료 — 사후 안내 발송 + 3일 후 팔로업(M-10) 자동 예약','green');}
+ else toast(ni+'(으)로 이동');
+ save();render();
+}
+function bookModal(id){
+ const b=S.bookings.find(x=>x.id===id);const u=cust(b.cust);
+ modal(`<h3>예약 상세 — ${u.nm}</h3><div class="body">
+ 병원 <b style="color:var(--ink)">${b.hosp}</b> · 시술 <b style="color:var(--ink)">${b.proc}</b><br>
+ 일정 ${b.date} · 상태 <b style="color:var(--ink)">${b.st}</b><br>
+ ${b.rec?`병원 확인 기록 · ${b.rec.how} · ${b.rec.memo} (${b.rec.by} · ${b.rec.tm})`:'<span class="warn">병원 확인 기록 없음 — 확정하려면 기록이 필요합니다</span>'}</div>
+ <div class="acts">
+  <button class="btn p" onclick="closeModal();openConv('${u.id}')">대화 열기</button>
+  ${b.st==='제안됨'&&b.dateReq?`<button class="btn p" onclick="reProposeBtn('${id}')">다시 제안하기</button>`:''}
+  ${b.st==='확정'&&!b.remindSent?`<button class="btn q" onclick="remindNowBtn('${id}')">⏰ D-1 리마인드 지금 보내기 (시뮬)</button>`:''}
+  ${b.st==='방문 완료'&&!b.followSent?`<button class="btn q" onclick="followNowBtn('${id}')">💬 사후 팔로업 지금 보내기 (시뮬)</button>`:''}
+  ${b.st==='확정'?`<button class="btn warn" onclick="noShow('${id}')">노쇼 처리</button>`:''}
+  ${['대기','제안됨','병원 확인 중','확정'].includes(b.st)?`<button class="btn dan" onclick="cancelBooking('${id}')">취소 (사유 필수)</button>`:''}
+  <button class="btn q" onclick="closeModal()">닫기</button></div>`);
+}
+function cancelBooking(id){if(ro())return;
+ const why=prompt('취소 사유 (필수 — S-08 규칙)','환자 일정 변경');if(!why)return;
+ const b=S.bookings.find(x=>x.id===id);const u=cust(b.cust);
+ b.st='취소';b.why=why;u.tl.push(['11/24','red','예약 취소 — '+b.hosp+' · 사유: '+why]);
+ closeModal();save();toast('취소 — 환자에게 취소 안내 발송 · 재매칭 제안 생성','red');render();
+}
+function noShow(id){if(ro())return;
+ const b=S.bookings.find(x=>x.id===id);const u=cust(b.cust);
+ b.st='노쇼';u.tl.push(['11/24','red','노쇼 — '+b.hosp+' · 재접촉 카드 발송 (M-11)']);
+ const c=S.convs.find(x=>x.cust===b.cust);
+ if(c){c.msgs.push({w:'noshow',bid:b.id,hosp:b.hosp,proc:b.proc,tm:new Date().toTimeString().slice(0,5)});c.last='방금';}
+ S.tasks=S.tasks||[];S.tasks.push({id:'t'+Date.now(),t:'노쇼 재접촉 — '+u.nm,s:b.hosp+' · 재접촉 1회, 무응답 2일 시 이탈 처리 (S-08)',go:'#/inbox'});
+ pushNoti('amber','노쇼 — '+u.nm+' · 재접촉 카드 발송 + 할 일 생성','#/crm');
+ closeModal();save();toast('노쇼 처리 — 환자에게 재접촉 카드 발송 · 오늘 할 일에 추가됨');render();
+}
+function recModal(id){
+ const tmr=new Date(Date.now()+86400000);
+ const dv=tmr.getFullYear()+'-'+String(tmr.getMonth()+1).padStart(2,'0')+'-'+String(tmr.getDate()).padStart(2,'0');
+ modal(`<h3>병원 확인 기록 — 확정의 조건</h3><div class="body">
+ 확인 방법 (필수)
+ <label class="radio"><input type="radio" name="hw" value="전화" checked> 전화</label>
+ <label class="radio"><input type="radio" name="hw" value="메신저"> 메신저</label>
+ 확인 내용<input type="text" id="hm" value="일정 가능 · 최종 가격 확인 · 특이 조건 없음">
+ <div style="margin-top:10px;font-weight:700">확정 일시 (필수 — D-1 리마인드가 이 시각 기준 24시간 전에 자동 발송됩니다)</div>
+ <div style="display:flex;gap:8px;margin-top:6px"><input type="date" id="hd1" value="${dv}" style="flex:1"><input type="time" id="ht1" value="14:00" style="width:110px"></div>
+ <div style="margin-top:8px">담당·시각은 자동 기록 · 가격이 DB와 다르면 지식 수정 요청이 생성됩니다</div></div>
+ <div class="acts"><button class="btn p" onclick="saveRec('${id}')">기록하고 확정</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function saveRec(id){const b=S.bookings.find(x=>x.id===id);
+ const d=document.getElementById('hd1').value,t=document.getElementById('ht1').value;
+ if(!d||!t){toast('확정 일시를 입력해 주세요 — D-1 리마인드의 기준입니다','red');return;}
+ b.when=d+'T'+t;
+ const dt=new Date(b.when);
+ b.date=(dt.getMonth()+1)+'/'+dt.getDate()+' ('+'일월화수목금토'[dt.getDay()]+') '+t;
+ b.rec={how:document.querySelector('input[name=hw]:checked').value,memo:document.getElementById('hm').value,by:me.nm,tm:'지금'};
+ closeModal();save();moveBooking(id);
+}
+function reProposeBtn(id){if(ro())return;
+ const b=S.bookings.find(x=>x.id===id);
+ const c=S.convs.find(x=>x.cust===b.cust);
+ if(!c){toast('이 고객의 대화를 찾을 수 없습니다','red');return;}
+ closeModal();sel.req=c.id;location.hash='#/booking';render();
+ toast('매칭 화면에서 새 조건으로 다시 제안하세요 — 기존 제안 건은 취소 처리 권장');
+}
+function remindNowBtn(id){if(ro())return;
+ const sent=window.XSYNC&&XSYNC.remindNow(id);
+ toast(sent?'D-1 리마인드 발송 — 환자 앱에 리마인드 카드가 떴습니다':'발송할 수 없습니다(이미 발송됐거나 확정 아님)',sent?'green':'red');
+ closeModal();render();
+}
+function followNowBtn(id){if(ro())return;
+ const sent=window.XSYNC&&XSYNC.followNow(id);
+ toast(sent?'사후 팔로업 발송 — 환자 앱에 괜찮은지 묻는 카드가 떴습니다':'발송할 수 없습니다(이미 발송됐거나 방문 완료 아님)',sent?'green':'red');
+ closeModal();render();
+}
+/* ===== CRM ===== */
+function vCrm(v){
+ const u=cust(sel.cust)||S.customers[0];sel.cust=u.id;
+ const full=me.rl.includes('운영')||u.revealed;
+ v.innerHTML=`<div class="crm">
+  <div class="clist"><div style="padding:18px 16px 10px"><h3 style="font-size:16px;display:inline">고객</h3><span style="font-size:11px;color:var(--faint);margin-left:8px">2,847명</span>
+   <div style="margin-top:10px;display:flex;gap:5px;flex-wrap:wrap">${['전체','상담만','예약 경험','재방문 후보','VIP'].map(s=>`<span class="pill" style="background:${sel.seg===s?'var(--deep2)':'#F1F4F6'};color:${sel.seg===s?'#fff':'var(--sub)'};cursor:pointer" onclick="sel.seg='${s}';render()">${s}</span>`).join('')}</div></div>
+   ${(()=>{const L=S.customers.filter(x=>{const hasB=S.bookings.some(b=>b.cust===x.id&&!['취소'].includes(b.st));
+     if(sel.seg==='상담만')return !hasB;
+     if(sel.seg==='예약 경험')return hasB;
+     if(sel.seg==='재방문 후보')return S.bookings.some(b=>b.cust===x.id&&b.st==='방문 완료');
+     if(sel.seg==='VIP')return !!x.vip;return true;});
+    if(!L.length)return `<div style="text-align:center;padding:36px 20px"><div class="empty3d"><img src="assets/users.png" alt=""></div><div style="font-size:12.5px;font-weight:700">이 세그먼트엔 아직 없어요</div><div style="font-size:11px;color:var(--faint);margin-top:4px">조건식은 자동 — 수동 추가 불가 (SC-06)</div></div>`;
+    return L.map(x=>`<div class="conv ${x.id===sel.cust?'on':''}" onclick="sel.cust='${x.id}';render()">
+    <div class="av" style="background:${x.avb};color:${x.avc}">${x.av}</div>
+    <div><span class="nm">${x.mask}</span>${x.vip?'<span class="pill" style="background:#FDE68A;color:#92400E;margin-left:6px">VIP</span>':''}
+     <div class="pre">${x.ctr} · ${x.tags[1]||''}</div></div></div>`).join('');})()}
+  </div>
+  <div class="cdet">
+   <div class="card panel" style="display:flex;gap:16px;align-items:center;margin-bottom:14px">
+    <div class="av" style="width:52px;height:52px;background:${u.avb};color:${u.avc};font-size:19px">${u.av}</div>
+    <div><b style="font-size:17px">${full?u.nm:u.mask}</b> ${u.vip?'<span class="pill" style="background:#FDE68A;color:#92400E">VIP · 소개 2명</span>':''}
+     <div style="font-size:11px;color:var(--pdark);font-weight:700;margin-top:4px;cursor:pointer" onclick="revealModal('${u.id}')">🔒 ${u.revealed?u.phone+' (잠시 후 다시 가려집니다)':'연락처 마스킹 — 원본 보기 (사유 입력 · 60초 · 기록됨)'}</div>
+     <div style="margin-top:8px">${u.tags.map(t=>`<span class="tag">${t}</span>`).join(' ')}</div></div>
+    <button class="btn p" style="margin-left:auto" onclick="openConv('${u.id}')">대화 열기</button>
+   </div>
+   <div class="card panel" style="margin-bottom:14px"><h4>이력 타임라인</h4>
+    <div class="tl">${u.tl.length?u.tl.map(t=>{const col={pri:'#0F766E',blu:'#2563EB',amb:'#D97706',grn:'#059669',red:'#DC2626'}[t[1]]||'#0F766E';
+     return `<div class="it"><span class="d8">${t[0]}</span><span class="dt" style="background:${col}"></span>${t[2]}</div>`;}).join(''):'<span style="font-size:12px;color:var(--faint)">아직 기록 없음</span>'}</div>
+   </div>
+   ${u.id==='u1'&&!u.merged?`<div class="card panel" style="margin-bottom:14px;border:1px dashed var(--amber);box-shadow:none"><h4 style="color:#92400E">같은 분일 수 있음 <span class="m">자동 병합하지 않음 (S-12)</span></h4>
+    <div style="font-size:12px;color:var(--sub)">Chen Wei (WeChat) + chenw*** (Instagram) — 이름 유사 · 같은 시술 문의 시점</div>
+    <button class="btn warn" style="margin-top:10px" onclick="mergeModal('${u.id}')">병합 검토</button></div>`:''}
+   <div class="card panel" style="background:#F1F4F6;box-shadow:none"><h4 style="color:var(--sub)">재방문 캠페인 <span class="pill" style="background:var(--border);color:var(--sub)">2차 범위</span></h4>
+    <div style="font-size:11.5px;color:var(--faint)">시술 3개월 후 사후 관리 안내 자동 발송 — 월 1회 상한 · 수신 거부 제외 (이번 개발 범위 아님 · S-35)</div></div>
+  </div></div>`;
+}
+function openConv(uid){const c=S.convs.find(x=>x.cust===uid);if(c){sel.conv=c.id;location.hash='#/inbox';}else toast('진행 중 대화가 없습니다');}
+function mergeModal(uid){
+ modal(`<h3>고객 병합</h3><div class="body">Chen Wei (WeChat) &nbsp;+&nbsp; chenw*** (Instagram)<br>
+ 근거 · 이름 유사 · 같은 시술 문의 시점<br><br>병합 후 되돌리기 가능 · 병합 이력이 남습니다</div>
+ <div class="acts"><button class="btn p" onclick="doMerge('${uid}')">병합하기</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function doMerge(uid){const u=cust(uid);u.merged=true;u.tl.push(['11/24','blu','채널 병합 — 인스타 계정 연결 ('+me.nm+') · 되돌리기 가능']);
+ S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,u.mask+' 채널 병합 (WeChat+Instagram)','상담 통합']);
+ closeModal();save();toast('병합 완료 — 이력에 기록됨 (되돌리기 가능)','green');render();}
+function revealModal(uid){
+ if(me.rl.includes('대표')){toast('대표 계정은 개인정보 원본을 볼 수 없습니다 (S-09)','red');return;}
+ modal(`<h3>개인정보 원본 보기</h3><div class="body">사유 (필수)
+ <label class="radio"><input type="radio" name="rv" value="예약 연락" checked> 예약 연락</label>
+ <label class="radio"><input type="radio" name="rv" value="병원 전달"> 병원 전달</label>
+ <label class="radio"><input type="radio" name="rv" value="분쟁 확인"> 분쟁 확인</label>
+ 60초간만 표시 후 자동으로 다시 가려집니다<div class="warn">모든 열람은 감사 로그에 남습니다 · 화면 캡처 주의</div></div>
+ <div class="acts"><button class="btn p" onclick="reveal('${uid}')">60초간 보기</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function reveal(uid){
+ const u=cust(uid);const why=document.querySelector('input[name=rv]:checked').value;
+ u.revealed=true;
+ S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,u.mask+' 연락처 원본 열람',why]);
+ closeModal();save();render();toast('원본 표시 — 감사 로그 기록됨 (60초 후 재마스킹)');
+ setTimeout(()=>{u.revealed=false;save();if(['crm','inbox'].includes(route))render();},60000);
+}
+/* ===== 지식 관리 ===== */
+function vKb(v){
+ const tabs=[['db','병원 DB'],['term','의료 용어집'],['tpl','빠른답변'],['ban','금지 표현'],['log','수정 이력']];
+ let body='';
+ if(sel.kbtab==='db'){
+  body=`<table><tr><th>병원</th><th>시술</th><th>가격</th><th>언어 지원</th><th>서명 상태</th><th></th></tr>
+  ${S.hospitals.flatMap(h=>Object.entries(h.procs).map(([p,pr])=>`<tr><td><b>${h.nm} (${h.area})</b></td><td>${p}</td><td><b style="color:var(--pdark)">${pr}만원</b></td><td>${h.langs.join(' · ')||'—'}</td>
+   <td><span class="dot" style="background:${h.sign==='유효'?'var(--green)':h.sign==='만료'?'var(--danger)':'var(--amber)'}"></span>${h.sign}${h.sign==='만료'?' <span style="color:var(--amber);font-size:10px">자동응답 제외됨</span>':''}</td>
+   <td><button class="btn q" style="padding:5px 12px;font-size:11px" onclick="editPrice('${h.id}','${p}')">가격 수정</button></td></tr>`)).join('')}</table>
+  <div class="note"><b>저장하면 AI 답변에 바로 반영됩니다</b>AI는 이 표에 있는 가격·시술만 말합니다 · 가격 20% 이상 변동은 저장 전 확인 · 모든 수정은 이력에 남고 1클릭 롤백 가능</div>`;
+ }else if(sel.kbtab==='term'){
+  body=`<div style="margin-bottom:10px"><button class="btn p" style="padding:8px 14px;font-size:12px" onclick="termModal()">+ 용어 추가</button></div>
+  <table><tr><th>한국어 표제어</th><th>간체</th><th>번체</th><th>일본어</th><th>영어</th></tr>
+  ${S.terms.map((t,ri)=>`<tr>${t.map((c,i)=>`<td ${i===0?'style="font-weight:700;color:var(--ink)"':''}>${c==='(비어 있음)'?`<span style="color:var(--danger);cursor:pointer;font-weight:700" onclick="fillTerm(${ri},${i})">비어 있음 — 채우기</span>`:c}</td>`).join('')}</tr>`).join('')}</table>
+  <div class="note"><b>간체·번체는 반드시 분리 (S-28)</b>비어 있는 언어로는 AI가 그 용어를 피해서 답합니다 · 빨간 칸을 눌러 바로 채울 수 있어요</div>`;
+ }else if(sel.kbtab==='tpl'){
+  body=S.templates.map(t=>`<div class="chrow"><div><b>${t[0]}</b><div style="font-size:11px;color:var(--sub)">${t[1]}</div></div><span style="margin-left:auto;font-size:11px;color:var(--faint)">사용 ${t[2]}회</span></div>`).join('')
+  +'<div class="note">인박스 입력창에서 "/" 로 호출 · 수정은 운영 관리자만</div>';
+ }else if(sel.kbtab==='ban'){
+  body=`<div style="display:flex;gap:8px;margin-bottom:12px"><input type="text" id="ban-new" placeholder="금지 문구 추가 (예: 파격 할인)" style="flex:1;border:1px solid var(--border);border-radius:10px;padding:9px 12px"><button class="btn p" onclick="addBan()">추가</button></div>
+  ${S.banned.map(b=>`<div class="chrow" style="background:var(--dangerBg);border-radius:10px;margin-bottom:6px;border:none"><b style="color:#991B1B">"${b}"</b><span style="margin-left:auto;font-size:11px;color:var(--sub)">등록 즉시 발신 필터 적용</span></div>`).join('')}
+  <div class="note"><b>차단 ${S.cnt.blocked}회</b>발송 직전에 검사해 차단합니다 — 인박스·검수함에서 직접 시험해 보세요 (예: "100% 보장")</div>`;
+ }else{
+  body=`<table><tr><th>일시 · 작업자</th><th>대상</th><th>변경 전</th><th>변경 후</th><th>회귀 테스트</th><th></th></tr>
+  ${S.kbLog.map((l,i)=>`<tr><td>${l[0]} · ${l[1]}</td><td><b>${l[2]}</b></td><td>${l[3]}</td><td>${l[4]}</td><td style="color:var(--green);font-weight:700">${l[5]}</td>
+   <td><button class="btn q" style="padding:5px 12px;font-size:11px" onclick="rollback(${i})">롤백</button></td></tr>`).join('')}</table>
+  <div class="note">롤백도 이력에 남습니다 · 대량 수정 뒤에는 회귀 20문항이 자동 실행됩니다 (S-16)</div>`;
+ }
+ v.innerHTML=`<div style="margin-bottom:14px;display:flex;align-items:center;gap:12px"><div class="seg">${tabs.map(t=>`<button class="${sel.kbtab===t[0]?'on':''}" onclick="sel.kbtab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>
+  <span style="font-size:11.5px;color:var(--sub)">병원 ${S.hospitals.length}곳 · 수정 요청함 <span class="pill" style="background:var(--amberBg);color:#92400E">3</span></span>
+  ${sel.kbtab==='db'?'<button class="btn q" style="margin-left:auto;padding:7px 14px;font-size:12px" onclick="xlsModal()">엑셀로 올리기</button>':''}</div>
+ <div class="card panel">${body}</div>`;
+}
+function editPrice(hid,p){
+ if(me.rl.includes('코디')||me.rl.includes('대표')){toast('지식 수정은 운영 관리자만 가능합니다 (S-09) — op@xener.co.kr로 로그인','red');return;}
+ const h=S.hospitals.find(x=>x.id===hid);const old=h.procs[p];
+ const nv=prompt(h.nm+' · '+p+' 새 가격(만원)',old);if(nv===null)return;
+ const n=Number(nv);if(!n)return;
+ if(Math.abs(n-old)/old>=0.2&&!confirm('가격이 20% 이상 변합니다 ('+old+'→'+n+'만원). 진짜 맞나요?'))return;
+ h.procs[p]=n;
+ S.kbLog.unshift([new Date().toTimeString().slice(0,5)+' · 오늘',me.nm,h.nm+' '+p+' 가격',old+'만원',n+'만원','통과 20/20']);
+ save();toast('저장 — AI 답변에 바로 반영되었습니다','green');render();
+}
+function termModal(){
+ if(!me.rl.includes('운영')){toast('용어 수정은 운영 관리자만 가능합니다 (S-09)','red');return;}
+ modal(`<h3>용어 추가</h3><div class="body">
+ 한국어 표제어<input type="text" id="tm0" placeholder="예: 마취 크림">
+ 간체<input type="text" id="tm1"> 번체<input type="text" id="tm2"> 일본어<input type="text" id="tm3"> 영어<input type="text" id="tm4">
+ <div class="warn" style="margin-top:8px">비는 언어는 해당 언어 자동응답에서 그 용어를 피합니다</div></div>
+ <div class="acts"><button class="btn p" onclick="saveTerm()">추가 — 즉시 반영</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function saveTerm(){
+ const vals=[0,1,2,3,4].map(i=>document.getElementById('tm'+i).value.trim()||'(비어 있음)');
+ if(vals[0]==='(비어 있음)'){toast('표제어는 필수입니다','red');return;}
+ S.terms.push(vals);
+ S.kbLog.unshift([new Date().toTimeString().slice(0,5)+' · 오늘',me.nm,'용어 추가 — '+vals[0],'—',vals.slice(1).filter(v=>v!=='(비어 있음)').join(' / '),'통과 20/20']);
+ closeModal();save();toast('용어 추가 — AI 번역에 바로 반영','green');render();
+}
+function fillTerm(ri,ci){
+ if(!me.rl.includes('운영')){toast('용어 수정은 운영 관리자만 가능합니다 (S-09)','red');return;}
+ const v=prompt(S.terms[ri][0]+' — '+['','간체','번체','일본어','영어'][ci]+' 번역 입력');if(!v)return;
+ S.terms[ri][ci]=v;
+ S.kbLog.unshift([new Date().toTimeString().slice(0,5)+' · 오늘',me.nm,'용어 보강 — '+S.terms[ri][0],'(비어 있음)',v,'통과 20/20']);
+ save();toast('보강 완료 — 해당 언어 자동응답에 바로 반영','green');render();
+}
+function xlsModal(){
+ if(!me.rl.includes('운영')){toast('엑셀 업로드는 운영 관리자만 가능합니다 (S-09)','red');return;}
+ modal(`<h3>업로드 미리보기 — 가격표.xlsx</h3><div class="body">
+ 총 212행 · 정상 198 · <span class="warn">오류 14 (가격 형식 9 · 언어 누락 5)</span><br><br>
+ 오류 행 처리 &nbsp;<label style="font-weight:700;color:var(--ink)"><input type="radio" name="xe" checked> 빼고 반영</label> &nbsp;<label><input type="radio" name="xe"> 전체 취소</label><br>
+ 중복(병원+시술) &nbsp;<label style="font-weight:700;color:var(--ink)"><input type="radio" name="xd" checked> 건너뛰기</label> &nbsp;<label><input type="radio" name="xd"> 덮어쓰기 (이력에 남음)</label></div>
+ <div class="acts"><button class="btn p" onclick="xlsApply()">198행 반영</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function xlsApply(){
+ S.kbLog.unshift([new Date().toTimeString().slice(0,5)+' · 오늘',me.nm,'엑셀 업로드 — 가격표.xlsx','—','198행 반영 (오류 14 제외)','통과 20/20']);
+ closeModal();save();toast('198행 반영 — AI 답변에 바로 적용 · 회귀 테스트 통과 20/20','green');render();
+}
+function addBan(){const i=document.getElementById('ban-new');const t=i.value.trim();if(!t)return;
+ S.banned.push(t);S.kbLog.unshift([new Date().toTimeString().slice(0,5)+' · 오늘',me.nm,'금지 표현 추가','—','"'+t+'"','통과 20/20']);
+ save();toast('등록 — 즉시 발신 필터에 적용되었습니다','green');render();}
+function rollback(i){
+ if(!me.rl.includes('운영')){toast('롤백은 운영 관리자만 가능합니다 (S-09)','red');return;}
+ const l=S.kbLog[i];
+ modal(`<h3>이 수정을 되돌릴까요?</h3><div class="body">${l[2]} &nbsp;${l[4]} → ${l[3]} 로 복원<div class="warn">롤백 즉시 AI 답변에 반영되고, 롤백도 이력에 남습니다</div>회귀 20문항이 자동 실행됩니다</div>
+ <div class="acts"><button class="btn dan" onclick="S.kbLog.unshift(['지금',me.nm,'롤백 — ${l[2]}','${l[4]}','${l[3]}','통과 20/20']);save();closeModal();toast('롤백 완료 — 회귀 테스트 통과 20/20','green');render()">되돌리기</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+/* ===== 리포트 ===== */
+function vReport(v){
+ const mon=sel.rpt==='월';
+ document.getElementById('t-extra').innerHTML='<div class="seg"><button class="'+(mon?'':'on')+'" onclick="sel.rpt=null;render()">주간</button><button class="'+(mon?'on':'')+'" onclick="sel.rpt=\'월\';render()">월간</button></div>'
+  +'<button class="btn q" style="padding:7px 14px;font-size:12px;margin-left:10px" onclick="window.print()">PDF로 내보내기</button>';
+ v.innerHTML=`
+ <div style="font-size:11.5px;color:var(--faint);margin-bottom:12px">${mon?'11월 월간 — 전월 대비':'11/17 – 11/23 주간 — 전주 대비'} · S-29 계산식 · 인쇄하면 사이드바 없이 보고서만 나옵니다</div>
+ <div class="kpis">
+  ${(mon?[['자동화율','74%','▲ 9%p 전월 대비','var(--pdark)'],['응답 속도','4.6초','▼ 1.1초','var(--blue)'],['HITL 전환율','13%','▼ 2%p','var(--amber)'],['상담→예약 전환','27%','▲ 5%p','var(--green)']]
+   :[['자동화율','78%','▲ 2%p 전주 대비','var(--pdark)'],['응답 속도','4.2초','▼ 0.3초','var(--blue)'],['HITL 전환율','11%','▲ 1%p','var(--amber)'],['상담→예약 전환','29%','▲ 3%p','var(--green)']]).map(k=>`<div class="card kpi"><div class="k">${k[0]}</div><div class="v" style="color:${k[3]}">${k[1]}</div><div class="d" style="color:var(--sub)">${k[2]}</div></div>`).join('')}
+ </div>
+ <div class="grid2">
+  <div class="card panel"><h4>이번 주 검수 사례</h4>
+   <div class="sim" style="margin-bottom:8px"><b>통증 재문의 (Lin H.)</b>AI 중단 → 병원 확인 → 48시간 안내로 종결 · S-05 절차 준수</div>
+   <div class="sim"><b>환불 요청 (Wang M.)</b>사과 템플릿 1차 응대 → 운영 관리자 합의 → 부분 환불 처리</div></div>
+  <div class="card panel"><h4>오답 · 정정 로그 — 금지 표현 차단 ${S.cnt.blocked}회</h4>
+   <div class="sim" style="background:var(--amberBg);margin-bottom:8px"><b style="color:#92400E">가격 오답 1건</b>원인: 병원 DB 미갱신 → 수정 요청 처리 완료 · 정정 발송</div>
+   <div class="sim" style="background:var(--amberBg)"><b style="color:#92400E">용어 공백 1건</b>원인: "멍" 번체 없음 → 용어집 보강 요청 중</div></div>
+ </div>
+ <div class="card panel" style="margin-top:14px"><h4>다음 주 조치 <span class="m">S-19 주간 리포트 양식</span></h4>
+  ${[['용어집 번체 공백 보강 (상위 10개)','운영 관리자'],['자동화 승격 후보 — 검수에서 "그대로 발송" '+(S.cnt.asis||0)+'건 누적 (S-35 1순위, 유형 분석 후 대표 승인)','대표 승인'],['D클리닉 서명 갱신 요청 (12/01 만료 예정)','운영 관리자']].map(x=>`<div class="todo"><span class="dot" style="background:var(--primary)"></span><div><b>${x[0]}</b></div><span style="margin-left:auto;font-size:11px;color:var(--faint)">${x[1]}</span></div>`).join('')}
+ </div>`;
+}
+/* ===== 설정 ===== */
+function vSettings(v){
+ const chs=[['LINE','#06C755'],['WeChat','#07C160'],['WhatsApp','#25D366'],['Instagram','#E1306C']];
+ const apiOn=window.XSYNC&&XSYNC.connected();
+ v.innerHTML=`
+ <div class="card panel" style="margin-bottom:14px"><h4><span id="syncdot" class="dot" style="width:9px;height:9px;background:${apiOn?'#F59E0B':'var(--faint)'};margin-right:7px"></span>서버 연결 <span class="m">연결하면 모든 기기·화면이 같은 데이터를 공유하고, 환자 메시지에 진짜 AI가 답합니다</span></h4>
+  <div id="synctxt" style="font-size:12px;color:var(--sub);margin-bottom:10px">${apiOn?'서버 확인 중…':'서버 미연결 — 지금은 이 브라우저에만 저장됩니다 (데모 모드)'}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <input id="api-in" placeholder="Google Apps Script 웹 앱 주소 (https://script.google.com/…/exec)" value="${apiOn?XSYNC.url():''}" style="flex:1;min-width:320px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px">
+   <button class="btn p" style="padding:9px 16px;font-size:12px" onclick="apiConnect()">연결</button>
+   ${apiOn?`<button class="btn q" style="padding:9px 16px;font-size:12px;color:var(--danger)" onclick="apiDisconnect()">해제</button>`:''}
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+   <input id="key-in" type="password" placeholder="(선택) Claude API 키 — 서버 없이 이 브라우저에서 진짜 AI (sk-ant-…) · 내부 테스트 전용" style="flex:1;min-width:320px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px">
+   <button class="btn q" style="padding:9px 16px;font-size:12px" onclick="keySave()">키 저장</button>
+   ${window.XSYNC&&XSYNC.hasKey()?`<button class="btn q" style="padding:9px 16px;font-size:12px;color:var(--danger)" onclick="keyClear()">키 삭제</button>`:''}
+  </div>
+  ${window.XSYNC&&XSYNC.hasKey()?`<div style="font-size:11px;color:var(--green);font-weight:700;margin-top:8px">직접 AI 켜짐 — 환자 메시지에 Claude가 답합니다 (키는 이 브라우저에만 저장 · 외부 배포 금지)</div>`:''}
+  <div class="note">설치: 프로젝트 폴더 server/Code.gs 파일을 script.google.com 새 프로젝트에 붙여넣고 "웹 앱"으로 배포 → 주소를 여기에. AI 답변은 스크립트 속성에 ANTHROPIC_API_KEY를 넣어야 동작 (없으면 시나리오 답변)</div></div>
+ <div class="card panel" style="margin-bottom:14px"><h4>자동응답 범위 <span class="m">품질이 흔들리면 유형별로 끕니다 — 끄면 그 유형은 검수함으로 (S-16 · S-21 축소 순서)</span></h4>
+  <div style="display:flex;gap:26px;flex-wrap:wrap;padding-top:4px">
+  ${['가격','시술','예약','기타'].map(t=>`<div style="display:flex;align-items:center;gap:10px">
+   <div class="sw ${S.autoScope[t]?'on':''}" onclick="scopeToggle('${t}')"><i></i></div>
+   <div><b style="font-size:13px">${t} 문의</b><div style="font-size:10.5px;color:${S.autoScope[t]?'var(--green)':'var(--danger)'};font-weight:700">${S.autoScope[t]?'AI 자동응답':'검수함으로 (축소 중)'}</div></div></div>`).join('')}
+  </div>
+  <div style="font-size:11px;color:var(--faint);margin-top:12px">불만·위험 유형은 항상 사람이 처리합니다 — 스위치 없음 (S-05)</div></div>
+ <div class="grid2">
+  <div class="card panel"><h4>채널 연동</h4>
+   ${chs.map(c=>{const st=S.channels[c[0]];return `<div class="chrow"><div class="cd" style="background:${c[1]}"></div><div><b>${c[0]}</b><div class="st" style="color:${st==='ok'?'var(--green)':'var(--danger)'}"><span class="dot" style="background:${st==='ok'?'var(--green)':'var(--danger)'};width:7px;height:7px"></span>${st==='ok'?'연결됨':'연결 끊김'}</div></div>
+    ${st!=='ok'?`<button class="btn dan" style="margin-left:auto;padding:7px 14px;font-size:11px" onclick="reconnect()">재연결</button>`:`<button class="btn q" style="margin-left:auto;padding:7px 14px;font-size:11px" onclick="S.channels['${c[0]}']='down';S.wechatDownAt=Date.now();save();render();toast('${c[0]} 연결 끊김 시뮬레이션 — 대시보드에 배너가 뜹니다','red')">끊김 시뮬</button>`}</div>`;}).join('')}
+   <div class="note">API 키 변경은 운영 관리자만 · 변경 시 대표에게 알림 (S-09) · 끊기면 배너+푸시 (S-10)</div></div>
+  <div class="card panel"><h4>야간 당번표 <span class="m">22:00–08:00 · 당번만 야간 푸시</span></h4>
+   <div style="display:flex;gap:8px">${['월','화','수','목','금','토','일'].map((d,i)=>`<div onclick="dutyChange(${i})" style="cursor:pointer;flex:1;text-align:center;background:${i===0?'var(--light)':'var(--bg)'};border:${i===0?'1.5px solid var(--primary)':'1px solid var(--line)'};border-radius:12px;padding:12px 4px">
+    <div style="font-size:10px;font-weight:700;color:var(--faint)">${d}</div><div style="font-weight:700;font-size:12px;margin-top:6px;color:${i===0?'var(--pdark)':'var(--ink)'}">${S.duty[i]}</div>${i===0?'<div style="font-size:9px;color:var(--pdark);font-weight:700;margin-top:3px">오늘</div>':'<div style="font-size:9px;color:var(--faint);margin-top:3px">변경</div>'}</div>`).join('')}</div>
+   <div class="note">무응답 10분×3회 → 다음 순번 자동 이관 · 당번 다음 날 오전 반차 권장 (S-25)</div></div>
+ </div>
+ <div class="card panel" style="margin-top:14px"><h4>직원 · 권한 <span class="m">역할 단위 — S-09 매트릭스 · 셀프 가입 없음</span>
+   <button class="btn p" style="margin-left:12px;padding:7px 14px;font-size:11.5px" onclick="addStaffModal()">+ 직원 추가</button></h4>
+  <table><tr><th>이름</th><th>역할</th><th>담당 언어권</th><th>상태</th><th></th></tr>
+  ${S.staff.map((r,i)=>`<tr><td><b>${r[0]}</b> <span style="font-size:10.5px">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td>
+   <td><span class="dot" style="background:${r[4].startsWith('활성')?'var(--green)':'var(--faint)'}"></span>${r[4]}</td>
+   <td>${r[4].startsWith('활성')?`<button class="btn q" style="padding:5px 11px;font-size:10.5px" onclick="tempPw(${i})">임시 비밀번호</button>
+    <button class="btn q" style="padding:5px 11px;font-size:10.5px;color:var(--danger)" onclick="deactStaff(${i})">비활성</button>`:''}</td></tr>`).join('')}</table></div>
+ <div class="card panel" style="margin-top:14px"><h4>감사 로그 <span class="m">개인정보 열람·수정 전건 기록 (S-11)</span></h4>
+  ${S.audit.length?`<table><tr><th>시각</th><th>누가</th><th>무엇을</th><th>사유</th></tr>${S.audit.map(a=>`<tr><td>${a[0]}</td><td><b>${a[1]}</b></td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('')}</table>`:'<div style="font-size:12px;color:var(--faint)">아직 기록 없음 — CRM에서 "원본 보기"를 해 보세요</div>'}
+ </div>`;
+}
+function apiConnect(){
+ if(!me.rl.includes('운영')){toast('서버 연결 변경은 운영 관리자만 가능합니다 (S-09)','red');return;}
+ const u=document.getElementById('api-in').value.trim();
+ if(!u){toast('서버 주소를 붙여넣어 주세요','red');return;}
+ toast('서버 확인 중…');
+ XSYNC.connect(u).then(r=>{
+  if(r.ok){S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,'서버 연결 — '+r.mode,'설정']);save();toast('연결 완료 — '+r.mode,'green');render();}
+  else toast('연결 실패 — '+r.reason,'red');
+ });
+}
+function apiDisconnect(){
+ if(!me.rl.includes('운영')){toast('서버 연결 변경은 운영 관리자만 가능합니다 (S-09)','red');return;}
+ XSYNC.disconnect();S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,'서버 연결 해제','설정']);save();
+ toast('서버 연결 해제 — 이 브라우저에만 저장됩니다');render();
+}
+function keySave(){
+ if(!me.rl.includes('운영')){toast('API 키 변경은 운영 관리자만 가능합니다 (S-09)','red');return;}
+ const k=document.getElementById('key-in').value.trim();
+ if(!k){toast('키를 붙여넣어 주세요 (sk-ant-…)','red');return;}
+ if(!k.startsWith('sk-ant-')){toast('Claude API 키 형식이 아닙니다 (sk-ant-로 시작)','red');return;}
+ XSYNC.setKey(k);
+ S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,'직접 AI 키 등록 (브라우저 저장)','설정 — 내부 테스트 전용']);save();
+ toast('키 저장 — 환자 메시지에 진짜 AI가 답합니다 (이 브라우저 전용)','green');render();
+}
+function keyClear(){
+ if(!me.rl.includes('운영')){toast('API 키 변경은 운영 관리자만 가능합니다 (S-09)','red');return;}
+ XSYNC.setKey('');
+ S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,'직접 AI 키 삭제','설정']);save();
+ toast('키 삭제됨 — 시나리오 답변으로 돌아갑니다');render();
+}
+function scopeToggle(t){
+ if(!me.rl.includes('운영')){toast('자동응답 범위는 운영 관리자만 바꿀 수 있습니다 (S-09)','red');return;}
+ S.autoScope[t]=!S.autoScope[t];
+ S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,'자동응답 범위 변경 — '+t+' '+(S.autoScope[t]?'켬':'끔'),'S-21 축소 순서']);
+ save();toast('"'+t+'" 자동응답 '+(S.autoScope[t]?'켬':'끔 — 해당 유형은 검수함으로'),S.autoScope[t]?'green':'red');render();
+}
+function dutyChange(i){
+ if(!me.rl.includes('운영')){toast('당번 변경은 운영 관리자만 가능합니다 (S-25)','red');return;}
+ const names=S.staff.filter(s=>s[2].includes('코디')&&s[4].startsWith('활성')).map(s=>s[0]);
+ modal(`<h3>${['월','화','수','목','금','토','일'][i]}요일 야간 당번 변경</h3><div class="body">현재: <b style="color:var(--ink)">${S.duty[i]}</b> — 바꿀 사람을 선택하세요<br><br>
+ ${names.map(n=>`<button class="btn ${n===S.duty[i]?'p':'q'}" style="margin:0 6px 6px 0" onclick="S.duty[${i}]='${n}';S.audit.unshift(['지금',me.nm,'당번 변경 — ${['월','화','수','목','금','토','일'][i]} → ${n}','변경 이력']);save();closeModal();toast('당번 변경 — ${n} · 이력 기록');render()">${n}</button>`).join('')}
+ <div class="warn" style="margin-top:6px">변경 이력이 기록됩니다 (S-25)</div></div>
+ <div class="acts"><button class="btn q" onclick="closeModal()">닫기</button></div>`);
+}
+function addStaffModal(){
+ if(!me.rl.includes('운영')&&!me.rl.includes('대표')){toast('직원 관리는 운영 관리자·대표만 가능합니다 (S-09)','red');return;}
+ if(me.rl.includes('대표')){toast('대표 계정은 읽기 전용입니다 — 운영 관리자에게 요청하세요 (S-09)','red');return;}
+ modal(`<h3>직원 추가 — 셀프 가입 없음</h3><div class="body">
+ 이름<input type="text" id="st-nm" placeholder="홍코디">
+ 이메일<input type="text" id="st-em" placeholder="hong@xener.co.kr">
+ 역할 &nbsp;<label style="font-weight:700;color:var(--ink)"><input type="radio" name="st-rl" value="상담 코디네이터" checked> 코디네이터</label>
+ &nbsp;<label><input type="radio" name="st-rl" value="운영 관리자"> 운영 관리자</label><br>
+ 담당 언어권<input type="text" id="st-lg" placeholder="중국어 / 일본어 / 영어권">
+ <div class="warn" style="margin-top:8px">임시 비밀번호는 본인 이메일로만 전송됩니다 (화면 표시 안 함)</div></div>
+ <div class="acts"><button class="btn p" onclick="saveStaff()">추가하고 임시 비밀번호 전송</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function saveStaff(){
+ const nm=document.getElementById('st-nm').value.trim(),em=document.getElementById('st-em').value.trim();
+ if(!nm||!em){toast('이름·이메일은 필수입니다','red');return;}
+ const rl=document.querySelector('input[name=st-rl]:checked').value,lg=document.getElementById('st-lg').value.trim()||'—';
+ S.staff.splice(S.staff.length-1,0,[nm,em,rl,lg,'활성']);
+ S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,'직원 추가 — '+nm+' ('+rl+')','계정 생성']);
+ closeModal();save();toast(nm+' 추가 — 임시 비밀번호를 '+em+'로 전송했습니다','green');render();
+}
+function tempPw(i){
+ if(!me.rl.includes('운영')){toast('운영 관리자만 가능합니다 (S-09)','red');return;}
+ const r=S.staff[i];
+ modal(`<h3>임시 비밀번호 발급</h3><div class="body">${r[0]} (${r[1]})의 비밀번호를 초기화합니다<br>
+ 임시 비밀번호는 본인 이메일로만 전송됩니다 (화면 표시 안 함)<div class="warn">발급 즉시 기존 비밀번호는 쓸 수 없습니다</div></div>
+ <div class="acts"><button class="btn dan" onclick="S.audit.unshift(['지금',me.nm,'임시 비밀번호 발급 — ${r[0]}','본인 이메일 전송']);save();closeModal();toast('발급 — ${r[1]}로 전송됨','green');render()">발급하기</button><button class="btn q" onclick="closeModal()">취소</button></div>`);
+}
+function deactStaff(i){
+ if(!me.rl.includes('운영')){toast('운영 관리자만 가능합니다 (S-09)','red');return;}
+ const r=S.staff[i];
+ if(!confirm(r[0]+' 계정을 비활성화할까요?\n즉시 로그인 불가, 기록은 보존됩니다.'))return;
+ r[4]='비활성 · '+new Date().toTimeString().slice(0,5);
+ S.audit.unshift([new Date().toTimeString().slice(0,5),me.nm,'계정 비활성 — '+r[0],'기록 보존']);
+ save();toast(r[0]+' 비활성 — 기록은 보존됩니다');render();
+}
+/* ===== 시작 ===== */
+load();
+const saved=sessionStorage.getItem('xener_me');
+if(saved&&ACCOUNTS[saved]){me={id:saved,...ACCOUNTS[saved]};
+ document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+ document.getElementById('p-nm').textContent=me.nm;document.getElementById('p-rl').textContent=me.rl;document.getElementById('p-av').textContent=me.av;
+ render();
+ if(!sessionStorage.getItem('xw_tour')){sessionStorage.setItem('xw_tour','1');
+  setTimeout(()=>{modal(`<h3>처음이세요? 이 3가지만 눌러보세요</h3><div class="body">
+  <b style="color:var(--ink)">1 · 인박스 상단 [새 문의 받기(시뮬)]</b> — 가상 환자 문의가 들어오고 AI가 답합니다<br><br>
+  <b style="color:var(--ink)">2 · 검수함</b> — 위험 상담을 사람이 승인·수정 ("100% 보장"을 써 보면 차단됩니다)<br><br>
+  <b style="color:var(--ink)">3 · 예약 보드</b> — "확정"은 병원 확인 기록 없이는 막힙니다 (S-05)<br><br>
+  "/" = 빠른답변 · Ctrl+K = 통합 검색 · 오른쪽 위 종 = 알림</div>
+  <div class="acts"><button class="btn p" onclick="closeModal()">바로 시작</button></div>`);},400);}}
+document.getElementById('lg-pw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+</script>
+<script src="sync.js"></script>
+</body>
+</html>
