@@ -7,18 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Noto Sans SC','Noto Sans KR',sans-serif;background:#D8DCD9;display:flex;justify-content:center}
-#ph{width:100%;max-width:420px;height:100vh;display:flex;flex-direction:column;background:#EDEDED;position:relative}
+body{font-family:'Noto Sans SC','Noto Sans KR',sans-serif;background:#DDE7E4;display:flex;justify-content:center}
+#ph{width:100%;max-width:420px;height:100vh;display:flex;flex-direction:column;background:#F2F6F5;position:relative}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
-/* 위챗풍 헤더 */
-#hd{background:#2E3238;color:#fff;padding:14px 14px 12px;flex:none}
-#hd .r1{display:flex;align-items:center;gap:10px}
-#hd .back{font-size:20px;font-weight:700;color:#fff}
-#hd .av{width:34px;height:34px;border-radius:6px;background:#0D9488;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
-#hd b{font-size:14.5px;font-weight:700}
-#hd .st{font-size:10px;color:#9AA3A8;margin-top:1px}
-#hd .st i{display:inline-block;width:6px;height:6px;border-radius:3px;background:#67D98B;margin-right:4px;vertical-align:1px}
-#hd .demo{position:absolute;right:12px;top:14px;font-size:9px;background:rgba(255,255,255,.14);border-radius:8px;padding:3px 8px;color:#C9D1D4;cursor:pointer}
+/* XENER 브랜드 헤더 (확정 디자인 톤) */
+#hd{background:linear-gradient(135deg,#0B3B36 0%,#0F766E 70%,#0D9488 100%);color:#fff;padding:15px 16px 13px;flex:none}
+#hd .r1{display:flex;align-items:center;gap:11px}
+#hd .back{display:none}
+#hd .av{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.16);color:#5EEAD4;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+#hd b{font-size:15px;font-weight:900}
+#hd .st{font-size:10px;color:#A7D8D0;margin-top:2px}
+#hd .st i{display:inline-block;width:6px;height:6px;border-radius:3px;background:#5EEAD4;margin-right:4px;vertical-align:1px}
+#hd .demo{position:absolute;right:12px;top:16px;font-size:12px;background:rgba(255,255,255,.14);border-radius:9px;padding:4px 9px;color:#CCFBF1;cursor:pointer}
 /* 메시지 */
 #msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px}
 .day{align-self:center;background:#DADADA;color:#777;font-size:10px;border-radius:4px;padding:3px 8px}
@@ -29,7 +29,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .cav.p{background:#F4C84A;color:#92400E}
 .bub{max-width:72%;border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.6;position:relative;word-break:break-word}
 .bub.in{background:#fff}
-.bub.out{background:#95EC69}
+.bub.out{background:#0D9488;color:#fff}
 .bub .cap{display:block;font-size:9.5px;color:#9aa;margin-top:5px}
 .bub .cap.g{color:#0F766E}
 .bub .ph{width:170px;height:114px;border-radius:8px;background:linear-gradient(135deg,#E8EDEA,#CDD6D1);display:flex;align-items:center;justify-content:center;color:#95A09A;font-size:11px;font-weight:700}
@@ -40,11 +40,34 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 @keyframes td{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
 /* 프리셋 + 입력 */
 #quick{display:flex;gap:8px;padding:8px 12px 0;flex:none;overflow-x:auto}
-#quick button{flex:none;background:#fff;border:1px solid #DDD;border-radius:16px;padding:7px 13px;font-size:11.5px;color:#333}
+#quick button{flex:none;background:#fff;border:1px solid #CBDEDA;border-radius:16px;padding:7px 13px;font-size:11.5px;color:#0F5C54;font-weight:500}
+/* 하단 탭 + 홈(랜딩) + 내 예약 */
+#tabs{flex:none;display:none;background:#fff;border-top:1px solid #E3ECEA;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+#tabs{justify-content:space-around}
+#tabs button{flex:1;text-align:center;font-size:10px;color:#8AA39E;font-weight:700;padding:5px 0;position:relative}
+#tabs button i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+#tabs button.on{color:#0D9488}
+#tabs button .ud{position:absolute;top:2px;right:28%;width:8px;height:8px;border-radius:4px;background:#EF4444;display:none}
+#home,#bookv{flex:1;overflow-y:auto;display:none}
+.hhero{background:linear-gradient(150deg,#0B3B36 0%,#0F766E 62%,#0D9488 100%);color:#fff;padding:26px 20px 24px;border-radius:0 0 22px 22px}
+.hhero h2{font-size:19px;font-weight:900;line-height:1.5}
+.hhero p{font-size:11.5px;color:#A7D8D0;margin-top:8px;line-height:1.8}
+.hcta{display:block;width:calc(100% - 40px);margin:14px 20px 4px;background:#0D9488;color:#fff;border-radius:14px;padding:15px;font-size:14px;font-weight:900;text-align:center;box-shadow:0 6px 16px rgba(13,148,136,.25)}
+.hsec{padding:16px 20px 4px;font-size:12.5px;font-weight:900;color:#0B3B36}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 20px 0}
+.hcard{background:#fff;border:1px solid #E3ECEA;border-radius:14px;padding:13px 13px 11px}
+.hcard b{font-size:12.5px;display:block;line-height:1.4}
+.hcard .pr{font-size:11px;color:#0F766E;font-weight:900;margin-top:5px}
+.hcard button{margin-top:9px;width:100%;background:#E7F5F2;color:#0F766E;border-radius:9px;padding:8px 0;font-size:11px;font-weight:700}
+.htrust{margin:16px 20px 18px;background:#fff;border:1px solid #E3ECEA;border-radius:14px;padding:13px 15px;font-size:11px;color:#55706B;line-height:2}
+.bcard{background:#fff;border:1px solid #E3ECEA;border-radius:14px;padding:14px 15px;margin:0 16px 10px}
+.bcard b{font-size:13px}
+.bcard .bl{font-size:11.5px;color:#55706B;margin-top:5px;line-height:1.8}
+.bst{float:right;font-size:10px;font-weight:900;border-radius:9px;padding:3px 9px}
 #inbar{display:flex;gap:8px;padding:10px 12px 16px;background:#F6F6F6;border-top:1px solid #E2E2E2;flex:none;align-items:center}
 #inbar input{flex:1;border:none;border-radius:6px;padding:11px 12px;font-size:13.5px;background:#fff}
 #inbar input:focus{outline:none}
-#inbar .send{background:#07C160;color:#fff;border-radius:6px;padding:10px 16px;font-size:12.5px;font-weight:700}
+#inbar .send{background:#0D9488;color:#fff;border-radius:10px;padding:10px 16px;font-size:12.5px;font-weight:700}
 .note{flex:none;text-align:center;font-size:9px;color:#9AA3A0;padding:0 20px 8px;background:#F6F6F6}
 /* 시작 화면 (언어 선택) */
 #start{position:absolute;inset:0;background:linear-gradient(170deg,#0B3B36 0%,#0F766E 58%,#0D9488 100%);display:flex;flex-direction:column;justify-content:center;padding:34px 28px;z-index:10}
@@ -82,11 +105,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
  <div id="hd"><div class="r1"><span class="back">‹</span><div class="av">X</div>
   <div><b id="hd-t">XENER 医疗咨询</b><div class="st"><i></i><span id="hd-s">通常5秒内回复 · 24小时在线</span></div></div></div>
   <span class="demo" onclick="resetMe()" id="hd-r">↺</span></div>
- <div id="pin" style="flex:none;background:#fff;border-bottom:1px solid #E2E2E2;padding:8px 12px;display:none;align-items:center;gap:9px"></div>
+ <div id="pin" style="flex:none;background:#fff;border-bottom:1px solid #E3ECEA;padding:8px 12px;display:none;align-items:center;gap:9px" onclick="showTab('book')"></div>
+ <div id="home"></div>
+ <div id="bookv"></div>
  <div id="msgs"></div>
  <div id="quick"></div>
  <div id="inbar"><input id="in" placeholder="输入消息…" onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()" id="sd">发送</button></div>
  <div class="note" id="ft">XENER의 자동 상담이 포함되며, 개인정보는 안내된 방침에 따라 보호됩니다</div>
+ <div id="tabs">
+  <button id="tb-home" onclick="showTab('home')"><i>🏠</i><span>홈</span></button>
+  <button id="tb-chat" onclick="showTab('chat')"><i>💬</i><span>상담</span><span class="ud" id="chat-ud"></span></button>
+  <button id="tb-book" onclick="showTab('book')"><i>📅</i><span>내 예약</span></button>
+ </div>
 </div>
 <script>
 /* XENER B2C 환자 앱 — 신규 환자가 들어오면 새 상담이 생겨 운영 콘솔(B2B) 인박스에 바로 뜹니다.
@@ -196,6 +226,62 @@ const AC={
   fu:{t:'How are you feeling?',body:'It has been 3 days since your procedure. How is your recovery going?',good:'All good',bad:'A bit uncomfortable',goodMsg:'All good, thank you!',badMsg:'Something feels a bit off…',thanks:'Glad to hear it! Reach out anytime if anything comes up.'}}
 };
 function ac(){return AC[myLang]||AC.zh;}
+
+/* ---------- 홈(랜딩) · 하단 탭 · 내 예약 언어팩 ---------- */
+const HM={
+ zh:{tabs:['首页','咨询','我的预约'],t1:'韩国皮肤·医美预约，交给 XENER',t2:'正规外国人患者引入机构 · 只介绍医院确认过的信息 · 24小时多语言咨询',cta:'开始咨询',pop:'人气项目',ask:'咨询价格',askTpl:'{p} 多少钱？',
+  trust:['✓ 只介绍已签约并确认信息的医院','✓ 价格·日程由医院最终确认后才算确定','✓ 中文·日语·英语 24小时咨询'],
+  bEmpty:'还没有预约 — 先咨询一下吧！',st:{'제안됨':'已提案','병원 확인 중':'医院确认中','확정':'已确认','방문 완료':'已完成','노쇼':'未到诊','취소':'已取消'}},
+ tw:{tabs:['首頁','諮詢','我的預約'],t1:'韓國皮膚·醫美預約，交給 XENER',t2:'正規外國人患者引入機構 · 只介紹醫院確認過的資訊 · 24小時多語言諮詢',cta:'開始諮詢',pop:'人氣項目',ask:'諮詢價格',askTpl:'{p} 多少錢？',
+  trust:['✓ 只介紹已簽約並確認資訊的醫院','✓ 價格·日程由醫院最終確認後才算確定','✓ 中文·日語·英語 24小時諮詢'],
+  bEmpty:'還沒有預約 — 先諮詢一下吧！',st:{'제안됨':'已提案','병원 확인 중':'醫院確認中','확정':'已確認','방문 완료':'已完成','노쇼':'未到診','취소':'已取消'}},
+ ja:{tabs:['ホーム','相談','マイ予約'],t1:'韓国の美容医療の予約は XENER へ',t2:'正規の外国人患者誘致機関 · 病院が確認した情報のみご案内 · 24時間多言語対応',cta:'相談を始める',pop:'人気の施術',ask:'価格を聞く',askTpl:'{p} はいくらですか？',
+  trust:['✓ 契約し情報を確認した病院のみご紹介','✓ 価格・日程は病院の最終確認後に確定','✓ 中国語・日本語・英語 24時間対応'],
+  bEmpty:'まだ予約はありません — まず相談してみましょう！',st:{'제안됨':'ご提案中','병원 확인 중':'病院確認中','확정':'確定','방문 완료':'完了','노쇼':'未来院','취소':'キャンセル'}},
+ en:{tabs:['Home','Chat','My bookings'],t1:'Korean skin & aesthetic bookings, handled by XENER',t2:'Licensed international patient agency · Only hospital-verified info · 24/7 multilingual support',cta:'Start chatting',pop:'Popular procedures',ask:'Ask price',askTpl:'How much is {p}?',
+  trust:['✓ Only contracted, verified hospitals','✓ Prices & dates final only after hospital confirmation','✓ Chinese · Japanese · English, 24/7'],
+  bEmpty:'No bookings yet — start with a chat!',st:{'제안됨':'Proposed','병원 확인 중':'Hospital checking','확정':'Confirmed','방문 완료':'Completed','노쇼':'No-show','취소':'Cancelled'}}
+};
+function hm(){return HM[myLang]||HM.zh;}
+let view='chat',seenLen=0;
+function showTab(v){
+ view=v;
+ document.getElementById('home').style.display=v==='home'?'block':'none';
+ document.getElementById('bookv').style.display=v==='book'?'block':'none';
+ const chat=v==='chat';
+ document.getElementById('msgs').style.display=chat?'flex':'none';
+ document.getElementById('quick').style.display=chat?'flex':'none';
+ document.getElementById('inbar').style.display=chat?'flex':'none';
+ document.getElementById('ft').style.display=chat?'block':'none';
+ ['home','chat','book'].forEach(k=>document.getElementById('tb-'+k).classList.toggle('on',k===v));
+ if(v==='home')renderHome();
+ if(v==='book')renderBook();
+ if(chat){const c=conv();if(c)seenLen=c.msgs.length;}
+ updUd();
+}
+function updUd(){const c=conv();const d=document.getElementById('chat-ud');if(!d)return;
+ d.style.display=(view!=='chat'&&c&&c.msgs.length>seenLen)?'block':'none';}
+function renderHome(){
+ const el=document.getElementById('home');const H=hm();
+ const procs={};
+ ((S&&S.hospitals)||[]).filter(h=>h.sign==='유효').forEach(h=>{Object.keys(h.procs||{}).forEach(p=>{const v=h.procs[p];if(!(p in procs)||v<procs[p])procs[p]=v;});});
+ const top=Object.keys(procs).slice(0,4);
+ el.innerHTML=`<div class="hhero"><h2>${H.t1}</h2><p>${H.t2}</p></div>
+ <button class="hcta" onclick="showTab('chat')">💬 ${H.cta}</button>
+ <div class="hsec">${H.pop}</div>
+ <div class="hgrid">${top.map(p=>`<div class="hcard"><b>${esc(p)}</b><div class="pr">${fmtPrice(procs[p])}~</div><button onclick="askProc(this.dataset.p)" data-p="${esc(p)}">${H.ask}</button></div>`).join('')}</div>
+ <div class="htrust">${H.trust.join('<br>')}</div>`;
+}
+function askProc(p){showTab('chat');send(hm().askTpl.replace('{p}',p));}
+function renderBook(){
+ const el=document.getElementById('bookv');const H=hm();const c=conv();
+ const my=c?((S&&S.bookings)||[]).filter(b=>b.cust===c.cust):[];
+ const col={'제안됨':['#DBEAFE','#1D4ED8'],'병원 확인 중':['#FEF3C7','#92400E'],'확정':['#D1FAE5','#059669'],'방문 완료':['#E0F2F1','#0F766E'],'노쇼':['#FEE2E2','#B91C1C'],'취소':['#F1F5F9','#64748B']};
+ el.innerHTML=`<div class="hsec" style="padding-top:18px;padding-bottom:10px">${H.tabs[2]}</div>`+
+  (my.length?my.map(b=>{const cc=col[b.st]||['#F1F5F9','#64748B'];
+   return `<div class="bcard"><span class="bst" style="background:${cc[0]};color:${cc[1]}">${H.st[b.st]||b.st}</span><b>${esc(b.proc)}</b><div class="bl">${esc(b.hosp)}<br>${esc(b.when?fmtWhen(b.when):b.date)}${b.st==='확정'&&b.remindSent?'<br>⏰ '+rm().t:''}</div></div>`;}).join('')
+  :`<div style="padding:34px 20px;text-align:center;font-size:12px;color:#8AA39E">${H.bEmpty}</div>`);
+}
 function fmtWhen(when){
  if(!when)return '';
  const d=new Date(when);if(isNaN(d))return when;
@@ -271,7 +357,7 @@ function startChat(){
  localStorage.setItem(PT,id);
  save();
  document.getElementById('start').style.display='none';
- applyLang();render();
+ applyLang();render();showTab('home');
 }
 function resetMe(){
  const m={zh:'结束本次咨询并重新开始？',tw:'結束本次諮詢並重新開始？',ja:'この相談を終了して最初からやり直しますか？',en:'End this chat and start over?'}[myLang]||'다시 시작할까요?';
@@ -280,13 +366,15 @@ function resetMe(){
 
 /* ---------- 화면 ---------- */
 function applyLang(){
- const t=T();
+ const t=T();const H=hm();
  document.getElementById('hd-t').textContent=t.title;
  document.getElementById('hd-s').textContent=t.sub;
  document.getElementById('in').placeholder=t.ph;
  document.getElementById('sd').textContent=t.send;
  document.getElementById('ft').textContent=t.note;
  document.getElementById('quick').innerHTML=t.presets.map((p,i)=>`<button onclick="preset(${i})">${p[0]} ${p[1]}</button>`).join('');
+ ['home','chat','book'].forEach((k,i)=>{document.getElementById('tb-'+k).querySelector('span').textContent=H.tabs[i];});
+ document.getElementById('tabs').style.display='flex';
 }
 function render(){
  if(!load())return;
@@ -340,7 +428,9 @@ function render(){
    </div></div>`;}
   return '';}).join('');
  if(c.msgs.length!==lastLen){m.scrollTop=m.scrollHeight;lastLen=c.msgs.length;}
- renderPin();
+ if(view==='chat')seenLen=c.msgs.length;
+ if(view==='book')renderBook();
+ renderPin();updUd();
 }
 
 /* ---------- 보내기 ---------- */
@@ -482,7 +572,7 @@ function preset(i){
   const il=u&&u.lang?(u.lang.includes('번체')?'tw':u.lang.includes('일본')?'ja':u.lang.includes('영')?'en':u.lang.includes('중국')?'zh':null):null;
   myLang=c.plang||il||localStorage.getItem(PL)||'zh';
   document.getElementById('start').style.display='none';
-  applyLang();render();
+  applyLang();render();showTab('chat');
  } else { // 신규 — 시작 화면 (데이터 없으면 화면만 보여주고 시작 버튼에서 안내)
   pickLang(myLang in L?myLang:'zh');
  }
