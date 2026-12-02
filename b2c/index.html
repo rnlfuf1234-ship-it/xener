@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>XENER 医疗咨询</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC','Noto Sans KR',sans-serif;background:#D8DCD9;display:flex;justify-content:center}
+#ph{width:100%;max-width:420px;height:100vh;display:flex;flex-direction:column;background:#EDEDED;position:relative}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+/* 위챗풍 헤더 */
+#hd{background:#2E3238;color:#fff;padding:14px 14px 12px;flex:none}
+#hd .r1{display:flex;align-items:center;gap:10px}
+#hd .back{font-size:20px;font-weight:700;color:#fff}
+#hd .av{width:34px;height:34px;border-radius:6px;background:#0D9488;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+#hd b{font-size:14.5px;font-weight:700}
+#hd .st{font-size:10px;color:#9AA3A8;margin-top:1px}
+#hd .st i{display:inline-block;width:6px;height:6px;border-radius:3px;background:#67D98B;margin-right:4px;vertical-align:1px}
+#hd .demo{position:absolute;right:12px;top:14px;font-size:9px;background:rgba(255,255,255,.14);border-radius:8px;padding:3px 8px;color:#C9D1D4;cursor:pointer}
+/* 메시지 */
+#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px}
+.day{align-self:center;background:#DADADA;color:#777;font-size:10px;border-radius:4px;padding:3px 8px}
+.row{display:flex;gap:8px;align-items:flex-start}
+.row.me{flex-direction:row-reverse}
+.cav{width:36px;height:36px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.cav.x{background:#0D9488}
+.cav.p{background:#F4C84A;color:#92400E}
+.bub{max-width:72%;border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.6;position:relative;word-break:break-word}
+.bub.in{background:#fff}
+.bub.out{background:#95EC69}
+.bub .cap{display:block;font-size:9.5px;color:#9aa;margin-top:5px}
+.bub .cap.g{color:#0F766E}
+.bub .ph{width:170px;height:114px;border-radius:8px;background:linear-gradient(135deg,#E8EDEA,#CDD6D1);display:flex;align-items:center;justify-content:center;color:#95A09A;font-size:11px;font-weight:700}
+.sys{align-self:center;background:#E7F0EC;color:#0F766E;font-size:10.5px;border-radius:10px;padding:5px 12px;max-width:88%;text-align:center}
+.typing{display:inline-flex;gap:4px;padding:2px}
+.typing i{width:7px;height:7px;border-radius:4px;background:#B9C4BE;animation:td 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes td{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+/* 프리셋 + 입력 */
+#quick{display:flex;gap:8px;padding:8px 12px 0;flex:none;overflow-x:auto}
+#quick button{flex:none;background:#fff;border:1px solid #DDD;border-radius:16px;padding:7px 13px;font-size:11.5px;color:#333}
+#inbar{display:flex;gap:8px;padding:10px 12px 16px;background:#F6F6F6;border-top:1px solid #E2E2E2;flex:none;align-items:center}
+#inbar input{flex:1;border:none;border-radius:6px;padding:11px 12px;font-size:13.5px;background:#fff}
+#inbar input:focus{outline:none}
+#inbar .send{background:#07C160;color:#fff;border-radius:6px;padding:10px 16px;font-size:12.5px;font-weight:700}
+.note{flex:none;text-align:center;font-size:9px;color:#9AA3A0;padding:0 20px 8px;background:#F6F6F6}
+/* 시작 화면 (언어 선택) */
+#start{position:absolute;inset:0;background:linear-gradient(170deg,#0B3B36 0%,#0F766E 58%,#0D9488 100%);display:flex;flex-direction:column;justify-content:center;padding:34px 28px;z-index:10}
+#start .mk{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:27px;color:#5EEAD4;margin-bottom:16px}
+#start h1{color:#fff;font-size:21px;font-weight:900;line-height:1.45}
+#start .s{color:#A7D8D0;font-size:12px;margin:10px 0 26px;line-height:1.8}
+#start .langs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#start .langs button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:16px 10px;color:#fff;text-align:center}
+#start .langs button b{display:block;font-size:15px;font-weight:900}
+#start .langs button span{display:block;font-size:10px;color:#A7D8D0;margin-top:4px}
+#start .langs button.on{background:#5EEAD4;border-color:#5EEAD4}
+#start .langs button.on b,#start .langs button.on span{color:#0B3B36}
+#start input{width:100%;margin-top:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);border-radius:12px;padding:13px 14px;font-size:13px;color:#fff}
+#start input::placeholder{color:#8FC4BC}
+#start .go{width:100%;margin-top:12px;background:#fff;color:#0B3B36;border-radius:12px;padding:15px;font-size:14px;font-weight:900}
+#start .pv{color:#8FC4BC;font-size:9.5px;text-align:center;margin-top:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="ph">
+ <div id="start">
+  <div class="mk">X</div>
+  <h1 id="st-t">您好！这里是 XENER 医疗咨询</h1>
+  <div class="s" id="st-s">请选择您的语言 · Please select your language</div>
+  <div class="langs">
+   <button id="lb-zh" onclick="pickLang('zh')"><b>简体中文</b><span>中国</span></button>
+   <button id="lb-tw" onclick="pickLang('tw')"><b>繁體中文</b><span>台灣 · 香港</span></button>
+   <button id="lb-ja" onclick="pickLang('ja')"><b>日本語</b><span>日本</span></button>
+   <button id="lb-en" onclick="pickLang('en')"><b>English</b><span>Global</span></button>
+  </div>
+  <input id="st-nm" placeholder="昵称 (选填) / Nickname (optional)" maxlength="20">
+  <button class="go" id="st-go" onclick="startChat()">开始咨询</button>
+  <div class="pv" id="st-pv">咨询中包含 AI 自动回复 · 您的信息将按照隐私政策受到保护</div>
+ </div>
+ <div id="hd"><div class="r1"><span class="back">‹</span><div class="av">X</div>
+  <div><b id="hd-t">XENER 医疗咨询</b><div class="st"><i></i><span id="hd-s">通常5秒内回复 · 24小时在线</span></div></div></div>
+  <span class="demo" onclick="resetMe()" id="hd-r">↺</span></div>
+ <div id="pin" style="flex:none;background:#fff;border-bottom:1px solid #E2E2E2;padding:8px 12px;display:none;align-items:center;gap:9px"></div>
+ <div id="msgs"></div>
+ <div id="quick"></div>
+ <div id="inbar"><input id="in" placeholder="输入消息…" onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()" id="sd">发送</button></div>
+ <div class="note" id="ft">XENER의 자동 상담이 포함되며, 개인정보는 안내된 방침에 따라 보호됩니다</div>
+</div>
+<script>
+/* XENER B2C 환자 앱 — 신규 환자가 들어오면 새 상담이 생겨 운영 콘솔(B2B) 인박스에 바로 뜹니다.
+   언어 4종(간체·번체·일어·영어) · 서버/직접 AI가 켜져 있으면 진짜 AI, 아니면 시나리오 답변. */
+const LS='xener_demo_v1', PT='xener_pt', PL='xener_ptlang';
+let S=null,lastLen=0,myLang=localStorage.getItem(PL)||'zh';
+
+/* ---------- 언어팩 (전문집 03 어조 원칙 반영 — 번역은 현지어 검수 전 초안) ---------- */
+const L={
+ zh:{title:'XENER 医疗咨询',sub:'通常5秒内回复 · 24小时在线',ph:'输入消息…',send:'发送',
+  presets:[['💰','超声刀多少钱？'],['📅','我想预约12月'],['😣','做完有点刺痛…'],['📷','发送照片']],
+  note:'咨询包含AI自动回复 · 您的信息按隐私政策受到保护 · 部分回复由担当者确认后发送',
+  welcome:'您好！我是XENER医疗咨询助手。本咨询包含AI自动回复，价格·预约等信息会基于医院确认的资料为您说明。请问有什么可以帮您？',
+  welcomeKo:'[M-01 첫 인사+고지] 안녕하세요! XENER 상담 도우미입니다. AI 자동응답이 포함되며, 가격·예약은 병원 확인 자료 기준으로 안내합니다.',
+  canned:{price:{n:'A诊所标准，超声刀300发约90万韩元。具体费用因皮肤状态而异。需要帮您预约咨询吗？',ko:'A클리닉 기준 울쎄라 300샷은 90만원대입니다. 상담 예약을 도와드릴까요?',basis:'A클리닉 가격표(병원 DB)'},
+   book:{n:'好的！请告诉我您方便的日期，我们确认医院日程后马上回复您。',ko:'좋아요! 편한 날짜를 알려주시면 병원 일정 확인 후 바로 답드릴게요.',basis:'빠른답변 · 예약 안내'},
+   rec:{n:'一般会有2~3天轻微肿胀，因人而异。医院面诊时会详细说明。',ko:'보통 2~3일 가벼운 부기가 있을 수 있어요. 병원 상담 시 자세히 안내드립니다.',basis:'의료 용어집 · 회복 기간'},
+   gen:{n:'收到！我确认后马上回复您。还有其他想了解的吗？',ko:'확인했습니다! 확인 후 바로 답드릴게요.',basis:'빠른답변 · 일반'}},
+  risk:'您反馈的症状正在由担当者确认中，稍后为您准确答复。',riskKo:'문의 주신 증상은 담당자가 확인 중입니다. 곧 정확히 안내드릴게요.',
+  photo:'照片已收到，担当者确认后马上为您说明。',photoKo:'사진 잘 받았습니다. 담당자가 확인 후 안내드릴게요.',
+  aiCap:'XENER 自动回复',meCap:'担当者回复 · 已翻译'},
+ tw:{title:'XENER 醫療諮詢',sub:'通常5秒內回覆 · 24小時在線',ph:'輸入訊息…',send:'傳送',
+  presets:[['💰','音波拉提多少錢？'],['📅','我想預約12月'],['😣','做完有點刺痛…'],['📷','傳送照片']],
+  note:'諮詢包含AI自動回覆 · 您的資訊依隱私政策受到保護 · 部分回覆由負責人確認後發送',
+  welcome:'您好！我是XENER醫療諮詢助手。本諮詢包含AI自動回覆，價格·預約等資訊會依醫院確認的資料為您說明。請問有什麼可以幫您？',
+  welcomeKo:'[M-01 첫 인사+고지] 안녕하세요! XENER 상담 도우미입니다. (번체)',
+  canned:{price:{n:'以A診所為準，音波拉提300發約90萬韓元。實際費用依皮膚狀態而異。需要幫您預約諮詢嗎？',ko:'A클리닉 기준 울쎄라 300샷은 90만원대입니다.',basis:'A클리닉 가격표(병원 DB)'},
+   book:{n:'好的！請告訴我您方便的日期，我們確認醫院行程後馬上回覆您。',ko:'편한 날짜를 알려주시면 병원 일정 확인 후 답드릴게요.',basis:'빠른답변 · 예약 안내'},
+   rec:{n:'一般會有2~3天輕微腫脹，因人而異。醫院面診時會詳細說明。',ko:'보통 2~3일 가벼운 부기가 있을 수 있어요.',basis:'의료 용어집 · 회복 기간'},
+   gen:{n:'收到！我確認後馬上回覆您。還有其他想了解的嗎？',ko:'확인했습니다! 확인 후 바로 답드릴게요.',basis:'빠른답변 · 일반'}},
+  risk:'您反映的症狀正由負責人確認中，稍後為您準確答覆。',riskKo:'문의 주신 증상은 담당자가 확인 중입니다.',
+  photo:'照片已收到，負責人確認後馬上為您說明。',photoKo:'사진 잘 받았습니다. 담당자가 확인 후 안내드릴게요.',
+  aiCap:'XENER 自動回覆',meCap:'負責人回覆 · 已翻譯'},
+ ja:{title:'XENER 医療相談',sub:'通常5秒以内に返信 · 24時間対応',ph:'メッセージを入力…',send:'送信',
+  presets:[['💰','ウルセラはいくらですか？'],['📅','12月に予約したい'],['😣','施術後ちょっとヒリヒリ…'],['📷','写真を送る']],
+  note:'相談にはAI自動返信が含まれます · お客様の情報はプライバシーポリシーに基づき保護されます',
+  welcome:'こんにちは！XENER医療相談アシスタントです。本相談にはAI自動返信が含まれ、価格・予約などは病院確認済みの情報に基づいてご案内します。何かお手伝いできますか？',
+  welcomeKo:'[M-01 첫 인사+고지] 안녕하세요! XENER 상담 도우미입니다. (일본어)',
+  canned:{price:{n:'Aクリニック基準で、ウルセラ300ショットは約90万ウォン台です。肌の状態により異なります。カウンセリングのご予約をお手伝いしましょうか？',ko:'A클리닉 기준 울쎄라 300샷은 90만원대입니다.',basis:'A클리닉 가격표(병원 DB)'},
+   book:{n:'かしこまりました！ご都合のよい日付を教えていただければ、病院の日程を確認してすぐご連絡します。',ko:'편한 날짜를 알려주시면 병원 일정 확인 후 답드릴게요.',basis:'빠른답변 · 예약 안내'},
+   rec:{n:'通常2~3日ほど軽い腫れが出ることがあります。個人差があるため、病院の診察時に詳しくご説明します。',ko:'보통 2~3일 가벼운 부기가 있을 수 있어요.',basis:'의료 용어집 · 회복 기간'},
+   gen:{n:'承知しました！確認後すぐにご返信します。他にご質問はありますか？',ko:'확인했습니다! 확인 후 바로 답드릴게요.',basis:'빠른답변 · 일반'}},
+  risk:'お伝えいただいた症状は担当者が確認中です。まもなく正確にご案内します。',riskKo:'문의 주신 증상은 담당자가 확인 중입니다.',
+  photo:'お写真を受け取りました。担当者が確認後ご案内します。',photoKo:'사진 잘 받았습니다. 담당자가 확인 후 안내드릴게요.',
+  aiCap:'XENER 自動返信',meCap:'担当者の返信 · 翻訳済み'},
+ en:{title:'XENER Medical Concierge',sub:'Usually replies in 5s · 24/7',ph:'Type a message…',send:'Send',
+  presets:[['💰','How much is Ulthera?'],['📅','Book for December'],['😣','It stings a bit after…'],['📷','Send a photo']],
+  note:'This chat includes AI auto-replies · Your data is protected under our privacy policy',
+  welcome:'Hi! This is the XENER medical concierge. This chat includes AI auto-replies; prices and bookings are based on hospital-verified information. How can I help you?',
+  welcomeKo:'[M-01 첫 인사+고지] 안녕하세요! XENER 상담 도우미입니다. (영어)',
+  canned:{price:{n:'At Clinic A, Ulthera 300 shots is around 900,000 KRW. The exact price depends on your skin condition. Shall I help you book a consultation?',ko:'A클리닉 기준 울쎄라 300샷은 90만원대입니다.',basis:'A클리닉 가격표(병원 DB)'},
+   book:{n:'Great! Tell me a date that works for you and we will confirm with the hospital right away.',ko:'편한 날짜를 알려주시면 병원 일정 확인 후 답드릴게요.',basis:'빠른답변 · 예약 안내'},
+   rec:{n:'Mild swelling for 2–3 days is common, though it varies. The hospital will explain details at your consultation.',ko:'보통 2~3일 가벼운 부기가 있을 수 있어요.',basis:'의료 용어집 · 회복 기간'},
+   gen:{n:'Got it! I will check and get right back to you. Anything else you would like to know?',ko:'확인했습니다! 확인 후 바로 답드릴게요.',basis:'빠른답변 · 일반'}},
+  risk:'A staff member is reviewing the symptom you mentioned and will reply accurately soon.',riskKo:'문의 주신 증상은 담당자가 확인 중입니다.',
+  photo:'Photo received. A staff member will review it and get back to you.',photoKo:'사진 잘 받았습니다. 담당자가 확인 후 안내드릴게요.',
+  aiCap:'XENER auto-reply',meCap:'Staff reply · translated'}
+};
+const LANGMETA={zh:{ctr:'중국',label:'중국어(간체)',tag:'간체'},tw:{ctr:'대만',label:'중국어(번체)',tag:'번체'},ja:{ctr:'일본',label:'일본어',tag:'일어'},en:{ctr:'영어권',label:'영어',tag:'영어'}};
+const RISK=['疼','痛','刺','不满','不滿','退款','退钱','退錢','ヒリヒリ','痛い','痛み','副作用','不満','返金','pain','hurt','sting','refund','side effect','complaint','통증','아파','아프','부작용','환불'];
+
+/* ---------- 예약 카드 언어팩 (전문집 03 — M-03 제안 · M-04 확정) ---------- */
+const BK={
+ zh:{t:'预约提案',hosp:'医院',proc:'项目',date:'日期',price:'价格',accept:'按此日程进行',other:'想换其他日期',
+  acceptedNote:'✓ 已选择此日程 — 医院确认后为您最终确定',otherNote:'↺ 已请求其他日期',
+  acceptMsg:'就按这个日程进行吧！',otherMsg:'我想换其他日期',
+  ack:'好的！我们与医院确认后马上为您最终确定（通常当天内）。',askDate:'好的！请告诉我您方便的其他日期。',
+  ct:'预约已确认',cnote:'注意事项将另行发送 · 前一天会提醒您'},
+ tw:{t:'預約提案',hosp:'醫院',proc:'項目',date:'日期',price:'價格',accept:'按此日程進行',other:'想換其他日期',
+  acceptedNote:'✓ 已選擇此日程 — 醫院確認後為您最終確定',otherNote:'↺ 已請求其他日期',
+  acceptMsg:'就按這個日程進行吧！',otherMsg:'我想換其他日期',
+  ack:'好的！我們與醫院確認後馬上為您最終確定（通常當天內）。',askDate:'好的！請告訴我您方便的其他日期。',
+  ct:'預約已確認',cnote:'注意事項將另行發送 · 前一天會提醒您'},
+ ja:{t:'予約のご提案',hosp:'病院',proc:'施術',date:'日程',price:'価格',accept:'この日程で進める',other:'別の日を希望',
+  acceptedNote:'✓ この日程を選択 — 病院確認後に確定します',otherNote:'↺ 別の日程をリクエスト済み',
+  acceptMsg:'この日程でお願いします！',otherMsg:'別の日に変えたいです',
+  ack:'承知しました！病院と確認のうえ、確定のご案内をします（通常当日中）。',askDate:'かしこまりました！ご都合のよい別の日を教えてください。',
+  ct:'予約が確定しました',cnote:'注意事項は別途お送りします · 前日にリマインドします'},
+ en:{t:'Booking proposal',hosp:'Hospital',proc:'Procedure',date:'Date',price:'Price',accept:'Go with this date',other:'Prefer another date',
+  acceptedNote:'✓ Date selected — final confirmation after hospital check',otherNote:'↺ Another date requested',
+  acceptMsg:'Let’s go with this date!',otherMsg:'I’d like a different date',
+  ack:'Great! We will confirm with the hospital and get back to you (usually same day).',askDate:'Sure! Tell me another date that works for you.',
+  ct:'Booking confirmed',cnote:'Preparation notes will follow · We will remind you the day before'}
+};
+function bk(){return BK[myLang]||BK.zh;}
+/* M-06 D-1 리마인드 + 상단 내 예약 바 */
+const RM={
+ zh:{t:'明日预约提醒',body:'您明天有预约：',prep:'请携带护照（身份证件）· 术前请勿饮酒',way:'路线指引将另行发送 · 需要更改请回复此消息',pinChk:'医院确认中…',pinOk:'预约已确认',pinTitle:'我的预约'},
+ tw:{t:'明日預約提醒',body:'您明天有預約：',prep:'請攜帶護照（身分證件）· 術前請勿飲酒',way:'路線指引將另行發送 · 需要更改請回覆此訊息',pinChk:'醫院確認中…',pinOk:'預約已確認',pinTitle:'我的預約'},
+ ja:{t:'明日のご予約リマインド',body:'明日のご予約のご案内です：',prep:'持ち物: パスポート（身分証）· 施術前の飲酒はお控えください',way:'行き方のご案内は別途お送りします · 変更はこのメッセージに返信してください',pinChk:'病院確認中…',pinOk:'予約確定',pinTitle:'マイ予約'},
+ en:{t:'Reminder: appointment tomorrow',body:'You have an appointment tomorrow:',prep:'Bring your passport (ID) · Please avoid alcohol before the procedure',way:'Directions will follow · Reply here to make changes',pinChk:'Hospital confirming…',pinOk:'Confirmed',pinTitle:'My booking'}
+};
+function rm(){return RM[myLang]||RM.zh;}
+/* M-11 노쇼 재접촉 · M-12 사후 안내 · M-10 사후 팔로업 */
+const AC={
+ zh:{ns:{t:'我们想念您',body:'今天未能见到您，一切都还好吗？如愿意，我们可以帮您重新安排日程。',rebook:'帮我重新预约',later:'以后再说',rebookMsg:'请帮我重新预约',laterMsg:'以后再联系吧',ack:'好的！我们马上为您查看可行的日程。',laterAck:'好的，随时欢迎您回来。祝您一切顺利！'},
+  ac:{t:'术后注意事项',body:'今天辛苦了！术后1~2天请避免饮酒·桑拿·剧烈运动。如出现红肿或疼痛加重，请随时告诉我们。'},
+  fu:{t:'恢复得怎么样？',body:'术后已过3天，恢复情况如何？',good:'一切都好',bad:'有点不舒服',goodMsg:'一切都好，谢谢！',badMsg:'有点不舒服…',thanks:'太好了！如之后有任何问题，随时联系我们。'}},
+ tw:{ns:{t:'我們想念您',body:'今天未能見到您，一切都還好嗎？如願意，我們可以幫您重新安排日程。',rebook:'幫我重新預約',later:'以後再說',rebookMsg:'請幫我重新預約',laterMsg:'以後再聯絡吧',ack:'好的！我們馬上為您查看可行的日程。',laterAck:'好的，隨時歡迎您回來。祝您一切順利！'},
+  ac:{t:'術後注意事項',body:'今天辛苦了！術後1~2天請避免飲酒·三溫暖·劇烈運動。如出現紅腫或疼痛加重，請隨時告訴我們。'},
+  fu:{t:'恢復得怎麼樣？',body:'術後已過3天，恢復情況如何？',good:'一切都好',bad:'有點不舒服',goodMsg:'一切都好，謝謝！',badMsg:'有點不舒服…',thanks:'太好了！如之後有任何問題，隨時聯絡我們。'}},
+ ja:{ns:{t:'ご来院がありませんでした',body:'本日お会いできませんでしたが、お変わりありませんか？よろしければ日程を再調整いたします。',rebook:'再予約をお願いしたい',later:'また今度にします',rebookMsg:'再予約をお願いします',laterMsg:'また今度にします',ack:'かしこまりました！可能な日程をすぐお調べします。',laterAck:'承知しました。いつでもお待ちしております！'},
+  ac:{t:'術後の注意事項',body:'本日はお疲れさまでした！術後1~2日は飲酒・サウナ・激しい運動をお控えください。赤みや痛みが強くなる場合はいつでもご連絡ください。'},
+  fu:{t:'その後いかがですか？',body:'施術から3日が経ちました。経過はいかがでしょうか？',good:'問題ありません',bad:'少し気になります',goodMsg:'問題ありません、ありがとう！',badMsg:'少し気になるところがあります…',thanks:'よかったです！今後も何かあればいつでもご連絡ください。'}},
+ en:{ns:{t:'We missed you today',body:'We could not see you today — is everything okay? We would be happy to reschedule if you like.',rebook:'Please rebook me',later:'Maybe later',rebookMsg:'Please rebook me',laterMsg:'Maybe later, thanks',ack:'Got it! We will check available dates right away.',laterAck:'No problem — you are welcome back anytime!'},
+  ac:{t:'Aftercare notes',body:'Well done today! For 1–2 days, please avoid alcohol, saunas and intense exercise. If redness or pain gets worse, message us anytime.'},
+  fu:{t:'How are you feeling?',body:'It has been 3 days since your procedure. How is your recovery going?',good:'All good',bad:'A bit uncomfortable',goodMsg:'All good, thank you!',badMsg:'Something feels a bit off…',thanks:'Glad to hear it! Reach out anytime if anything comes up.'}}
+};
+function ac(){return AC[myLang]||AC.zh;}
+function fmtWhen(when){
+ if(!when)return '';
+ const d=new Date(when);if(isNaN(d))return when;
+ const loc={zh:'zh-CN',tw:'zh-TW',ja:'ja-JP',en:'en-US'}[myLang]||'zh-CN';
+ return d.toLocaleString(loc,{month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'});
+}
+function renderPin(){
+ const el=document.getElementById('pin');if(!el)return;
+ const c=conv();if(!c){el.style.display='none';return;}
+ const my=(S.bookings||[]).filter(b=>b.cust===c.cust&&['병원 확인 중','확정'].includes(b.st));
+ if(!my.length){el.style.display='none';return;}
+ const b=my.find(x=>x.st==='확정')||my[0];
+ const ok=b.st==='확정';
+ el.style.display='flex';
+ el.innerHTML=`<span style="font-size:14px">${ok?'✅':'⏳'}</span>
+  <div style="flex:1;min-width:0"><b style="font-size:11px;color:#0F766E">${rm().pinTitle}</b>
+   <div style="font-size:11.5px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.hosp)} · ${esc(b.proc)} · ${esc(ok&&b.when?fmtWhen(b.when):b.date)}</div></div>
+  <span style="flex:none;font-size:10px;font-weight:700;border-radius:9px;padding:3px 9px;background:${ok?'#D1FAE5':'#FEF3C7'};color:${ok?'#059669':'#92400E'}">${ok?rm().pinOk:rm().pinChk}</span>`;
+}
+function fmtPrice(p){
+ if(p==null)return '-';
+ if(myLang==='ja')return '約'+p+'万ウォン';
+ if(myLang==='tw')return '約'+p+'萬韓元';
+ if(myLang==='en')return '~'+(p*10000).toLocaleString('en-US')+' KRW';
+ return '约'+p+'万韩元';
+}
+
+/* ---------- 상태 ---------- */
+function load(){try{const r=localStorage.getItem(LS);if(r){S=JSON.parse(r);return true;}}catch(e){}
+ document.getElementById('msgs').innerHTML='<div class="sys">서비스 준비 중입니다 — 운영 콘솔(B2B)을 먼저 한 번 열어 주세요 · <a href="../b2b/index.html" style="color:#0F766E;font-weight:700">콘솔 열기</a></div>';return false;}
+function save(){localStorage.setItem(LS,JSON.stringify(S));}
+function myId(){
+ const q=new URLSearchParams(location.search).get('c');
+ if(q)return q; // 데모 딥링크 (?c=c1 → Chen Wei)
+ return localStorage.getItem(PT)||'';
+}
+function conv(){return S&&(S.convs||[]).find(c=>c.id===myId());}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function nowTm(){return new Date().toTimeString().slice(0,5);}
+function T(){return L[myLang]||L.zh;}
+
+/* ---------- 시작 화면 (언어 선택 → 새 상담 생성) ---------- */
+let pickedLang='zh';
+function pickLang(lg){
+ pickedLang=lg;
+ ['zh','tw','ja','en'].forEach(k=>document.getElementById('lb-'+k).classList.toggle('on',k===lg));
+ const t={zh:['您好！这里是 XENER 医疗咨询','开始咨询','昵称 (选填)','咨询中包含 AI 自动回复 · 您的信息将按照隐私政策受到保护'],
+  tw:['您好！這裡是 XENER 醫療諮詢','開始諮詢','暱稱 (選填)','諮詢包含 AI 自動回覆 · 您的資訊依隱私政策受到保護'],
+  ja:['こんにちは！XENER 医療相談です','相談を始める','ニックネーム (任意)','相談にはAI自動返信が含まれます · 情報はプライバシーポリシーで保護されます'],
+  en:['Hi! This is XENER Medical Concierge','Start chatting','Nickname (optional)','This chat includes AI auto-replies · Your data is protected']}[lg];
+ document.getElementById('st-t').textContent=t[0];
+ document.getElementById('st-go').textContent=t[1];
+ document.getElementById('st-nm').placeholder=t[2];
+ document.getElementById('st-pv').textContent=t[3];
+}
+function startChat(){
+ if(!load())return;
+ myLang=pickedLang;localStorage.setItem(PL,myLang);
+ const name=document.getElementById('st-nm').value.trim();
+ const seq=(S.convs||[]).length+1;
+ const id='c'+Date.now().toString(36), uid='u'+Date.now().toString(36);
+ const meta=LANGMETA[myLang];
+ const nm=name||({zh:'新客户',tw:'新客戶',ja:'新規のお客様',en:'New Visitor'}[myLang])+' '+seq;
+ S.customers=S.customers||[];
+ S.customers.push({id:uid,nm,mask:(name?name.slice(0,4)+'***':'웹 방문자'),ctr:meta.ctr,lang:meta.label,ch:'웹 채팅',chc:'#0D9488',
+  av:nm.slice(0,1).toUpperCase(),avb:'#CCFBF1',avc:'#0F766E',phone:'미수집',tags:[meta.tag,'웹 유입'],
+  tl:[[new Date().toISOString().slice(5,10).replace('-','/'),'grn','웹 상담 시작']]});
+ const c={id,cust:uid,st:'ai',unread:1,last:'방금',plang:myLang,intent:'신규 문의',conf:0,msgs:[
+  {w:'day',t:new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'})},
+  {w:'ai',txt:T().welcomeKo,zh:T().welcome,basis:'M-01 첫 인사+고지(전문집 03)',sec:'자동',tm:nowTm()}]};
+ S.convs.push(c);
+ if(S.notis){S.notis.unshift(['grn',nm+' 신규 웹 상담 시작 ('+meta.label+')','방금','#/inbox']);S.notiNew=(S.notiNew||0)+1;}
+ localStorage.setItem(PT,id);
+ save();
+ document.getElementById('start').style.display='none';
+ applyLang();render();
+}
+function resetMe(){
+ const m={zh:'结束本次咨询并重新开始？',tw:'結束本次諮詢並重新開始？',ja:'この相談を終了して最初からやり直しますか？',en:'End this chat and start over?'}[myLang]||'다시 시작할까요?';
+ if(confirm(m)){localStorage.removeItem(PT);location.href=location.pathname;}
+}
+
+/* ---------- 화면 ---------- */
+function applyLang(){
+ const t=T();
+ document.getElementById('hd-t').textContent=t.title;
+ document.getElementById('hd-s').textContent=t.sub;
+ document.getElementById('in').placeholder=t.ph;
+ document.getElementById('sd').textContent=t.send;
+ document.getElementById('ft').textContent=t.note;
+ document.getElementById('quick').innerHTML=t.presets.map((p,i)=>`<button onclick="preset(${i})">${p[0]} ${p[1]}</button>`).join('');
+}
+function render(){
+ if(!load())return;
+ const c=conv();if(!c)return;
+ const t=T();const m=document.getElementById('msgs');
+ m.innerHTML=c.msgs.map(x=>{
+  if(x.w==='day')return `<div class="day">${esc(x.t)}</div>`;
+  if(x.w==='sys')return '';
+  if(x.w==='typing')return `<div class="row"><div class="cav x">X</div><div class="bub in"><span class="typing"><i></i><i></i><i></i></span></div></div>`;
+  if(x.w==='photo')return `<div class="row me"><div class="cav p">C</div><div class="bub out"><div class="ph">📷</div></div></div>`;
+  if(x.w==='p')return `<div class="row me"><div class="cav p">C</div><div class="bub out">${esc(x.orig)}</div></div>`;
+  if(x.w==='ai')return `<div class="row"><div class="cav x">X</div><div class="bub in">${esc(x.zh||x.txt)}<span class="cap g">${t.aiCap} · ${esc(x.sec||'')}${x.zh?'':' · (데모: 한국어 원문)'}</span></div></div>`;
+  if(x.w==='me')return `<div class="row"><div class="cav x">X</div><div class="bub in">${esc(x.zh||x.txt)}<span class="cap">${t.meCap}${x.zh?'':' (데모: 한국어 원문)'}</span></div></div>`;
+  if(x.w==='offer'){const B=bk();
+   return `<div class="row"><div class="cav x">X</div><div class="bub in" style="padding:0;overflow:hidden;min-width:216px">
+    <div style="background:#0D9488;color:#fff;padding:8px 12px;font-size:11px;font-weight:700">📅 ${B.t}</div>
+    <div style="padding:9px 12px;font-size:12.5px;line-height:1.9">${B.hosp} · ${esc(x.hosp)}<br>${B.proc} · ${esc(x.proc)}<br>${B.date} · ${esc(x.date)}<br>${B.price} · ${fmtPrice(x.price)}</div>
+    ${x.resp?`<div style="padding:0 12px 10px;font-size:11px;font-weight:700;color:${x.resp==='accept'?'#059669':'#D97706'}">${x.resp==='accept'?B.acceptedNote:B.otherNote}</div>`
+     :`<div style="display:flex;gap:6px;padding:0 10px 10px"><button onclick="bookAccept('${x.bid}')" style="flex:1;background:#07C160;color:#fff;border-radius:8px;padding:9px 6px;font-size:11.5px;font-weight:700">${B.accept}</button><button onclick="bookOther('${x.bid}')" style="flex:1;background:#F1F4F6;color:#333;border-radius:8px;padding:9px 6px;font-size:11.5px">${B.other}</button></div>`}
+   </div></div>`;}
+  if(x.w==='confirm'){const B=bk();
+   return `<div class="row"><div class="cav x">X</div><div class="bub in" style="padding:0;overflow:hidden;min-width:216px">
+    <div style="background:#059669;color:#fff;padding:8px 12px;font-size:11px;font-weight:700">✓ ${B.ct}</div>
+    <div style="padding:9px 12px;font-size:12.5px;line-height:1.9">${B.hosp} · ${esc(x.hosp)}<br>${B.proc} · ${esc(x.proc)}<br>${B.date} · <b>${esc(x.date)}</b></div>
+    <div style="padding:0 12px 10px;font-size:10.5px;color:#64748B">${B.cnote}</div>
+   </div></div>`;}
+  if(x.w==='noshow'){const N=ac().ns;
+   return `<div class="row"><div class="cav x">X</div><div class="bub in" style="padding:0;overflow:hidden;min-width:216px">
+    <div style="background:#64748B;color:#fff;padding:8px 12px;font-size:11px;font-weight:700">💌 ${N.t}</div>
+    <div style="padding:9px 12px;font-size:12.5px;line-height:1.8">${N.body}</div>
+    ${x.resp?`<div style="padding:0 12px 10px;font-size:11px;font-weight:700;color:${x.resp==='rebook'?'#2563EB':'#64748B'}">${x.resp==='rebook'?'↻ '+N.rebook:N.later}</div>`
+     :`<div style="display:flex;gap:6px;padding:0 10px 10px"><button onclick="nsRebook('${x.bid}')" style="flex:1;background:#07C160;color:#fff;border-radius:8px;padding:9px 6px;font-size:11.5px;font-weight:700">${N.rebook}</button><button onclick="nsLater('${x.bid}')" style="flex:1;background:#F1F4F6;color:#333;border-radius:8px;padding:9px 6px;font-size:11.5px">${N.later}</button></div>`}
+   </div></div>`;}
+  if(x.w==='aftercare'){const A=ac().ac;
+   return `<div class="row"><div class="cav x">X</div><div class="bub in" style="padding:0;overflow:hidden;min-width:216px">
+    <div style="background:#0B3B36;color:#fff;padding:8px 12px;font-size:11px;font-weight:700">🩹 ${A.t}</div>
+    <div style="padding:9px 12px 11px;font-size:12.5px;line-height:1.8">${A.body}</div>
+   </div></div>`;}
+  if(x.w==='follow'){const F=ac().fu;
+   return `<div class="row"><div class="cav x">X</div><div class="bub in" style="padding:0;overflow:hidden;min-width:216px">
+    <div style="background:#7C3AED;color:#fff;padding:8px 12px;font-size:11px;font-weight:700">💬 ${F.t}</div>
+    <div style="padding:9px 12px;font-size:12.5px;line-height:1.8">${F.body}</div>
+    ${x.resp?`<div style="padding:0 12px 10px;font-size:11px;font-weight:700;color:${x.resp==='good'?'#059669':'#DC2626'}">${x.resp==='good'?'✓ '+F.good:'⚠ '+F.bad}</div>`
+     :`<div style="display:flex;gap:6px;padding:0 10px 10px"><button onclick="fuGood('${x.bid}')" style="flex:1;background:#07C160;color:#fff;border-radius:8px;padding:9px 6px;font-size:11.5px;font-weight:700">${F.good}</button><button onclick="fuBad('${x.bid}')" style="flex:1;background:#FEE2E2;color:#B91C1C;border-radius:8px;padding:9px 6px;font-size:11.5px;font-weight:700">${F.bad}</button></div>`}
+   </div></div>`;}
+  if(x.w==='remind'){const R=rm();
+   return `<div class="row"><div class="cav x">X</div><div class="bub in" style="padding:0;overflow:hidden;min-width:216px">
+    <div style="background:#D97706;color:#fff;padding:8px 12px;font-size:11px;font-weight:700">⏰ ${R.t}</div>
+    <div style="padding:9px 12px;font-size:12.5px;line-height:1.9">${R.body}<br><b>${esc(x.hosp)} · ${esc(x.proc)}</b><br><b>${esc(x.when?fmtWhen(x.when):(x.dateTxt||''))}</b></div>
+    <div style="padding:0 12px 10px;font-size:10.5px;color:#64748B;line-height:1.7">${R.prep}<br>${R.way}</div>
+   </div></div>`;}
+  return '';}).join('');
+ if(c.msgs.length!==lastLen){m.scrollTop=m.scrollHeight;lastLen=c.msgs.length;}
+ renderPin();
+}
+
+/* ---------- 보내기 ---------- */
+function matched(txt){
+ const t=T().canned;
+ const low=txt.toLowerCase();
+ if(/多少钱|价格|价钱|多少錢|價格|いくら|価格|how much|price|cost|얼마|가격/.test(low))return t.price;
+ if(/预约|預約|预订|予約|book|appointment|reserve|예약|12月|12월|december/i.test(txt))return t.book;
+ if(/恢复|恢復|肿|腫|腫れ|ダウンタイム|downtime|swell|recovery|붓기|회복/.test(low))return t.rec;
+ return null;
+}
+function isRisk(t){const low=t.toLowerCase();return RISK.some(k=>low.includes(k.toLowerCase()));}
+function pushP(orig){const c=conv();c.msgs.push({w:'p',orig,ko:'(자동 번역) '+orig,tm:nowTm()});c.last='방금';c.unread=(c.unread||0)+1;}
+function send(txt){
+ const inp=document.getElementById('in');const t=(txt||inp.value).trim();if(!t)return;inp.value='';
+ const c=conv();if(!c)return;
+ const LP=T();
+ pushP(t);
+ if(isRisk(t)){
+  c.st='review';c.risk='통증·부작용';c.slaStart=Date.now();
+  c.draft='증상 정도를 병원이 확인해야 정확히 안내드릴 수 있습니다. 시술받으신 병원에 확인 후 다시 안내드릴게요.';c.basis='사후 안내(용어집)';
+  c.msgs.push({w:'sys',t:'위험 신호 감지 — 자동응답 중단 · 검수함 이동 (S-05)'});
+  if(S.notis){S.notis.unshift(['red',custNm(c)+' 위험 문의 — 환자 앱에서 입수','방금','#/review']);S.notiNew=(S.notiNew||0)+1;}
+  save();render();
+  setTimeout(()=>{const cc=conv();if(!cc)return;cc.msgs.push({w:'me',txt:LP.riskKo,zh:LP.risk});save();render();},1200);
+  return;
+ }
+ const hit=matched(t);
+ if(c.st!=='ai'&&c.st!=='done'){save();render();return;}
+ c.st='ai';
+ c.msgs.push({w:'typing'});save();render();
+ const canned=()=>{
+  const cc=conv();cc.msgs=cc.msgs.filter(m=>m.w!=='typing');
+  const sec=(3+Math.random()*2).toFixed(1)+'초';
+  const r=hit||LP.canned.gen;
+  cc.msgs.push({w:'ai',txt:r.ko,zh:r.n,basis:r.basis,sec,tm:nowTm()});
+  S.cnt&&(S.cnt.auto=(S.cnt.auto||0)+1);cc.last='방금';save();render();
+ };
+ if(window.XSYNC&&XSYNC.aiAvailable()){
+  XSYNC.ai(c.id,myLang).then(j=>{
+   const cc=conv();
+   if(j&&(j.ok||j.human)){cc.msgs=cc.msgs.filter(m=>m.w!=='typing');save();render();}
+   else setTimeout(canned,600);
+  });
+ } else setTimeout(canned,1800);
+}
+function custNm(c){const u=(S.customers||[]).find(x=>x.id===c.cust);return u?u.nm:c.id;}
+
+/* ---------- 노쇼 재접촉 · 사후 팔로업 응답 ---------- */
+function findMsg(w,bid){const c=conv();return c&&c.msgs.find(m=>m.w===w&&m.bid===bid);}
+function nsRebook(bid){
+ const c=conv();const m=findMsg('noshow',bid);if(!c||!m||m.resp)return;
+ const N=ac().ns;m.resp='rebook';
+ c.msgs.push({w:'p',orig:N.rebookMsg,ko:'(노쇼 재접촉) 다시 예약해 주세요',tm:nowTm()});
+ c.last='방금';c.unread=(c.unread||0)+1;
+ if(S.notis){S.notis.unshift(['blue',custNm(c)+' 재예약 요청 — 매칭 재제안 필요','방금','#/booking']);S.notiNew=(S.notiNew||0)+1;}
+ save();render();
+ setTimeout(()=>{const cc=conv();if(!cc)return;cc.msgs.push({w:'me',txt:'가능한 일정을 바로 확인해 드릴게요.',zh:N.ack});save();render();},900);
+}
+function nsLater(bid){
+ const c=conv();const m=findMsg('noshow',bid);if(!c||!m||m.resp)return;
+ const N=ac().ns;m.resp='later';
+ c.msgs.push({w:'p',orig:N.laterMsg,ko:'(노쇼 재접촉) 나중에 할게요',tm:nowTm()});
+ const u=(S.customers||[]).find(x=>x.id===c.cust);
+ if(u&&u.tl)u.tl.push([new Date().toISOString().slice(5,10).replace('-','/'),'red','재접촉 응답 — 나중에 (이탈 보류)']);
+ save();render();
+ setTimeout(()=>{const cc=conv();if(!cc)return;cc.msgs.push({w:'me',txt:'언제든 다시 찾아주세요!',zh:N.laterAck});save();render();},900);
+}
+function fuGood(bid){
+ const c=conv();const m=findMsg('follow',bid);if(!c||!m||m.resp)return;
+ const F=ac().fu;m.resp='good';
+ c.msgs.push({w:'p',orig:F.goodMsg,ko:'(팔로업) 모두 괜찮아요',tm:nowTm()});
+ c.st='done';c.last='방금';
+ const u=(S.customers||[]).find(x=>x.id===c.cust);
+ if(u&&u.tl)u.tl.push([new Date().toISOString().slice(5,10).replace('-','/'),'grn','사후 팔로업 — 이상 없음 (재방문 후보)']);
+ save();render();
+ setTimeout(()=>{const cc=conv();if(!cc)return;cc.msgs.push({w:'me',txt:'다행이에요! 이후에도 언제든 연락 주세요.',zh:F.thanks});save();render();},900);
+}
+function fuBad(bid){
+ const c=conv();const m=findMsg('follow',bid);if(!c||!m||m.resp)return;
+ const F=ac().fu;const LP=T();m.resp='bad';
+ c.msgs.push({w:'p',orig:F.badMsg,ko:'(팔로업) 좀 불편해요',tm:nowTm()});
+ c.st='review';c.risk='사후 불편 호소';c.slaStart=Date.now();
+ c.draft='증상 정도를 병원이 확인해야 정확히 안내드릴 수 있습니다. 시술받으신 병원에 확인 후 다시 안내드릴게요.';c.basis='사후 안내(용어집)';
+ c.msgs.push({w:'sys',t:'사후 불편 호소 — 자동응답 중단 · 검수함 이동 (S-05)'});
+ c.last='방금';c.unread=(c.unread||0)+1;
+ if(S.notis){S.notis.unshift(['red',custNm(c)+' 사후 불편 호소 — 즉시 확인 필요','방금','#/review']);S.notiNew=(S.notiNew||0)+1;}
+ save();render();
+ setTimeout(()=>{const cc=conv();if(!cc)return;cc.msgs.push({w:'me',txt:LP.riskKo,zh:LP.risk});save();render();},1200);
+}
+
+/* ---------- 예약 제안 응답 ---------- */
+function offerMsg(bid){const c=conv();return c&&c.msgs.find(m=>m.w==='offer'&&m.bid===bid);}
+function bookAccept(bid){
+ const c=conv();const m=offerMsg(bid);if(!c||!m||m.resp)return;
+ const B=bk();
+ m.resp='accept';
+ const b=(S.bookings||[]).find(x=>x.id===bid);
+ if(b&&b.st==='제안됨')b.st='병원 확인 중';
+ c.msgs.push({w:'p',orig:B.acceptMsg,ko:'(예약 수락) 이 일정으로 진행해 주세요',tm:nowTm()});
+ c.last='방금';c.unread=(c.unread||0)+1;
+ const u=(S.customers||[]).find(x=>x.id===c.cust);
+ if(u&&u.tl)u.tl.push([new Date().toISOString().slice(5,10).replace('-','/'),'blu','예약 제안 수락 (환자 앱 버튼)']);
+ if(S.notis){S.notis.unshift(['blue',custNm(c)+' 예약 제안 수락 — 병원 확인 필요','방금','#/booking']);S.notiNew=(S.notiNew||0)+1;}
+ save();render();
+ setTimeout(()=>{const cc=conv();if(!cc)return;cc.msgs.push({w:'me',txt:'병원에 확인 후 확정 안내를 드릴게요. (보통 당일 중)',zh:B.ack});save();render();},900);
+}
+function bookOther(bid){
+ const c=conv();const m=offerMsg(bid);if(!c||!m||m.resp)return;
+ const B=bk();
+ m.resp='other';
+ const b=(S.bookings||[]).find(x=>x.id===bid);if(b)b.dateReq=true;
+ c.msgs.push({w:'p',orig:B.otherMsg,ko:'(예약) 다른 날짜를 원해요',tm:nowTm()});
+ c.last='방금';c.unread=(c.unread||0)+1;
+ if(S.notis){S.notis.unshift(['amber',custNm(c)+' 다른 날짜 요청 — 재제안 필요','방금','#/booking']);S.notiNew=(S.notiNew||0)+1;}
+ save();render();
+ setTimeout(()=>{const cc=conv();if(!cc)return;cc.msgs.push({w:'me',txt:'희망하시는 다른 날짜를 알려주시면 다시 확인해 드릴게요.',zh:B.askDate});save();render();},900);
+}
+function preset(i){
+ const p=T().presets[i];
+ if(i===3){const c=conv();if(!c)return;
+  c.msgs.push({w:'photo',ko:'시술 부위 사진'});c.unread=(c.unread||0)+1;
+  c.st='review';c.risk='파일 수신';c.slaStart=Date.now();
+  c.draft='보내주신 사진 확인했습니다. 담당자가 확인 후 안내드릴게요.';c.basis='파일 수신 규칙(S-12)';
+  c.msgs.push({w:'sys',t:'사진 수신 — 자동응답 금지 · 검수함 이동 (S-12)'});
+  if(S.notis){S.notis.unshift(['amber',custNm(c)+' 사진 수신 — 사람 확인 필요','방금','#/review']);S.notiNew=(S.notiNew||0)+1;}
+  save();render();
+  setTimeout(()=>{const cc=conv();cc.msgs.push({w:'me',txt:T().photoKo,zh:T().photo});save();render();},1200);
+  return;}
+ send(p[1]);
+}
+
+/* ---------- 시동 ---------- */
+(function init(){
+ const ok=load();
+ const c=ok?conv():null;
+ if(c){ // 기존 상담 이어서 — 언어: 상담에 기록된 것 > 고객 정보로 추론 > 브라우저 기억
+  const u=ok?(S.customers||[]).find(x=>x.id===c.cust):null;
+  const il=u&&u.lang?(u.lang.includes('번체')?'tw':u.lang.includes('일본')?'ja':u.lang.includes('영')?'en':u.lang.includes('중국')?'zh':null):null;
+  myLang=c.plang||il||localStorage.getItem(PL)||'zh';
+  document.getElementById('start').style.display='none';
+  applyLang();render();
+ } else { // 신규 — 시작 화면 (데이터 없으면 화면만 보여주고 시작 버튼에서 안내)
+  pickLang(myLang in L?myLang:'zh');
+ }
+ setInterval(()=>{if(!conv())return;const before=lastLen;load();const c2=conv();if(c2&&c2.msgs.length!==before)render();},1500);
+})();
+</script>
+<script src="sync.js"></script>
+</body>
+</html>
