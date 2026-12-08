@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>XENER 모바일</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--primary:#0D9488;--pdark:#0F766E;--deep:#0B3B36;--mint:#5EEAD4;--light:#CCFBF1;--ink:#17221F;--sub:#6B7A76;--faint:#9AA8A4;--line:#ECEFEA;--ivory:#F6F7F4;--danger:#DC2626;--dangerBg:#FDECEC;--amber:#B45309;--amberBg:#FFF7E6;--blue:#2563EB;--blueBg:#E8F2FE;--green:#059669;--greenBg:#ECFDF5}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Noto Sans KR',sans-serif;background:#DDE2DF;display:flex;justify-content:center}
+body{font-family:'Noto Sans KR','Noto Sans SC',sans-serif;background:#DDE2DF;display:flex;justify-content:center}
 #ph{width:100%;max-width:420px;min-height:100vh;background:var(--ivory);position:relative;padding-bottom:96px}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 .hidden{display:none!important}
@@ -22,12 +22,12 @@ h1{font-size:21px;font-weight:900;padding:10px 20px 2px}
 .hero{margin:0 20px 16px;border-radius:20px;height:192px;position:relative;overflow:hidden;color:#fff;background:#204B44}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,18,.12) 18%,rgba(4,25,22,.82) 100%)}
-.hero .chip{position:absolute;left:14px;top:14px;background:rgba(9,18,16,.82);border-radius:11px;padding:4px 11px;font-size:10px;font-weight:700}
+.hero .chip{position:absolute;left:14px;top:14px;background:rgba(9,18,16,.82);border-radius:11px;padding:4px 11px;font-size:11px;font-weight:700}
 .hero .dots{position:absolute;right:16px;top:78px;display:flex;gap:6px}
 .hero .dots i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
 .hero .dots i.on{width:6px;height:6px;background:#fff}
-.hero .tt{position:absolute;left:16px;bottom:62px;font-size:16.5px;font-weight:900;text-shadow:0 1px 6px rgba(0,0,0,.3)}
-.hero .ss{position:absolute;left:16px;bottom:42px;font-size:11px;color:#D7E5E1}
+.hero .tt{position:absolute;left:16px;bottom:70px;font-size:16.5px;font-weight:900;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.hero .ss{position:absolute;left:16px;bottom:50px;font-size:11px;color:#D7E5E1}
 .hero .bt{position:absolute;left:16px;right:16px;bottom:10px;display:flex;gap:8px}
 .hero .bt button{border-radius:10px;padding:9px 0;font-size:11.5px;font-weight:700;flex:1}
 .hero .bt .o{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;flex:0 0 96px}
@@ -40,27 +40,27 @@ h1{font-size:21px;font-weight:900;padding:10px 20px 2px}
 .tile span{font-size:11px;font-weight:500;color:var(--ink)}
 /* 성과 배너 */
 .ban{margin:14px 20px 14px;border-radius:18px;padding:16px;color:#fff;background:linear-gradient(100deg,#115E59,#0B3B36);position:relative;overflow:hidden}
-.ban .pg{display:inline-block;background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:9.5px;font-weight:700;color:var(--mint);margin-bottom:6px}
+.ban .pg{display:inline-block;background:rgba(255,255,255,.14);border-radius:9px;padding:2px 9px;font-size:11px;font-weight:700;color:var(--mint);margin-bottom:6px}
 .ban .v{font-size:17px;font-weight:900}
 .ban .v b{font-size:24px;color:var(--mint)}
-.ban .s{font-size:10.5px;color:#9DBDB8;margin-top:4px}
+.ban .s{font-size:12px;color:#9DBDB8;margin-top:4px}
 .ban .obj{position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(-6deg);width:86px;height:86px;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .ban .obj img{width:100%;height:100%;object-fit:cover}
 /* 스탯 */
 .stat{display:flex}
 .stat>div{flex:1;border-left:1px solid var(--line);padding-left:14px}
 .stat>div:first-child{border:none;padding-left:0}
-.stat b{display:block;font-size:19px;font-weight:900}
-.stat span{font-size:10px;color:var(--sub)}
+.stat b{display:block;font-size:17px;font-weight:900;white-space:nowrap}
+.stat span{font-size:12px;color:var(--sub)}
 .chv{position:absolute;right:16px;top:14px;color:var(--faint);font-weight:700;font-size:16px}
 /* 알림 리스트 */
 .nrow{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;font-weight:500}
 .nrow:last-child{border:none}
-.nrow .tm{margin-left:auto;font-size:10px;color:var(--faint);font-weight:400}
+.nrow .tm{margin-left:auto;white-space:nowrap;font-size:12px;color:var(--faint);font-weight:400}
 .dot{display:inline-block;width:8px;height:8px;border-radius:4px;flex:none;position:relative;top:0}
 /* 바텀 네비 */
 #nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;border-top:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;padding:10px 12px 8px;z-index:10;box-shadow:0 -6px 20px rgba(26,38,34,.06)}
-#nav button{flex:1;text-align:center;font-size:10px;color:var(--faint);font-weight:500}
+#nav button{flex:1;text-align:center;font-size:12px;color:var(--faint);font-weight:500}
 #nav button i{display:block;width:22px;height:22px;border:1.7px solid #C7CEC9;border-radius:7px;margin:0 auto 4px}
 #nav button.on{color:var(--pdark);font-weight:700}
 #nav button.on i{background:var(--primary);border-color:var(--primary)}
@@ -69,25 +69,25 @@ h1{font-size:21px;font-weight:900;padding:10px 20px 2px}
 .back{font-size:22px;font-weight:700;color:var(--ink);vertical-align:-2px;margin-right:6px}
 .hd2{display:flex;align-items:center;padding:8px 20px 0}
 .hd2 h1{padding:0;font-size:20px}
-.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:10px;font-weight:700}
-.sub2{font-size:10.5px;color:var(--faint);padding:2px 20px 12px 48px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
+.sub2{font-size:12px;color:var(--faint);padding:2px 20px 12px 48px}
 .prow{display:flex;align-items:center;gap:11px}
 .av{width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
 .prow b{font-size:14px;display:block}
-.prow .s2{font-size:10px;color:var(--sub)}
+.prow .s2{font-size:12px;color:var(--sub)}
 .bub{padding:2px}
 .bub .o{font-size:13px;line-height:1.6}
 .bub .k{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:var(--sub);font-size:11px}
-.warnline{margin:0 20px 12px;background:var(--dangerBg);color:#991B1B;border-radius:11px;padding:9px 13px;font-size:10.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.warnline{margin:0 20px 12px;background:var(--dangerBg);color:#991B1B;border-radius:11px;padding:9px 13px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
 .draft{background:var(--amberBg);border-radius:16px;margin:0 20px 12px;padding:14px}
-.draft .t{display:inline-block;background:#FDE68A;color:#92400E;font-size:9.5px;font-weight:700;border-radius:9px;padding:2px 9px;margin-bottom:7px}
+.draft .t{display:inline-block;background:#FDE68A;color:#92400E;font-size:11px;font-weight:700;border-radius:9px;padding:2px 9px;margin-bottom:7px}
 .draft .b{font-size:12px;line-height:1.7}
-.draft .f{font-size:10px;color:var(--amber);font-weight:500;margin-top:7px}
+.draft .f{font-size:12px;color:var(--amber);font-weight:500;margin-top:7px}
 .simc{margin:0 20px 14px;padding:13px 15px}
-.simc b{display:block;font-size:10.5px;color:var(--pdark);margin-bottom:4px}
+.simc b{display:block;font-size:12px;color:var(--pdark);margin-bottom:4px}
 .simc span{font-size:11px;color:var(--sub);line-height:1.6}
 .bigbtn{display:block;width:calc(100% - 40px);margin:0 20px 10px;background:var(--primary);color:#fff;border-radius:15px;padding:13px;font-size:14px;font-weight:700;text-align:center;box-shadow:0 10px 24px -6px rgba(13,148,136,.45);position:relative;overflow:hidden;transition:transform .1s}
-.bigbtn small{display:block;font-size:9px;color:#BDF0E7;font-weight:400;margin-top:2px}
+.bigbtn small{display:block;font-size:12px;color:#BDF0E7;font-weight:400;margin-top:2px}
 .bigbtn .prog{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22)}
 .bigbtn.holding{transform:scale(.97)}
 .subbtns{display:flex;gap:9px;padding:0 20px 12px}
@@ -105,23 +105,27 @@ h1{font-size:21px;font-weight:900;padding:10px 20px 2px}
 .sheet h3{font-size:16px;font-weight:900;margin-bottom:12px}
 .sheet label{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:var(--ivory);margin-bottom:8px;font-size:13px;font-weight:500}
 .sheet label.on{background:var(--light);outline:1.5px solid var(--primary);font-weight:700;color:var(--pdark)}
-.sheet .note{font-size:10px;color:var(--faint);margin:6px 2px 12px}
+.sheet .note{font-size:12px;color:var(--faint);margin:6px 2px 12px}
 .sheet .go{display:block;width:100%;background:var(--primary);color:#fff;border-radius:13px;padding:14px;font-size:13px;font-weight:700;text-align:center}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:106px;background:var(--deep);color:#fff;border-radius:12px;padding:10px 16px;font-size:11.5px;z-index:99;width:max-content;max-width:88vw}
 .toast.red{background:#7F1D1D;color:#FECACA}
 .rowi{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .rowi:last-child{border:none}
 .rowi b{font-size:13px;display:block}
-.rowi .s2{font-size:10.5px;color:var(--sub)}
-.rowi .r{margin-left:auto;text-align:right;font-size:10px;font-weight:700}
+.rowi .s2{font-size:12px;color:var(--sub)}
+.rowi .r{margin-left:auto;text-align:right;font-size:12px;font-weight:700}
 .chips{display:flex;gap:6px;padding:0 20px 12px;flex-wrap:wrap}
-.chips span{border-radius:13px;padding:5px 11px;font-size:10px;font-weight:700;background:#ECEFEA;color:var(--sub)}
+.chips span{border-radius:13px;padding:5px 11px;font-size:12px;font-weight:700;background:#ECEFEA;color:var(--sub)}
 .chips span.on{background:var(--pdark);color:#fff}
 .aibub{background:#0E4740;color:#F4FAF8;border-radius:14px;border-top-right-radius:4px;padding:10px 12px;font-size:11.5px;line-height:1.6;margin:0 0 10px 44px}
-.aibub .t{display:inline-block;background:var(--primary);border-radius:8px;font-size:8.5px;font-weight:700;padding:1px 7px;margin-bottom:4px}
-.aibub .b2{display:block;font-size:9px;color:var(--mint);margin-top:4px}
+.aibub .t{display:inline-block;background:var(--primary);border-radius:8px;font-size:11px;font-weight:700;padding:1px 7px;margin-bottom:4px}
+.aibub .b2{display:block;font-size:12px;color:var(--mint);margin-top:4px}
 .pbub{background:#fff;border-radius:14px;border-top-left-radius:4px;padding:10px 12px;font-size:12px;line-height:1.6;box-shadow:0 2px 8px rgba(26,38,34,.07);margin:0 44px 10px 0}
-.pbub .k{border-top:1px solid var(--line);margin-top:5px;padding-top:5px;color:var(--sub);font-size:10.5px}
+.pbub .k{border-top:1px solid var(--line);margin-top:5px;padding-top:5px;color:var(--sub);font-size:12px}
+/* F-083 오프라인 띠 · 잠긴 버튼 · F-081 간단 수정 칸 */
+.offbar{background:var(--amberBg);color:var(--amber);font-size:13px;font-weight:700;padding:10px 20px;position:sticky;top:0;z-index:20}
+button:disabled,.bigbtn:disabled{opacity:.45;cursor:not-allowed}
+.sheet textarea{display:block;width:100%;min-height:120px;border:1.5px solid var(--primary);border-radius:12px;padding:12px;font-size:13px;font-family:inherit;line-height:1.6;resize:vertical}
 </style>
 </head>
 <body>
@@ -133,36 +137,253 @@ h1{font-size:21px;font-weight:900;padding:10px 20px 2px}
  <button data-v="noti" onclick="go('noti')"><i></i>알림</button>
  <button data-v="me" onclick="go('me')"><i></i>프로필</button>
 </div>
+ <script src="ban.js"></script>
 <script>
-/* XENER 모바일 — 피그마 D-08 확정 시안(v0.5) 그대로. 웹 콘솔과 localStorage 공유 */
-const LS='xener_demo_v1';
-let S=null,view='home',selRev=null,selConv=null,toastT=null,holdT=null;
-function load(){try{const r=localStorage.getItem(LS);if(r){S=JSON.parse(r);return true;}}catch(e){}
- document.getElementById('ph').innerHTML='<div style="padding:70px 30px;text-align:center;font-size:13px;color:#6B7A76">먼저 웹 콘솔(index.html)을 한 번 열어 데이터를 만들어 주세요.<br><br><a href="index.html" style="color:#0F766E;font-weight:700">웹 콘솔 열기 →</a></div>';return false;}
+/* XENER 모바일 — 피그마 D-08 확정 시안(v0.5). 웹 콘솔과 localStorage 공유.
+   F-080 딥링크·브라우저 알림 · F-081 모바일 검수(승인·간단 수정·보류) · F-082 당번·방해금지·10분 이관
+   F-083 오프라인 · F-084 기기 관리 (S.devices[] = {id,name,staff,last,revoked}) */
+const LS='xener_demo_v1',MEK='xener_mobile_me',DEVK='xener_device',SEENK='xener_mobile_notiseen',OPENK='xener_mobile_lastopen';
+let S=null,view='home',selRev=null,selConv=null,selBook=null,toastT=null,holdT=null;
+let ME=localStorage.getItem(MEK)||'';
+let online=navigator.onLine!==false;
+function load(){try{const r=localStorage.getItem(LS);if(r){S=JSON.parse(r);if(!S.banVer){S.banned=XBAN.merge(S.banned);S.banVer=2;}return true;}}catch(e){}
+ document.getElementById('ph').innerHTML='<div style="padding:70px 30px;text-align:center;font-size:13px;color:var(--sub)">먼저 웹 콘솔(index.html)을 한 번 열어 데이터를 만들어 주세요.<br><br><a href="index.html" style="color:var(--pdark);font-weight:700">웹 콘솔 열기 →</a></div>';return false;}
 function save(){localStorage.setItem(LS,JSON.stringify(S));}
-function cust(id){return S.customers.find(c=>c.id===id)||{id,nm:'(확인 필요 고객)',mask:'-',ctr:'-',lang:'-',ch:'-',chc:'#94A3B8',av:'?',avb:'#E2E8F0',avc:'#475569',phone:'-',tags:[],tl:[]};}
-function reviews(){return S.convs.filter(c=>c.st==='review').sort((a,b)=>(a.slaStart||0)-(b.slaStart||0));}
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+/* 이름은 늘 마스킹 값만 — 모바일은 원본 열람 불가 (F-081 · F-083). 원본 열람은 웹 콘솔의 사유 입력 10분 열람으로만 */
+function maskStr(s){s=String(s||'');return s?s.slice(0,Math.min(4,Math.max(1,s.length-1)))+'***':'-';}
+function rawCust(id){return (S.customers||[]).find(c=>c.id===id)||{id,nm:'(확인 필요 고객)',mask:'-',ctr:'-',lang:'-',ch:'-',chc:'#94A3B8',av:'?',avb:'#E2E8F0',avc:'#475569',phone:'-',tags:[],tl:[]};}
+function cust(id){const u=rawCust(id);const m=u.mask&&u.mask!=='-'?u.mask:maskStr(u.nm);
+ return Object.assign({},u,{nm:m,phone:'-',email:''});}
+function holdOn(c){return !!(c.hold&&Date.now()<c.hold.until);}
+function reviews(){return S.convs.filter(c=>c.st==='review').sort((a,b)=>(holdOn(a)-holdOn(b))||((a.slaStart||0)-(b.slaStart||0)));}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function toast(m,c){clearTimeout(toastT);let t=document.querySelector('.toast');if(t)t.remove();t=document.createElement('div');t.className='toast '+(c||'');t.textContent=m;document.body.appendChild(t);toastT=setTimeout(()=>t.remove(),3000);}
-function go(v){view=v;selRev=null;selConv=null;render();}
-function slaTxt(c){const left=30*60000-(Date.now()-(c.slaStart||Date.now()));const mm=Math.floor(Math.abs(left)/60000);return left<0?['SLA 초과 +'+mm+'분','#991B1B']:['SLA '+mm+'분 남음',mm<10?'#991B1B':'#B45309'];}
+function go(v){view=v;selRev=null;selConv=null;selBook=null;render();}
+function hm(ts){const d=ts?new Date(ts):new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function mdhm(ts){const d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate()+' '+hm(ts);}
+function ago(n){if(!n[5])return n[2];const m=Math.floor((Date.now()-n[5])/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전';}
+/* SLA 경과 — 보류한 시간은 뺀다 (콘솔 slaEl 과 같음) */
+function slaEl(c){if(!c.slaStart)return 0;const now=Date.now();let h=c.holdOf===c.slaStart?(c.holdMs||0):0;if(c.hold)h+=now-c.hold.at;return Math.max(0,now-c.slaStart-h);}
+function slaTxt(c){
+ if(holdOn(c))return['보류 중 · '+mdhm(c.hold.until)+' 재개','var(--sub)'];
+ const left=30*60000-slaEl(c);const mm=Math.floor(Math.abs(left)/60000);return left<0?['SLA 초과 +'+mm+'분','#991B1B']:['SLA '+mm+'분 남음',mm<10?'#991B1B':'var(--amber)'];}
+/* 알림 한 형식 [cls,text,time,hash,type,ts,count] — 콘솔 notify() 와 같은 규칙(같은 type 5분 안이면 "외 n건"으로 묶음, 30개 보관) */
+const NCLS={risk:'red',sla:'red',hospReply:'blue',hospNoReply:'amber',sendFail:'red',channelDown:'red',handoff:'blue',kbReq:'amber',noshow:'amber',escalate:'red'};
+function notify(type,text,hash){S.notis=S.notis||[];const ts=Date.now();hash=hash||'#/dash';
+ const i=S.notis.findIndex(n=>n[4]===type&&n[5]&&ts-n[5]<5*60000);
+ if(i>=0){const n=S.notis.splice(i,1)[0];n[6]=(n[6]||1)+1;n[1]=text+' 외 '+(n[6]-1)+'건';n[2]=hm(ts);n[3]=hash;n[5]=ts;S.notis.unshift(n);}
+ else S.notis.unshift([NCLS[type]||'blue',text,hm(ts),hash,type,ts,1]);
+ S.notis=S.notis.slice(0,30);S.notiNew=(S.notiNew||0)+1;}
+/* 감사 로그 [time, who, what, why, ts, kind] — 콘솔 audit() 와 같은 형식. 고객은 마스킹 값만 */
+function audit(what,why,kind){const ts=Date.now(),d=new Date(ts);S.audit=S.audit||[];
+ S.audit.unshift([String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+' '+hm(ts),ME,what,why||'-',ts,kind||'send']);}
+function riskType(r){r=r||'';return /통증|부작용/.test(r)?'통증·부작용':/불만|환불/.test(r)?'불만·환불':/금지 표현/.test(r)?'금지 표현':/의도|불확실/.test(r)?'의도 불확실'
+ :/번역/.test(r)?'번역 확인':/발송 실패/.test(r)?'발송 실패':/파일|사진/.test(r)?'파일 수신':'기타';}
+function lastP(c){const m=[...(c.msgs||[])].reverse().find(m=>m.w==='p'||m.w==='photo');return m?(m.ko||m.orig||''):'';}
+function convHash(c){return '#/'+(c.st==='review'?'review':'inbox')+'?c='+c.id;}
+/* 잠금 (콘솔 F-025 와 같음) — c.lock={by,at}, 2분 활동 없으면 풀림. 다른 사람이 잡고 있으면 읽기 전용 */
+const LOCK_IDLE=2*60000;
+function lockOf(c){return c&&c.lock&&Date.now()-c.lock.at<LOCK_IDLE?c.lock:null;}
+function lockedByOther(c){const l=lockOf(c);return !!(l&&l.by!==ME);}
+function touchLock(c){if(lockedByOther(c))return false;c.lock={by:ME,at:Date.now()};return true;}
+function enterReview(c,risk,draft,basis){const now=Date.now();
+ c.st='review';c.risk=risk;c.slaStart=now;c.slaNoti=false;c.slaNotiAt=0;c.holdMs=0;c.holdOf=now;c.hold=null;c.holdUp=0;c.riskEver=true;
+ if(draft!=null)c.draft=draft;if(basis)c.basis=basis;}
+/* 발송 (콘솔 deliver() 와 같은 규칙) — 채널이 끊겼으면 m.failed=1·m.out pending 으로 남겨 웹에서 재시도.
+   번역(XSYNC.translate)이 있으면 환자 언어 m.tr 를 붙이고, 실패·신뢰도 미달이면 보내지 않고 "번역 확인 필요"로 검수함.
+   번역이 없으면 m.trNone (환자 앱엔 한국어 원문 + 번역 준비 중). cb({ok|failed|review, c, m}) */
+function chDown(c){const u=rawCust(c.cust);return !!(S.channels&&S.channels[u.ch]==='down');}
+function canTr(){return !!(window.XSYNC&&typeof XSYNC.translate==='function'&&(!XSYNC.aiAvailable||XSYNC.aiAvailable()));}
+function trFail(id,txt,why,cb){if(!load())return;const c=S.convs.find(x=>x.id===id);if(!c)return;const u=cust(c.cust);
+ enterReview(c,'번역 확인 필요 ('+why+')',txt,'직원 작성 — 번역 확인 필요');
+ c.msgs.push({w:'sys',t:'번역 확인 필요('+why+') — 보내지 않음 · 검수함으로 이동 (모바일 '+ME+')',ts:Date.now(),at:Date.now()});
+ notify('risk','번역 확인 필요 — '+u.nm+' 답장 ('+why+') · 검수 대기','#/review?c='+c.id);save();cb({review:true,c});}
+function outMsg(id,txt,o,cb){o=o||{};
+ const fin=tr=>{if(!load())return;const c=S.convs.find(x=>x.id===id);if(!c)return;const u=cust(c.cust);const t=Date.now();
+  const m=Object.assign({w:'me',txt,lang:u.lang,by:ME,ts:t,at:t,tm:hm(t),via:'모바일'},o.extra||{});
+  if(tr){m.tr=tr.text;m.trConf=tr.conf;}else m.trNone=true;
+  if(chDown(c)){m.failed=1;m.ch=u.ch;m.out={st:'pending',tries:1,reason:'channel'};c.msgs.push(m);
+   audit('메시지 발송 실패 — '+u.nm+' ('+u.ch+' 끊김)',(o.why||'-')+' · 재시도 대기 (모바일)');
+   notify('sendFail','발송 실패 — '+u.nm+' · '+u.ch+' 끊김 · 웹 콘솔에서 재시도',convHash(c));save();cb({failed:true,c,m});return;}
+  m.out={st:'sent',tries:1,at:t};c.msgs.push(m);audit('메시지 발송 — '+u.nm+(o.what?' ('+o.what+')':''),(o.why||'-')+' · 모바일');save();cb({ok:true,c,m});};
+ if(!canTr()){fin(null);return;}
+ const c0=S.convs.find(x=>x.id===id);const u0=c0?cust(c0.cust):{};
+ let p;try{p=Promise.resolve(XSYNC.translate(txt,c0?langOf(c0,u0):'zh'));}catch(e){p=Promise.reject(e);}
+ p.then(r=>{if(r&&r.ok&&r.text)fin({text:r.text,conf:r.conf});else trFail(id,txt,r&&r.text?'신뢰도 '+Math.round((r.conf||0)*100)+'%':'번역 실패',cb);},
+  ()=>trFail(id,txt,'번역 실패',cb));}
+
+/* ===== F-082 당번 (S.duty 월~일, 22:00~08:00 야간 · 새벽은 전날 밤 당번) ===== */
+function duty(){
+ if(window.XSYNC&&XSYNC.duty)return XSYNC.duty(S);
+ const d=new Date(),h=d.getHours();let idx=(d.getDay()+6)%7;if(h<8)idx=(idx+6)%7;
+ const L=S.duty||[];let next='';for(let k=1;k<=7;k++){const n=L[(idx+k)%7];if(n&&n!==L[idx]){next=n;break;}}
+ return {idx,tonight:L[idx]||'',next,ops:(S.staff||[]).filter(r=>/운영/.test(r[2])&&/^활성/.test(r[4])).map(r=>r[0]),quiet:h>=22||h<8};
+}
+function meRow(){return (S.staff||[]).find(r=>r[0]===ME);}
+function isOps(){const r=meRow();return !!(r&&/운영/.test(r[2]));}
+/* 방해금지: 22~08시에는 당번만 알림을 받는다. 이관 알림은 받는 사람(c.esc.to)에게 */
+function mayAlert(n){
+ const D=duty();
+ const id=((n[3]||'').match(/[?&]c=([^&]+)/)||[])[1];const c=id&&S.convs.find(x=>x.id===id);
+ if(n[4]==='escalate')return !!(c&&c.esc&&c.esc.to.includes(ME));
+ if(n[4]==='handoff')return !!(c&&c.handReq&&c.handReq.to===ME);   // 이관 요청은 받는 사람에게만 (방해금지와 무관)
+ if(D.quiet&&D.tonight!==ME)return false;
+ return true;
+}
+
+/* ===== F-080 딥링크: '#/review?c=c2' · '#/booking?b=b1' · '#/inbox?c=c1' · '#/crm?u=u1' ===== */
+function parseHash(h){const m=String(h||'').match(/^#\/([a-z]+)(?:\?(.*))?$/);if(!m)return null;const q={};(m[2]||'').split('&').forEach(p=>{const kv=p.split('=');if(kv[0])q[kv[0]]=decodeURIComponent(kv[1]||'');});return {route:m[1],q};}
+function openHash(h){
+ const p=parseHash(h);selRev=null;selConv=null;selBook=null;
+ if(!p){view='home';render();return;}
+ if(p.route==='review'){view='rev';const c=p.q.c&&S.convs.find(x=>x.id===p.q.c);
+  if(c&&c.st==='review')selRev=c.id;else if(p.q.c)toast('이미 처리된 건입니다 — 검수 목록을 엽니다');}
+ else if(p.route==='booking'){view='book';selBook=p.q.b||null;}
+ else if(p.route==='inbox'){view='inbox';selConv=p.q.c&&S.convs.find(x=>x.id===p.q.c)?p.q.c:null;}
+ else if(p.route==='crm'){const c=p.q.u&&S.convs.find(x=>x.cust===p.q.u);view='inbox';selConv=c?c.id:null;}
+ else {view='noti';toast('이 알림은 웹 콘솔에서 처리합니다');}
+ render();
+ if(selBook){const el=document.getElementById('bk-'+selBook);if(el)el.scrollIntoView({block:'center'});}
+}
+/* 브라우저 알림 (F-080) — 권한은 사용자가 누르는 버튼으로만 요청 */
+function notiPerm(){return 'Notification' in window?Notification.permission:'none';}
+function askPerm(){if(!('Notification' in window)){toast('이 브라우저는 알림을 지원하지 않습니다','red');return;}
+ Notification.requestPermission().then(p=>{toast(p==='granted'?'알림 켜짐 — 위험·이관 알림이 이 기기로 옵니다':'알림이 허용되지 않았습니다 — 브라우저 설정에서 허용해 주세요',p==='granted'?'':'red');render();});}
+function watchNotis(){
+ if(!S||!ME)return;
+ const seen=parseInt(localStorage.getItem(SEENK)||'0',10);let top=seen;
+ (S.notis||[]).forEach(n=>{
+  if(!n[5]||n[5]<=seen)return;top=Math.max(top,n[5]);
+  const urgent=n[0]==='red'||n[4]==='risk'||n[4]==='escalate'||n[4]==='sla'||n[4]==='handoff';
+  if(!urgent||!mayAlert(n))return;
+  if(notiPerm()==='granted'&&online){try{const w=new Notification('XENER',{body:maskText(n[1]),tag:n[3]||String(n[5])});w.onclick=()=>{window.focus();openHash(n[3]);w.close();};}catch(e){}}
+ });
+ if(top>seen)localStorage.setItem(SEENK,String(top));
+}
+
+/* ===== F-084 기기 등록 ===== */
+function devName(){const ua=navigator.userAgent;
+ const os=/iPhone|iPad/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac OS/.test(ua)?'macOS':'기타 OS';
+ const br=/Edg\//.test(ua)?'Edge':/CriOS|Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'브라우저';
+ return os+' · '+br;}
+function devId(){let id=localStorage.getItem(DEVK);if(!id){id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);localStorage.setItem(DEVK,id);}return id;}
+function myDev(){return (S.devices||[]).find(d=>d.id===devId());}
+function registerDevice(){
+ if(!S||!ME)return;S.devices=S.devices||[];let d=myDev();
+ if(!d){d={id:devId(),name:devName(),staff:ME,last:Date.now(),revoked:false};S.devices.push(d);}
+ else{if(d.revoked)return;d.staff=ME;d.name=devName();d.last=Date.now();}
+ save();
+}
+
+/* ===== 지표 — 콘솔 metrics() 와 같은 정의 (파일을 나눌 수 없어 같은 정의로 따로 계산) =====
+   · 발신 = 환자에게 실제로 나간 AI 답(w:'ai') + 직원 답(w:'me'). 발송 실패(m.failed 이고 재시도 성공 m.sentAt 없음, m.out.st 'failed')는 뺀다. 예약 안내 카드는 발신에 넣지 않는다
+   · 자동화율 = AI 답 / 발신
+   · 평균 첫 응답 = 환자 메시지 묶음의 첫 메시지 → 그다음 나간 발신(카드 포함)까지 걸린 시간의 평균
+   · 검수 전환율 = 기간 안에 움직인 대화 중 검수함을 거친(riskEver·reviewLog·지금 검수) 대화 비율
+   · 예약 전환율 = 기간 안에 움직인 대화 중 예약(S.bookings)이 있는 대화 비율
+   · 검수 처리 = c.reviewLog 건수, 처리 시간 = 검수 진입(r.start, 없으면 직전 환자 메시지) → 발송, SLA 30분 안 비율
+   · 정정 = 기간 안 메시지 중 m.corrected */
+const GOAL=80;   // 기획 목표 자동화율(%)
+const OUTW=['ai','me'],ANSW=['ai','me','offer','confirm','remind','noshow','aftercare','follow'];
+function mts(m){return m.ts||m.at||0;}
+function sentOk(m){return !(m.failed&&!m.sentAt)&&!(m.out&&(m.out.st==='failed'||m.out.st==='pending'));}
+function weekStart(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime();}
+function metrics(from,to,who){
+ const r={out:0,ai:0,mine:0,corr:0,day:[0,0,0,0,0,0,0],rt:[],convs:0,rev:0,booked:0,rl:[]};
+ (S.convs||[]).forEach(c=>{const ms=c.msgs||[];let act=false,wait=null;
+  ms.forEach(m=>{const t=mts(m);if(m.w==='sys'||m.w==='typing'||m.w==='day')return;
+   const inP=t>=from&&t<to;
+   if(m.w==='p'||m.w==='photo'){if(wait==null)wait=inP?t:-1;if(inP)act=true;return;}
+   if(!ANSW.includes(m.w)||!sentOk(m))return;
+   if(wait!=null&&wait>=0&&t)r.rt.push(Math.max(0,t-wait));wait=null;
+   if(!inP||!OUTW.includes(m.w))return;
+   act=true;r.out++;/* 콘솔 metrics() 와 같은 정의: by '자동 안내' 인 w:'me' 는 자동 발송으로 센다 */if(m.w==='ai'||(m.w==='me'&&m.by==='자동 안내'))r.ai++;else if(m.w==='me'&&m.by===who)r.mine++;r.day[(new Date(t).getDay()+6)%7]++;});
+  ms.forEach(m=>{const t=mts(m);if(m.corrected&&t>=from&&t<to)r.corr++;});
+  const rl=(c.reviewLog||[]).filter(x=>x.at>=from&&x.at<to);
+  rl.forEach(x=>{let st=x.start;if(!st){const p=[...ms].reverse().find(m=>(m.w==='p'||m.w==='photo')&&mts(m)&&mts(m)<=x.at);st=p?mts(p):null;}
+   r.rl.push({by:x.by,dur:st?x.at-st:null});});
+  if(rl.length)act=true;
+  if(act){r.convs++;if(c.riskEver||rl.length||c.st==='review')r.rev++;if((S.bookings||[]).some(b=>b.conv===c.id||b.cust===c.cust))r.booked++;}});
+ const ds=r.rl.filter(x=>x.dur!=null).map(x=>x.dur);
+ r.auto=r.out?r.ai/r.out:null;r.frt=r.rt.length?r.rt.reduce((a,b)=>a+b,0)/r.rt.length:null;
+ r.hitl=r.convs?r.rev/r.convs:null;r.conv=r.convs?r.booked/r.convs:null;
+ r.revN=r.rl.length;r.revMine=r.rl.filter(x=>x.by===who).length;
+ r.revAvg=ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:null;r.slaOk=ds.length?ds.filter(d=>d<=30*60000).length/ds.length:null;
+ return r;}
+function pct(x){return x==null?'-':Math.round(x*100)+'%';}
+function dur(ms){if(ms==null)return '-';const s=Math.round(ms/1000);return s<60?s+'초':s<3600?Math.round(s/60)+'분':s<86400?(s/3600).toFixed(1).replace(/\.0$/,'')+'시간':Math.round(s/86400)+'일';}
+function wkLabel(f){const e=new Date(f+6*86400000),d=new Date(f);return (d.getMonth()+1)+'/'+d.getDate()+' – '+(e.getMonth()+1)+'/'+e.getDate();}
+function thisWeek(){const f=weekStart(Date.now());return {f,m:metrics(f,Date.now()+1,ME),p:metrics(f-7*86400000,f,ME)};}
+
+/* ===== F-082 이관 요청 (콘솔과 같은 방식) — c.handReq={from,to,give,at}. 받는 사람이 자기 화면(웹·모바일)에서 수락/거절.
+   give=true 면 from 이 to 에게 넘김, false 면 from 이 응대 중인 to 에게서 받아 옴. 수락 시 c.handN·c.handLog 기록, 2회 이상이면 운영 관리자 알림 */
+function handAsk(id,to,give){if(!online)return;if(!load())return;const c=S.convs.find(x=>x.id===id);if(!c)return;
+ if(c.handReq){toast('이미 요청 대기 중입니다 — '+c.handReq.from+' → '+c.handReq.to,'red');return;}
+ const now=Date.now();c.handReq={from:ME,to,give:!!give,at:now};
+ c.msgs.push({w:'sys',t:(give?'이관 요청 — '+ME+' → '+to:'이어받기 요청 — '+ME+' → 응대 중인 '+to)+' · 수락 대기 (모바일)',ts:now,at:now});
+ notify('handoff',(give?'이관 요청':'이어받기 요청')+' — '+cust(c.cust).nm+' · '+ME+' → '+to+' (수락 대기)',convHash(c));
+ save();toast(to+' 님에게 요청했습니다 — 수락하면 넘어갑니다');render();}
+function handAnswer(id,ok){if(!online)return;if(!load())return;const c=S.convs.find(x=>x.id===id);const r=c&&c.handReq;
+ if(!r||r.to!==ME){toast('이미 처리된 요청입니다');render();return;}
+ const u=cust(c.cust),now=Date.now(),hash=convHash(c);c.handReq=null;
+ if(!ok){c.msgs.push({w:'sys',t:'요청 거절 — '+r.to+' (요청한 사람 '+r.from+') · 모바일',ts:now,at:now});
+  notify('handoff','요청 거절 — '+u.nm+' · '+r.to+' → '+r.from,hash);save();toast('거절했습니다');render();return;}
+ const nw=r.give?r.to:r.from,old=r.give?r.from:r.to;
+ c.lock={by:nw,at:now};c.assigned=nw;c.by=nw;if(c.st==='ai')c.st='human';
+ c.handN=(c.handN||0)+1;(c.handLog=c.handLog||[]).push({from:old,to:nw,at:now});
+ c.msgs.push({w:'sys',t:'이관 — '+old+' → '+nw+' (수락 '+ME+', 모바일) · '+c.handN+'회째',ts:now,at:now});
+ notify('handoff','이관 완료 — '+u.nm+' · '+old+' → '+nw,hash);
+ if(c.handN>=2)notify('handoff','운영 관리자 확인 — '+u.nm+' 대화가 '+c.handN+'회 이관됨 (2회 이상)',hash);
+ save();toast('수락 — '+nw+' 님이 응대합니다'+(c.handN>=2?' · 2회 이상 이관이라 운영 관리자 알림':''));render();}
+/* 나에게 온 요청 카드 (only: 이 대화만) */
+function handCards(only){const L=(S.convs||[]).filter(c=>c.handReq&&c.handReq.to===ME&&(!only||c.id===only));if(!L.length)return '';
+ return L.map(c=>{const r=c.handReq;return `<div class="card" style="padding:14px 16px;outline:1.5px solid var(--primary)">
+  <div style="font-size:13px;font-weight:700;color:var(--pdark)">이관 요청 · ${esc(ago([0,0,'',0,0,r.at]))}</div>
+  <div style="font-size:13px;margin-top:4px;line-height:1.6"><b style="display:inline;font-size:13px">${esc(cust(c.cust).nm)}</b> · ${esc(r.from)} 님이 ${r.give?'넘기려 합니다':'이어받기를 요청합니다'}${c.risk?' · '+esc(c.risk):''}</div>
+  <div style="display:flex;gap:8px;margin-top:10px">
+   <button ${online?'':'disabled'} style="flex:1;background:var(--primary);color:#fff;border-radius:12px;padding:12px;font-size:13px;font-weight:700" onclick="handAnswer('${c.id}',true)">수락</button>
+   <button ${online?'':'disabled'} style="flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:var(--sub)" onclick="handAnswer('${c.id}',false)">거절</button>
+   ${only?'':`<button style="flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:var(--pdark)" onclick="openHash('${convHash(c)}')">보기</button>`}</div></div>`;}).join('');}
+
+/* ===== 공통 화면 조각 ===== */
+function stBar(){return `<div class="status">${hm()}</div>`;}
+function offBar(){return online?'':`<div class="offbar">오프라인 — 마지막 상태(마스킹)만 표시 · 승인·보내기·보류 잠김</div>`;}
+function vPick(){
+ const L=(S.staff||[]).filter(r=>/^활성/.test(r[4])&&!/대표/.test(r[2]));
+ return `${stBar()}<h1>직원 선택</h1><div class="subt" style="font-size:13px">이 기기를 쓰는 사람 — 당번·방해금지·이관 알림의 기준</div>
+ ${L.map(r=>`<div class="card" style="padding:14px 16px" onclick="pickMe('${esc(r[0])}')"><div class="prow"><div class="av" style="background:var(--light);color:var(--pdark)">${esc(r[0].slice(0,1))}</div><div><b>${esc(r[0])}</b><span class="s2">${esc(r[2])} · ${esc(r[3])}</span></div>${r[0]===ME?'<span class="pill" style="margin-left:auto;background:var(--light);color:var(--pdark)">지금</span>':''}</div></div>`).join('')}
+ <div class="subt" style="font-size:13px;padding-top:6px">실제 로그인은 앱 포장·서버 인증 시 — 지금은 이 기기에만 저장</div>`;
+}
+function pickMe(n){ME=n;localStorage.setItem(MEK,n);registerDevice();view='home';toast(n+'님으로 사용');render();}
+function vRevoked(){
+ const d=myDev();
+ return `${stBar()}<div style="padding:70px 30px;text-align:center"><h1 style="padding:0 0 10px">로그아웃된 기기</h1>
+ <div style="font-size:13px;color:var(--sub);line-height:1.7">이 기기(${esc(d?d.name:devName())})는 웹 콘솔에서 로그아웃되었습니다.<br>다시 쓰려면 운영 관리자에게 기기 등록 해제 취소를 요청하세요.</div></div>`;
+}
+
 function render(){
  if(!load())return;
+ const p=document.getElementById('ph'),nav=document.getElementById('nav');
+ const d=S.devices&&myDev();
+ if(d&&d.revoked){p.innerHTML=vRevoked();nav.classList.add('hidden');return;}
+ if(!ME||!meRow()||view==='pick'){p.innerHTML=vPick();nav.classList.add('hidden');return;}
+ nav.classList.remove('hidden');
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(view==='inbox'&&b.dataset.v==='home')||(view==='perf'&&b.dataset.v==='home')));
- const p=document.getElementById('ph');
- p.innerHTML=({home:vHome,rev:()=>selRev?vRevCard():vRevList(),book:vBook,noti:vNoti,me:vMe,inbox:()=>selConv?vChat():vInbox(),perf:vPerf})[view]();
+ p.innerHTML=offBar()+({home:vHome,rev:()=>selRev?vRevCard():vRevList(),book:vBook,noti:vNoti,me:vMe,inbox:()=>selConv?vChat():vInbox(),perf:vPerf})[view]();
 }
 /* ===== 홈 (D-08 확정 시안) ===== */
 function vHome(){
- const rq=reviews();
- return `<div class="status">9:41</div><div class="bell">🔔</div>
- <h1>안녕하세요, 김코디님</h1><div class="subt">오늘도 24시간, AI가 먼저 응대하고 있어요</div>
+ const rq=reviews().filter(c=>!holdOn(c));const D=duty();const mine=D.tonight===ME;
+ const top=(S.notis||[]).slice(0,3);const W=thisWeek(),M=W.m;
+ return `${stBar()}<div class="bell" onclick="go('noti')">🔔</div>
+ <h1 onclick="view='pick';render()">안녕하세요, ${esc(ME)}님 <span style="font-size:13px;font-weight:700;color:var(--pdark)">바꾸기</span></h1><div class="subt">오늘도 24시간, AI가 먼저 응대하고 있어요</div>
  <div class="hero"><img src="assets/hero.png" alt=""><div class="ov"></div>
-  <span class="chip">야간 당번 D-DAY</span>
+  <span class="chip">${mine?'오늘 야간 당번':'오늘 당번 '+esc(D.tonight)}</span>
   <div class="dots"><i class="on"></i><i></i><i></i></div>
-  <div class="tt">오늘 밤, 검수는 김코디님 담당</div>
-  <div class="ss">22:00–08:00 · 위험 상담 알림이 이 폰으로 와요</div>
+  <div class="tt">오늘 밤, 검수는 ${esc(D.tonight)}님 담당</div>
+  <div class="ss">22:00–08:00 · ${mine?'위험 상담 알림이 이 폰으로 와요':'이 시간엔 당번만 알림을 받아요'}</div>
   <div class="bt"><button class="o" onclick="go('me')">당번 안내</button><button class="p" onclick="go('rev')">검수함 열기 · 대기 ${rq.length}건</button></div></div>
+ ${handCards()}
  <div class="tiles">
   <div class="tile" onclick="go('rev')"><div class="im"><img src="assets/shield.png"></div><span>검수함</span></div>
   <div class="tile" onclick="go('book')"><div class="im"><img src="assets/cal.png"></div><span>예약 확인</span></div>
@@ -170,68 +391,82 @@ function vHome(){
   <div class="tile" onclick="view='perf';render()"><div class="im"><img src="assets/chart.png"></div><span>주간 성과</span></div>
  </div>
  <div class="ban" onclick="view='perf';render()"><span class="pg">1/3</span>
-  <div class="v">이번 주 자동화 <b>82%</b> 달성</div>
-  <div class="s">목표 80%를 넘었어요 · 자세히 보기</div>
+  <div class="v">이번 주 자동화 <b>${pct(M.auto)}</b></div>
+  <div class="s">${M.auto==null?'이번 주 발신 없음':Math.round(M.auto*100)>=GOAL?'목표 '+GOAL+'% 달성':'목표 '+GOAL+'%까지 '+(GOAL-Math.round(M.auto*100))+'%p'} · AI 답 ${M.ai} / 발신 ${M.out}</div>
   <div class="obj"><img src="assets/chart.png"></div></div>
  <div class="card" style="position:relative" onclick="view='perf';render()"><span class="chv">›</span>
-  <div style="font-size:12.5px;font-weight:700;margin-bottom:12px">11월 나의 상담</div>
-  <div class="stat"><div><b>${S.cnt.auto}</b><span>처리 건</span></div><div><b>3.8초</b><span>평균 응답</span></div><div><b>31%</b><span>예약 전환</span></div><div><b>${S.cnt.done+28}</b><span>검수 처리</span></div></div></div>
+  <div style="font-size:13px;font-weight:700;margin-bottom:12px">이번 주 나의 상담 <span style="font-weight:400;color:var(--sub)">${wkLabel(W.f)}</span></div>
+  <div class="stat"><div><b>${M.mine}</b><span>내 발신</span></div><div><b>${dur(M.frt)}</b><span>첫 응답</span></div><div><b>${pct(M.conv)}</b><span>예약 전환</span></div><div><b>${M.revMine}</b><span>내 검수</span></div></div></div>
  <div class="card" style="padding:6px 16px">
-  ${rq.length?`<div class="nrow" onclick="view='rev';selRev='${rq[0].id}';render()"><span class="dot" style="background:var(--danger)"></span>${cust(rq[0].cust).nm} · ${rq[0].risk} 문의 검수 대기<span class="tm">18분 전</span></div>`:''}
-  <div class="nrow" onclick="go('book')"><span class="dot" style="background:var(--pdark)"></span>A클리닉 회신 — Chen Wei 예약 확정 가능<span class="tm">1시간 전</span></div>
+  ${top.length?top.map(n=>notiRow(n)).join(''):'<div class="nrow" style="color:var(--sub)">새 알림 없음 — 위험 문의가 들어오면 여기에 뜹니다</div>'}
  </div>
  <div class="hbar"></div>`;
 }
+/* 다른 화면(sync.js·서버)이 만든 알림에 원래 이름이 들어 있어도 모바일에는 마스킹 값으로 */
+function maskText(t){t=String(t||'');(S.customers||[]).forEach(u=>{if(u.nm&&u.nm.length>1&&t.includes(u.nm))t=t.split(u.nm).join(cust(u.id).nm);});return t;}
+function notiRow(n){const col={red:'var(--danger)',blue:'var(--blue)',green:'var(--green)',grn:'var(--green)',amber:'var(--amber)'}[n[0]]||'var(--sub)';
+ return `<div class="nrow" onclick="openHash('${esc(n[3]||'')}')"><span class="dot" style="background:${col}"></span>${esc(maskText(n[1]))}<span class="tm">${esc(ago(n))}</span></div>`;}
 /* ===== 검수 목록 ===== */
 function vRevList(){
- const q=reviews();
- return `<div class="status">22:41</div>
- <div class="hd2"><h1>검수</h1><span class="pill" style="background:var(--light);color:var(--pdark);margin-left:10px">야간 당번 · 나</span>
- <span style="margin-left:auto;font-size:10px;color:var(--faint)">위험도 → SLA 순</span></div>
- <div class="subt">오늘 처리 완료 ${S.cnt.done}건 · 웹과 동일 규칙</div>
+ const q=reviews();const D=duty();
+ return `${stBar()}
+ <div class="hd2"><h1>검수</h1>${D.tonight===ME?'<span class="pill" style="background:var(--light);color:var(--pdark);margin-left:10px">야간 당번 · 나</span>':''}
+ <span style="margin-left:auto;font-size:12px;color:var(--faint)">위험도 → SLA 순</span></div>
+ <div class="subt">대기 ${q.length}건 · 웹과 같은 규칙</div>
+ ${handCards()}
  ${q.length?q.map(c=>{const u=cust(c.cust);const sl=slaTxt(c);
   return `<div class="card" onclick="selRev='${c.id}';render()"><div class="prow">
-   <div class="av" style="background:${u.avb};color:${u.avc}">${u.av}</div>
-   <div><b>${u.nm}</b><span class="s2">${u.ch} · ${c.risk}</span></div>
-   <span style="margin-left:auto;font-size:10.5px;font-weight:700;color:${sl[1]}">⏱ ${sl[0].replace('SLA ','')}</span></div></div>`;}).join('')
- :`<div class="card" style="text-align:center;padding:34px"><div style="font-size:30px;margin-bottom:8px">✅</div><b style="font-size:13.5px">처리할 상담이 없습니다</b><div style="font-size:11px;color:var(--sub);margin-top:4px">오늘 처리 완료 ${S.cnt.done}건</div></div>`}
- <div class="ban"><div class="v" style="font-size:14px">이번 주 검수 <b style="font-size:19px">${S.cnt.done+28}건</b> · 평균 9분</div><div class="s">SLA 준수 95%</div><div class="obj"><img src="assets/shield.png"></div></div>
+   <div class="av" style="background:${u.avb};color:${u.avc}">${esc(u.av)}</div>
+   <div><b>${esc(u.nm)}</b><span class="s2">${esc(u.ch)} · ${esc(c.risk)}</span></div>
+   <span style="margin-left:auto;font-size:12px;font-weight:700;color:${sl[1]}">${holdOn(c)?'':'⏱ '}${sl[0].replace('SLA ','')}</span></div></div>`;}).join('')
+ :`<div class="card" style="text-align:center;padding:34px"><b style="font-size:14px">처리할 상담이 없습니다</b><div style="font-size:13px;color:var(--sub);margin-top:4px">위험 문의가 들어오면 여기에 뜹니다</div></div>`}
+ ${(()=>{const M=thisWeek().m;return `<div class="ban"><div class="v" style="font-size:14px">이번 주 검수 <b style="font-size:19px">${M.revN}건</b> · 평균 ${dur(M.revAvg)}</div><div class="s">SLA 30분 준수 ${pct(M.slaOk)} · 진입 → 발송 기준</div><div class="obj"><img src="assets/shield.png"></div></div>`;})()}
  <div class="hbar"></div>`;
 }
 /* ===== 검수 카드 (D-08 확정 시안) ===== */
 function vRevCard(){
  const q=reviews();const c=S.convs.find(x=>x.id===selRev);
  if(!c||c.st!=='review'){selRev=null;return vRevList();}
- const u=cust(c.cust);const m=[...c.msgs].reverse().find(x=>x.w==='p');
+ /* 열람 = 반응 (10분 이관 판정 기준, F-082) */
+ if(online&&!(c.seen&&c.seen.at>=(c.slaStart||0))){c.seen={by:ME,at:Date.now()};save();}
+ const u=cust(c.cust);const m=[...c.msgs].reverse().find(x=>x.w==='p')||{orig:'(환자 메시지 없음)',ko:''};
  const sl=slaTxt(c);const idx=q.findIndex(x=>x.id===c.id)+1;const nxt=q.find(x=>x.id!==c.id);
- return `<div class="status">22:41</div>
+ const lk=lockedByOther(c)?lockOf(c):null,mine=c.handReq&&c.handReq.from===ME;
+ const dis=online&&!lk?'':'disabled';
+ return `${stBar()}
  <div class="hd2"><span class="back" onclick="selRev=null;render()">‹</span><h1>검수</h1>
   <span class="pill" style="background:var(--dangerBg);color:${sl[1]};margin-left:auto">${sl[0]}</span></div>
  <div class="sub2">${idx} / ${q.length}건 처리 중</div>
  <div class="card"><div class="prow">
-  <div class="av" style="background:${u.avb};color:${u.avc}">${u.av}</div>
-  <div><b>${u.nm}</b><span class="s2">${u.ch} · ${u.lang} · 11/20 A클리닉 방문</span></div>
-  <span class="pill" style="background:var(--dangerBg);color:#991B1B;margin-left:auto">${c.risk}</span></div></div>
- <div class="card bub"><div class="o">${esc(m.orig)}</div><div class="k">${esc(m.ko)}</div></div>
+  <div class="av" style="background:${u.avb};color:${u.avc}">${esc(u.av)}</div>
+  <div><b>${esc(u.nm)}</b><span class="s2">${esc(u.ch)} · ${esc(u.lang)}</span></div>
+  <span class="pill" style="background:var(--dangerBg);color:#991B1B;margin-left:auto">${esc(c.risk)}</span></div></div>
+ ${handCards(c.id)}
+ ${lk?`<div class="card" style="padding:12px 14px;font-size:13px;line-height:1.6;color:#1E40AF;background:var(--blueBg)">${esc(lk.by)} 님이 응대 중 — 읽기 전용
+  ${mine?`<div style="margin-top:4px">이어받기 요청 대기 · ${esc(c.handReq.to)} 님 수락 필요</div>`:`<button ${online&&!c.handReq?'':'disabled'} class="pill" style="display:block;margin-top:8px;background:var(--primary);color:#fff;padding:10px 14px;font-size:13px" onclick="handAsk('${c.id}','${esc(lk.by)}',false)">이어받기 요청</button>`}</div>`:''}
+ <div class="card bub"><div class="o">${esc(m.orig)}</div><div class="k">${m.ko?esc(m.ko):'번역 대기 — AI 연결 시 번역'}</div></div>
  <div class="warnline"><span class="dot" style="background:var(--danger)"></span>의료 판단 금지 — 병원 확인이 원칙 (S-05)</div>
  <div class="draft"><span class="t">AI 초안 · 발송 안 됨</span>
   <div class="b">${esc(c.draft||'')}</div>
-  <div class="f">근거 · ${c.basis||'사후 안내(용어집)'}</div></div>
- <div class="card simc"><b>유사 사례 · 10/14</b><span>병원 확인 후 "48시간 내 호전, 지속 시 내원" 안내로 종결</span></div>
- <button class="bigbtn" id="apv">승인 · 발송<small>길게 눌러 발송 (오터치 방지)</small><span class="prog" id="apv-p"></span></button>
+  <div class="f">근거 · ${esc(c.basis||'사후 안내(용어집)')}</div></div>
+ ${holdOn(c)?`<div class="card" style="padding:12px 14px;font-size:13px;color:var(--sub)">보류 — ${esc(c.hold.reason)} · ${esc(c.hold.by)} · ${mdhm(c.hold.until)}에 다시 올라옴 (SLA 정지)</div>`:''}
+ <button class="bigbtn" id="apv" ${dis}>승인 · 발송<small>${!online?'오프라인 — 연결되면 처리':lk?esc(lk.by)+' 님 응대 중 — 잠김':'길게 눌러 발송 (오터치 방지)'}</small><span class="prog" id="apv-p"></span></button>
  <div class="subbtns">
-  <button onclick="toast('간단 수정은 웹 검수함에서 — 이 건을 잡아 둡니다')">수정</button>
-  <button onclick="mHold('${c.id}')">보류</button>
-  <button onclick="mAssign('${c.id}')">이관</button>
-  <button class="t" onclick="toast('웹에서 처리 — 사람 처리 중으로 잡아 둡니다')">웹에서</button>
+  <button ${dis} onclick="mEdit('${c.id}')">수정</button>
+  <button ${dis} onclick="mHold('${c.id}')">보류</button>
+  <button ${dis} onclick="mAssign('${c.id}')">이관</button>
+  <button ${dis} class="t" onclick="mWeb('${c.id}')">웹에서</button>
  </div>
- ${c.assigned?`<div class="card" style="padding:10px 14px;font-size:10.5px;color:#1E40AF;background:var(--blueBg)">이관됨 — ${c.assigned} 담당 (수락 완료 · 이력 기록)</div>`:''}
- ${nxt?`<div class="card nextc" onclick="selRev='${nxt.id}';render()">다음 — ${cust(nxt.cust).nm} · ${nxt.risk}${(30*60000-(Date.now()-nxt.slaStart))<0?' · SLA 초과':''}<span style="margin-left:auto;font-weight:700;color:var(--faint)">›</span></div>`:''}
+ <div class="subt" style="font-size:13px;padding-bottom:12px">확정·지식 수정·원본 열람은 웹 콘솔에서만</div>
+ ${mine&&!lk?`<div class="card" style="padding:12px 14px;font-size:13px;color:#1E40AF;background:var(--blueBg)">이관 요청 대기 — ${esc(c.handReq.from)} → ${esc(c.handReq.to)} · 수락하면 넘어갑니다</div>`:''}
+ ${c.assigned?`<div class="card" style="padding:12px 14px;font-size:13px;color:#1E40AF;background:var(--blueBg)">담당 ${esc(c.assigned)} · 이관 ${c.handN||0}회${(c.handLog||[]).length?' · 마지막 '+esc(c.handLog[c.handLog.length-1].from)+' → '+esc(c.handLog[c.handLog.length-1].to)+' '+mdhm(c.handLog[c.handLog.length-1].at):''}</div>`:''}
+ ${nxt?`<div class="card nextc" onclick="selRev='${nxt.id}';render()">다음 — ${esc(cust(nxt.cust).nm)} · ${esc(nxt.risk)}${!holdOn(nxt)&&slaEl(nxt)>30*60000?' · SLA 초과':''}<span style="margin-left:auto;font-weight:700;color:var(--faint)">›</span></div>`:''}
  <div class="hbar"></div>`;
 }
 /* 길게 누르기 승인 */
 document.addEventListener('pointerdown',e=>{
- const b=e.target.closest('#apv');if(!b)return;
+ const b=e.target.closest('#apv');if(!b||b.disabled||!online)return;
+ const c=S.convs.find(x=>x.id===selRev);if(c&&lockedByOther(c)){roToast(c);return;}
  b.classList.add('holding');const p=document.getElementById('apv-p');
  p.style.transition='width .65s linear';p.style.width='100%';
  holdT=setTimeout(()=>{mApprove(selRev);},680);
@@ -240,155 +475,282 @@ document.addEventListener('pointerdown',e=>{
  clearTimeout(holdT);const b=document.getElementById('apv');
  if(b){b.classList.remove('holding');const p=document.getElementById('apv-p');if(p){p.style.transition='width .15s';p.style.width='0';}}
 }));
+function langOf(c,u){return c.plang||(window.XSYNC?XSYNC.langCode(u.lang):'zh');}
+function roToast(c){toast(lockOf(c).by+' 님이 응대 중입니다 — 읽기 전용 · [이어받기 요청]을 눌러 주세요','red');}
+/* 검수 발송 (승인·수정 공용) — 콘솔 revSend 와 같은 기록: c.reviewLog(초안·최종) · S.asis(유형별 그대로/전체) · 감사 로그.
+   번역 실패면 보내지 않고 검수함에 남김, 채널 끊김이면 실패로 남기고 웹에서 재시도 */
+function sendReviewed(c,txt,edited){
+ if(lockedByOther(c)){roToast(c);return;}
+ const id=c.id,draft=c.draft||'',why=c.risk,type=riskType(why),q=lastP(c),start=c.slaStart||null;
+ touchLock(c);save();selRev=null;toast(canTr()?'환자 언어로 번역 중…':'발송 중…');render();
+ outMsg(id,txt,{what:'검수 승인 · '+(txt!==draft?'수정 후':'그대로'),why:'검수 사유 · '+(why||'위험 문의')},r=>{
+  if(r.review){toast('번역 확인 필요 — 보내지 않았습니다 · 검수함에 남김','red');render();return;}
+  const cc=r.c,now=Date.now(),ed=txt!==draft;const u=rawCust(cc.cust);
+  (cc.reviewLog=cc.reviewLog||[]).push({draft,final:txt,by:ME,at:now,edited:ed,risk:type,q,start,via:'모바일'});
+  S.asis=S.asis||{};const a=S.asis[type]=S.asis[type]||{asis:0,total:0};a.total++;if(!ed){a.asis++;S.cnt.asis=(S.cnt.asis||0)+1;}
+  cc.msgs.push({w:'sys',t:'검수 처리 완료 — '+(ed?'수정 후 발송':'그대로 발송')+' · '+ME+' (모바일) · 초안·최종 기록',ts:now,at:now});
+  cc.st='human';cc.by=ME;cc.risk=null;cc.hold=null;cc.holdUp=0;S.cnt.done=(S.cnt.done||0)+1;
+  if(u.tl)u.tl.push([(new Date(now).getMonth()+1)+'/'+new Date(now).getDate(),'red','검수 처리 — '+(why||'위험 문의')+' ('+ME+', 모바일)']);
+  save();
+  toast(r.failed?'검수 처리 — 발송 실패('+u.ch+' 끊김) · 웹 콘솔에서 재시도':'발송 완료 — '+(r.m.tr?'환자 언어로 번역해 보냄':'번역 미연결 — 한국어로 전달됨'),r.failed?'red':'');render();});
+}
 function mApprove(id){
- const c=S.convs.find(x=>x.id===id);if(!c)return;
- const u=cust(c.cust);
- const banned=(S.banned||[]).find(b=>(c.draft||'').includes(b));
- if(banned){toast('발송 차단 — 금지 표현 "'+banned+'"','red');return;}
- c.msgs.push({w:'me',txt:c.draft,lang:u.lang});
- c.msgs.push({w:'sys',t:'모바일 승인 발송 · 김코디 · 이력 저장'});
- c.st='human';c.risk=null;S.cnt.done++;save();selRev=null;
- toast('발송 완료 — '+u.lang+'로 번역되어 나갔습니다');render();
+ if(!online){toast('오프라인 — 연결되면 승인할 수 있습니다','red');return;}
+ if(!load())return;const c=S.convs.find(x=>x.id===id);if(!c)return;
+ if(c.st!=='review'){toast('이미 처리된 건입니다');selRev=null;render();return;}
+ const banned=XBAN.hit(c.draft||'',S.banned);
+ if(banned){S.cnt.blocked=(S.cnt.blocked||0)+1;save();toast('발송 차단 — 금지 표현 "'+banned+'" · 수정으로 고쳐 보내 주세요','red');return;}
+ sendReviewed(c,c.draft||'',false);
+}
+/* 간단 수정 (F-081): 고쳐 보내기 — 금지 표현이면 검수함에 남김 */
+function mEdit(id){
+ if(!online)return;
+ const c=S.convs.find(x=>x.id===id);if(!c)return;if(lockedByOther(c)){roToast(c);return;}
+ const w=document.createElement('div');w.className='sheetw';
+ w.innerHTML=`<div class="sheet"><div class="grab"></div><h3>간단 수정</h3>
+  <textarea id="ed-t">${esc(c.draft||'')}</textarea>
+  <div class="note" style="font-size:13px">보내기 전에 금지 표현을 다시 검사합니다 — 걸리면 검수함에 남습니다</div>
+  <button class="go">고쳐 보내기</button></div>`;
+ w.onclick=e=>{if(e.target===w)w.remove();};
+ w.querySelector('.go').onclick=()=>{
+  const t=w.querySelector('#ed-t').value.trim();if(!t){toast('보낼 글을 입력해 주세요','red');return;}
+  if(!load())return;const cc=S.convs.find(x=>x.id===id);if(!cc||cc.st!=='review'){w.remove();toast('이미 처리된 건입니다');render();return;}
+  if(lockedByOther(cc)){w.remove();roToast(cc);render();return;}
+  const hit=XBAN.hit(t,S.banned);
+  if(hit){S.cnt.blocked=(S.cnt.blocked||0)+1;cc.draft=t;cc.msgs.push({w:'sys',t:'수정본 발송 차단 — 금지 표현 "'+hit+'" · 검수함 유지 ('+ME+', 모바일)',ts:Date.now(),at:Date.now()});save();w.remove();toast('발송 차단 — 금지 표현 "'+hit+'" · 초안만 고쳐 두고 검수함에 남김','red');render();return;}
+  w.remove();sendReviewed(cc,t,true);};
+ document.body.appendChild(w);setTimeout(()=>{const t=w.querySelector('#ed-t');if(t)t.focus();},50);
+}
+/* 웹에서: 이 대화를 2분간 내 잠금으로 잡아 두고 웹 검수함에서 이어 처리 */
+function mWeb(id){
+ if(!online)return;if(!load())return;const c=S.convs.find(x=>x.id===id);if(!c)return;if(lockedByOther(c)){roToast(c);return;}
+ touchLock(c);c.by=ME;c.msgs.push({w:'sys',t:'모바일 → 웹 처리로 넘김 · '+ME,ts:Date.now(),at:Date.now()});save();
+ toast('담당 표시 — 웹 검수함에서 이어서 처리하세요 (잠금 2분)');render();
 }
 function mAssign(id){
+ if(!online)return;if(!load())return;const c=S.convs.find(x=>x.id===id);if(!c)return;
+ if(lockedByOther(c)){roToast(c);return;}
+ if(c.handReq){toast('이미 요청 대기 중입니다 — '+c.handReq.from+' → '+c.handReq.to,'red');return;}
  const w=document.createElement('div');w.className='sheetw';
- w.innerHTML=`<div class="sheet"><div class="grab"></div><h3>다른 코디에게 이관</h3>
-  ${['박코디','이코디'].map(n=>`<label data-n="${n}">${n} — 수락해야 이관됩니다</label>`).join('')}
-  <div class="note">2회 이상 이관되면 관리자 알림 (S-12)</div></div>`;
+ const names=(S.staff||[]).filter(s=>/코디|운영/.test(s[2])&&s[4].startsWith('활성')&&s[0]!==ME).map(s=>s[0]);
+ w.innerHTML=`<div class="sheet"><div class="grab"></div><h3>다른 직원에게 이관</h3>
+  ${names.map(n=>`<label data-n="${esc(n)}">${esc(n)}</label>`).join('')}
+  <div class="note" style="font-size:13px">받는 사람이 자기 화면(웹·모바일)에서 수락해야 넘어갑니다 · 이 대화 이관 ${c.handN||0}회 · 2회 이상이면 운영 관리자 알림 (S-12)</div></div>`;
  w.onclick=e=>{if(e.target===w)w.remove();};
- w.querySelectorAll('label').forEach(l=>l.onclick=()=>{const n=l.dataset.n;w.remove();toast(n+'에게 이관 요청 — 수락 대기…');
-  setTimeout(()=>{const c=S.convs.find(x=>x.id===id);if(!c)return;c.assigned=n;
-   c.msgs.push({w:'sys',t:'이관 — 김코디 → '+n+' (수락됨) · 이력 기록'});save();
-   toast(n+' 수락 — 이관 완료');if(view==='rev')render();},1600);});
+ w.querySelectorAll('label').forEach(l=>l.onclick=()=>{w.remove();handAsk(id,l.dataset.n,true);});
  document.body.appendChild(w);
 }
+/* 보류 (F-081): 사유를 저장하고 SLA 정지, 24시간 뒤 다시 검수함 (sync.js·서버 cronTick 이 되살림) */
 function mHold(id){
+ if(!online)return;
+ const R=['병원 회신 대기','내부 확인 필요','기타'];
  const w=document.createElement('div');w.className='sheetw';
  w.innerHTML=`<div class="sheet"><div class="grab"></div><h3>보류</h3>
-  <label class="on"><input type="radio" name="mh" checked style="accent-color:#0D9488">병원 회신 대기</label>
-  <label><input type="radio" name="mh" style="accent-color:#0D9488">내부 확인 필요</label>
-  <label><input type="radio" name="mh" style="accent-color:#0D9488">기타</label>
+  ${R.map((r,i)=>`<label class="${i?'':'on'}"><input type="radio" name="mh" value="${r}" ${i?'':'checked'} style="accent-color:var(--primary)">${r}</label>`).join('')}
   <div class="note">SLA 타이머가 멈추고, 24시간 뒤 자동으로 다시 떠오릅니다 (잊힘 방지)</div>
   <button class="go">보류하기</button></div>`;
  w.onclick=e=>{if(e.target===w)w.remove();};
  w.querySelectorAll('label').forEach(l=>l.onclick=()=>{w.querySelectorAll('label').forEach(x=>x.classList.remove('on'));l.classList.add('on');l.querySelector('input').checked=true;});
- w.querySelector('.go').onclick=()=>{const c=S.convs.find(x=>x.id===id);c.slaStart=Date.now()+16*3600000;save();selRev=null;w.remove();toast('보류 — 24시간 뒤 다시 떠오릅니다');render();};
+ w.querySelector('.go').onclick=()=>{
+  if(!load())return;const c=S.convs.find(x=>x.id===id);if(!c){w.remove();return;}
+  if(lockedByOther(c)){w.remove();roToast(c);render();return;}
+  const reason=w.querySelector('input[name=mh]:checked').value;const at=Date.now();touchLock(c);
+  if(c.holdOf!==c.slaStart){c.holdMs=0;c.holdOf=c.slaStart;}   // 콘솔 hold() 와 같음 — 풀 때 holdMs·holdLog 는 콘솔·sync.js 가 채움
+  c.hold={reason,by:ME,at,until:at+24*3600000};c.holdUp=0;
+  c.msgs.push({w:'sys',t:'보류 — '+reason+' · '+ME+' (모바일) · SLA 정지 · '+mdhm(c.hold.until)+' 재부상',ts:at,at});
+  save();selRev=null;w.remove();toast('보류 — '+mdhm(c.hold.until)+'에 다시 떠오릅니다');render();};
  document.body.appendChild(w);
 }
 /* ===== 예약 ===== */
+/* 방문 일시: b.visitAt(ms, 콘솔 fillVisit) 우선 — 한국 시각으로. 대략(주 단위)이면 일정 글 그대로 */
+const BK_ST=['대기','제안됨','병원 확인 중','확정','방문 완료','취소','노쇼'];
+function kst(t){const d=new Date(t+9*3600000);return {m:d.getUTCMonth()+1,d:d.getUTCDate(),w:d.getUTCDay(),hh:d.getUTCHours(),mm:d.getUTCMinutes()};}
+function bWhen(b){if(typeof b.visitAt!=='number'||b.visitApprox)return b.date||'-';const p=kst(b.visitAt);
+ return p.m+'/'+p.d+' ('+'일월화수목금토'[p.w]+')'+(b.visitTime?' '+String(p.hh).padStart(2,'0')+':'+String(p.mm).padStart(2,'0'):'');}
+const NKO={offer:'예약 제안',checking:'확인 중 안내',confirm:'확정 안내',remind:'D-1 리마인드',cancel:'취소 안내',noshow:'노쇼 재접촉',aftercare:'사후 안내',follow:'팔로업'};
 function vBook(){
- const conf=S.bookings.filter(b=>b.st==='확정');
- return `<div class="status">14:02</div><h1>예약</h1><div class="subt">상태 변경·확정은 웹에서 — 모바일은 확인까지</div>
+ const B=S.bookings||[];const conf=B.filter(b=>b.st==='확정').sort((a,b)=>(a.visitAt||9e15)-(b.visitAt||9e15));const f=window._bf||'all';
+ const L=B.filter(b=>f==='all'||b.st===f);
+ return `${stBar()}<h1>예약</h1><div class="subt" style="font-size:13px">상태 변경·확정은 웹 콘솔에서 — 모바일은 확인까지</div>
  ${conf.length?`<div class="hero" style="height:168px"><img src="assets/hero.png"><div class="ov"></div>
-  <span class="chip">오늘 방문 ${conf.length}명</span>
-  <div class="tt">${cust(conf[0].cust).nm} · ${conf[0].hosp}</div>
-  <div class="ss">${conf[0].proc} · ${conf[0].date} · 리마인드 발송 완료</div>
-  <div class="bt"><button class="p" onclick="toast('오늘 일정: ${conf.map(b=>cust(b.cust).nm).join(', ')}')">오늘 일정 보기</button></div></div>`:''}
- ${S.bookings.map(b=>{const u=cust(b.cust);const col={'대기':'var(--faint)','제안됨':'var(--blue)','병원 확인 중':'var(--amber)','확정':'var(--green)','방문 완료':'var(--pdark)'}[b.st];
-  return `<div class="card"><div class="prow">
-   <div><b>${u.nm} · ${b.hosp}</b><span class="s2">${b.proc} · ${b.date}</span>
-    <div style="margin-top:5px;font-size:10px;font-weight:700;color:${col}"><span class="dot" style="background:${col};width:6px;height:6px"></span> ${b.st}${b.over?' · ⏱ 24시간 초과':''}${b.rec?' · 확인 기록 ✓':''}</div></div>
-   ${b.st==='병원 확인 중'?`<button class="pill" style="margin-left:auto;background:var(--blueBg);color:#1E40AF;padding:9px 13px" onclick="toast('확인함 표시 — 확정 처리는 웹에서 (기록 필요)')">확인함</button>`:''}
-  </div></div>`;}).join('')}
+  <span class="chip">확정 ${conf.length}건</span>
+  <div class="tt">${esc(cust(conf[0].cust).nm)} · ${esc(conf[0].hosp)}</div>
+  <div class="ss">${esc(conf[0].proc)} · ${esc(bWhen(conf[0]))} · ${conf[0].remindSent?'리마인드 발송 완료':'리마인드 대기'}</div>
+  <div class="bt"><button class="p" onclick="window._bf='확정';render()">확정만 보기</button></div></div>`:''}
+ <div class="chips">${['all'].concat(BK_ST).filter(k=>k==='all'||B.some(b=>b.st===k)).map(k=>`<span class="${f===k?'on':''}" onclick="window._bf='${k}';render()">${k==='all'?'전체 '+B.length:k+' '+B.filter(b=>b.st===k).length}</span>`).join('')}</div>
+ ${L.length?L.map(b=>{const u=cust(b.cust);const col={'대기':'var(--sub)','제안됨':'var(--blue)','병원 확인 중':'var(--amber)','확정':'var(--green)','방문 완료':'var(--pdark)','노쇼':'var(--danger)','취소':'var(--sub)'}[b.st]||'var(--sub)';
+  const ln=b.lastNotice;const last=(b.log||[]).slice(-1)[0];
+  return `<div class="card" id="bk-${b.id}" ${selBook===b.id?'style="outline:1.5px solid var(--primary)"':''}><div class="prow">
+   <div style="min-width:0"><b>${esc(u.nm)} · ${esc(b.hosp)}</b><span class="s2">${esc(b.proc)} · ${esc(bWhen(b))}</span>
+    <div style="margin-top:5px;font-size:12px;font-weight:700;color:${col}"><span class="dot" style="background:${col};width:6px;height:6px"></span> ${esc(b.st)}${b.over?' · 24시간 초과':''}${b.rec?' · 병원 확인 기록 있음':''}</div>
+    ${b.st==='병원 확인 중'?`<div style="margin-top:4px;font-size:12px;color:var(--sub)">확정은 웹 콘솔 — 병원 확인 기록(방법·내용·담당자·일시) 필요</div>`:''}
+    ${ln?`<div style="margin-top:4px;font-size:12px;color:${ln.failed?'var(--danger)':'var(--sub)'}">${esc(NKO[ln.kind]||'안내')} ${ln.failed?'발송 실패 — 웹 콘솔에서 다시 보내기':ln.review?'번역 확인 필요 (검수함)':'발송됨'} · ${mdhm(ln.at)}</div>`:''}
+    ${last?`<div style="margin-top:2px;font-size:12px;color:var(--sub)">${esc(last.from)} → ${esc(last.to)} · ${esc(last.by)} ${mdhm(last.at)}</div>`:''}</div>
+  </div></div>`;}).join(''):'<div class="card" style="font-size:13px;color:var(--sub)">이 상태의 예약이 없습니다 — 전체를 눌러 보세요</div>'}
  <div class="hbar"></div>`;
 }
 /* ===== 알림 ===== */
 function vNoti(){
- const rq=reviews();
- return `<div class="status">14:02</div><h1>알림</h1><div class="subt">탭하면 해당 건으로 바로 이동 (딥링크)</div>
+ const D=duty();const pm=notiPerm();const dnd=D.quiet&&D.tonight!==ME;
+ return `${stBar()}<h1>알림</h1><div class="subt">탭하면 해당 건으로 바로 이동 (딥링크)</div>
+ <div class="card" style="padding:14px 16px">
+  <div style="display:flex;align-items:center;gap:10px"><b style="font-size:13px">이 기기 알림</b>
+   ${pm==='granted'?'<span class="pill" style="margin-left:auto;background:var(--greenBg);color:var(--green)">켜짐</span>'
+    :pm==='denied'?'<span class="pill" style="margin-left:auto;background:var(--dangerBg);color:#991B1B">차단됨</span>'
+    :pm==='none'?'<span class="pill" style="margin-left:auto;background:var(--line);color:var(--sub)">미지원</span>'
+    :'<button class="pill" style="margin-left:auto;background:var(--primary);color:#fff;padding:9px 14px;font-size:13px" onclick="askPerm()">알림 켜기</button>'}</div>
+  <div style="font-size:13px;color:var(--sub);margin-top:6px;line-height:1.6">${pm==='denied'?'브라우저 사이트 설정에서 알림을 허용하세요':'이 화면이 열려 있을 때 위험·이관 알림 · 꺼져 있을 때의 푸시는 앱 포장 시'}</div>
+  <div style="font-size:13px;margin-top:6px;color:${dnd?'var(--amber)':'var(--sub)'}">${dnd?'방해금지 중 — 오늘 밤 당번 '+esc(D.tonight)+'님만 받음 (08:00 해제)':'오늘 밤 당번 '+esc(D.tonight)+' · 22:00–08:00엔 당번만 받음'}</div></div>
  <div class="card" style="padding:6px 16px">
- ${(S.notis||[]).slice(0,7).map(n=>{const col={red:'var(--danger)',blue:'var(--blue)',green:'var(--green)',amber:'var(--amber)'}[n[0]]||'var(--sub)';
-  const go2=n[3]==='#/review'?"view='rev';selRev=null;render()":n[3]==='#/booking'?"go('book')":"go('home')";
-  return `<div class="nrow" onclick="${go2}"><span class="dot" style="background:${col}"></span>${n[1]}<span class="tm">${n[2]}</span></div>`;}).join('')||'<div class="nrow" style="color:var(--faint)">알림 없음</div>'}
+ ${(S.notis||[]).slice(0,12).map(n=>notiRow(n)).join('')||'<div class="nrow" style="color:var(--sub)">알림 없음 — 새 위험 문의가 오면 여기에 뜹니다</div>'}
  </div>
- <div class="ban"><div class="v" style="font-size:13px">어제 요약 — 자동답변 198 · 검수 5 · 확정 3</div><div class="s">당번이 아니어서 밤 알림은 쉬었어요</div></div>
  <div class="hbar"></div>`;
 }
 /* ===== 프로필 ===== */
 function vMe(){
- return `<div class="status">14:02</div><h1>프로필</h1>
- <div class="card"><div class="prow"><div class="av" style="background:var(--light);color:var(--pdark);width:48px;height:48px">김</div>
-  <div><b style="font-size:15px">김코디</b><span class="s2">상담 코디네이터 · 중국어 담당</span></div></div></div>
- <div class="ban" style="background:linear-gradient(100deg,#CCFBF1,#99F6E4);color:var(--pdark)">
-  <div class="v" style="font-size:13px;color:var(--pdark)">이번 주 야간 당번 — 수요일</div>
-  <div class="s" style="color:#0F766E">당번 날은 방해금지를 무시하고 알림이 와요</div>
+ const r=meRow();const days=['월','화','수','목','금','토','일'].filter((d,i)=>(S.duty||[])[i]===ME);const D=duty();
+ const d=myDev();
+ return `${stBar()}<h1>프로필</h1>
+ <div class="card"><div class="prow"><div class="av" style="background:var(--light);color:var(--pdark);width:48px;height:48px">${esc(ME.slice(0,1))}</div>
+  <div><b style="font-size:15px">${esc(ME)}</b><span class="s2">${esc(r?r[2]:'')} · ${esc(r?r[3]:'')}</span></div>
+  <button class="pill" style="margin-left:auto;background:var(--light);color:var(--pdark);padding:9px 13px;font-size:13px" onclick="view='pick';render()">직원 바꾸기</button></div></div>
+ <div class="ban" style="background:linear-gradient(100deg,var(--light),var(--mint));color:var(--pdark)">
+  <div class="v" style="font-size:13px;color:var(--pdark)">이번 주 야간 당번 — ${days.length?days.join('·')+'요일':'없음'}</div>
+  <div class="s" style="color:var(--pdark)">오늘 밤 ${esc(D.tonight)} · 당번 날은 방해금지를 무시하고 알림이 와요</div>
   <div class="obj"><img src="assets/shield.png"></div></div>
- ${[['알림 · 당번 설정','야간 푸시는 당번만 (S-10)'],['언어권 담당 변경 요청','운영 관리자 승인'],['비밀번호 변경','웹에서'],['이 기기 관리','분실 시 웹에서 로그아웃']].map(x=>`<div class="card" onclick="toast('데모 — 웹 설정에서 관리합니다')" style="padding:13px 16px"><b style="font-size:12.5px">${x[0]}</b><div style="font-size:10px;color:var(--faint);margin-top:2px">${x[1]}</div></div>`).join('')}
- <div class="card" style="text-align:center;color:var(--danger);font-weight:700;font-size:12.5px;padding:13px" onclick="toast('데모 — 로그아웃')">로그아웃</div>
+ <div class="card" style="padding:13px 16px" onclick="go('noti')"><b style="font-size:13px">알림 · 당번 설정</b><div style="font-size:13px;color:var(--sub);margin-top:2px">야간 푸시는 당번만 (S-10) · 당번 바꾸기는 웹 설정</div></div>
+ <div class="card" style="padding:13px 16px"><b style="font-size:13px">이 기기</b><div style="font-size:13px;color:var(--sub);margin-top:2px;line-height:1.6">${esc(d?d.name:devName())} · ${esc(devId())}<br>마지막 접속 ${d?hm(d.last):'-'} · 분실 시 웹 콘솔에서 이 기기 로그아웃</div></div>
+ <div class="card" style="padding:13px 16px"><b style="font-size:13px">생체 인증</b><div style="font-size:13px;color:var(--sub);margin-top:2px">앱 포장 시 지원 — 웹에서는 불가 · 지금은 다시 열면 바로 해당 카드로</div></div>
+ <div class="card" style="text-align:center;color:var(--danger);font-weight:700;font-size:13px;padding:13px" onclick="localStorage.removeItem(MEK);ME='';render()">이 기기에서 직원 해제</div>
  <div class="hbar"></div>`;
 }
 /* ===== 인박스 ===== */
 function vInbox(){
- return `<div class="status">14:02</div>
+ return `${stBar()}
  <div class="hd2"><span class="back" onclick="go('home')">‹</span><h1>상담</h1></div>
  <div class="ban"><div class="v" style="font-size:13px">지금 AI가 응대 중 <b style="font-size:20px">${S.convs.filter(c=>c.st==='ai').length}건</b></div>
-  <div class="s">검수 대기 ${reviews().length} · 오늘 자동답변 ${S.cnt.auto}</div><div class="obj"><img src="assets/chat.png"></div></div>
+  <div class="s">검수 대기 ${reviews().length} · 오늘 AI 답 ${(()=>{const d=new Date();d.setHours(0,0,0,0);return metrics(d.getTime(),Date.now()+1,ME).ai;})()}건</div><div class="obj"><img src="assets/chat.png"></div></div>
  <div class="chips">${[['all','전체'],['ai','AI'],['review','검수'],['human','사람']].map(f=>`<span class="${(window._mf||'all')===f[0]?'on':''}" onclick="window._mf='${f[0]}';render()">${f[1]}</span>`).join('')}</div>
  <div class="card" style="padding:4px 16px">
  ${S.convs.filter(c=>{const f=window._mf||'all';return f==='all'?true:f==='human'?(c.st==='human'||c.st==='done'):c.st===f;})
   .map(c=>{const u=cust(c.cust);const pre=[...c.msgs].reverse().find(m=>m.w==='p'||m.w==='ai'||m.w==='me'||m.w==='photo');
   const si=c.st==='ai'?['AI 응대 중','var(--pdark)']:c.st==='review'?['위험 · 검수함','#991B1B']:c.st==='human'?['사람 처리 중','#1E40AF']:['완료','var(--green)'];
   return `<div class="rowi" onclick="selConv='${c.id}';render()">
-   <div class="av" style="background:${u.avb};color:${u.avc};width:38px;height:38px;font-size:13px">${u.av}</div>
-   <div style="min-width:0"><b>${u.nm} <span class="dot" style="background:${u.chc};width:6px;height:6px"></span></b>
-    <span class="s2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:190px">${esc(pre?(pre.ko||pre.txt||''):'')}</span>
-    <span style="font-size:9.5px;font-weight:700;color:${si[1]}">${si[0]}</span></div>
-   <div class="r" style="color:var(--faint);font-weight:400">${c.last}</div></div>`;}).join('')}
+   <div class="av" style="background:${u.avb};color:${u.avc};width:38px;height:38px;font-size:13px">${esc(u.av)}</div>
+   <div style="min-width:0"><b>${esc(u.nm)} <span class="dot" style="background:${u.chc};width:6px;height:6px"></span></b>
+    <span class="s2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:190px">${esc(pre?(pre.ko||pre.txt||(pre.w==='p'?'번역 대기 · '+(pre.orig||''):'')):'')}</span>
+    <span style="font-size:12px;font-weight:700;color:${si[1]}">${si[0]}</span></div>
+   <div class="r" style="color:var(--faint);font-weight:400">${esc(c.last)}</div></div>`;}).join('')}
  </div>
  <div class="subt" style="padding-top:8px">긴 응대는 웹에서 — 모바일은 확인·짧은 답장까지</div>
  <div class="hbar"></div>`;
 }
+/* 발신 메시지 꼬리 — 시각(m.ts) · 정정됨/정정 메시지 · 발송 실패 · 번역(m.tr) 상태 */
+function msgFail(m){return !!(m.failed&&!m.sentAt)||!!(m.out&&m.out.st==='failed');}
+function msgTail(m){const t=mts(m);const b=[];
+ if(t)b.push(hm(t));
+ if(m.corrected)b.push('정정됨'+(m.corrected.at?' '+hm(m.corrected.at):'')+(m.corrected.by?' · '+m.corrected.by:''));
+ if(m.corrOf!=null)b.push('정정 메시지');
+ if(msgFail(m))b.push('발송 실패 '+(m.out&&m.out.tries||m.failed||1)+'/3 · '+(m.ch||'채널')+' 끊김 — 웹 콘솔에서 재시도');
+ else if(m.sentAt)b.push('재시도 발송 '+hm(m.sentAt));
+ return b.join(' · ');}
+function trLine(m,u){const tr=m.tr||m.zh;
+ return tr?`<div style="border-top:1px solid rgba(255,255,255,.2);margin-top:6px;padding-top:6px;font-size:12px;opacity:.9">${esc(u.lang)} · ${esc(tr)}</div>`:'';}
 function vChat(){
- const c=S.convs.find(x=>x.id===selConv);const u=cust(c.cust);
- return `<div class="status">14:02</div>
- <div class="hd2"><span class="back" onclick="selConv=null;render()">‹</span><h1 style="font-size:17px">${u.nm}</h1>
-  <span style="margin-left:8px;font-size:10px;color:var(--faint)">${u.ch} · ${u.lang}</span></div>
+ const c=S.convs.find(x=>x.id===selConv);if(!c){selConv=null;return vInbox();}const u=cust(c.cust);
+ const lk=lockedByOther(c)?lockOf(c):null;const off=!online||lk;
+ return `${stBar()}
+ <div class="hd2"><span class="back" onclick="selConv=null;render()">‹</span><h1 style="font-size:17px">${esc(u.nm)}</h1>
+  <span style="margin-left:8px;font-size:12px;color:var(--faint)">${esc(u.ch)} · ${esc(u.lang)}</span></div>
+ ${handCards(c.id)}
+ ${lk?`<div class="card" style="padding:12px 14px;font-size:13px;color:#1E40AF;background:var(--blueBg)">${esc(lk.by)} 님이 응대 중 — 읽기 전용${c.handReq&&c.handReq.from===ME?' · 이어받기 요청 대기':`<button ${online&&!c.handReq?'':'disabled'} class="pill" style="display:block;margin-top:8px;background:var(--primary);color:#fff;padding:10px 14px;font-size:13px" onclick="handAsk('${c.id}','${esc(lk.by)}',false)">이어받기 요청</button>`}</div>`:''}
  <div style="padding:12px 20px 4px">
- ${c.msgs.map(m=>{
-  if(m.w==='photo')return `<div class="pbub" style="padding:8px"><div style="width:160px;height:108px;border-radius:10px;background:linear-gradient(135deg,#E8EDEA,#D3DCD7);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:10px;font-weight:700">사진 (데모)</div><div class="k" style="border:none;margin-top:5px;padding:0">${esc(m.ko)}</div></div>`;
+ ${c.msgs.map(m=>{const tl=msgTail(m),fl=msgFail(m),st=m.corrected?'text-decoration:line-through;opacity:.7':'';
+  const card=(bg,head,body,foot)=>`<div class="aibub" style="background:${bg}${fl?';outline:2px solid var(--danger)':''}"><div style="font-size:12px;font-weight:900;margin-bottom:4px">${head}</div><div style="${st}">${body}</div><span class="b2" style="color:#fff">${foot}${tl?' · '+esc(tl):''}</span></div>`;
+  if(m.w==='photo')return `<div class="pbub" style="padding:8px"><div style="width:160px;height:108px;border-radius:10px;background:linear-gradient(135deg,#E8EDEA,#D3DCD7);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px;font-weight:700">사진 (데모)</div><div class="k" style="border:none;margin-top:5px;padding:0">${esc(m.ko)}</div></div>`;
   if(m.w==='typing')return `<div class="aibub" style="padding:8px 14px"><span style="display:inline-flex;gap:4px"><i style="width:6px;height:6px;border-radius:3px;background:#9DBDB8;display:inline-block"></i><i style="width:6px;height:6px;border-radius:3px;background:#9DBDB8;display:inline-block"></i><i style="width:6px;height:6px;border-radius:3px;background:#9DBDB8;display:inline-block"></i></span></div>`;
-  if(m.w==='p')return `<div class="pbub">${esc(m.orig)}<div class="k">${esc(m.ko)}</div></div>`;
-  if(m.w==='ai')return `<div class="aibub"><span class="t">AI 발송</span><div>${esc(m.txt)}</div><span class="b2">근거 · ${m.basis}</span></div>`;
-  if(m.w==='me')return `<div class="aibub" style="background:var(--primary)"><div>${esc(m.txt)}</div><span class="b2" style="color:#BDF0E7">번역 발송됨</span></div>`;
-  if(m.w==='sys')return `<div style="text-align:center;font-size:10px;color:#1E40AF;background:var(--blueBg);border-radius:12px;padding:6px 12px;margin-bottom:10px">${m.t}</div>`;
-  if(m.w==='offer')return `<div class="aibub" style="background:#0B3B36"><div style="font-size:10px;font-weight:900;color:#5EEAD4;margin-bottom:4px">📅 예약 제안 카드</div><div>${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.date)} · 약 ${m.price}만원</div><span class="b2" style="color:#BDF0E7">${m.resp==='accept'?'✓ 환자 수락':m.resp==='other'?'↺ 다른 날짜 요청':'응답 대기'}</span></div>`;
-  if(m.w==='confirm')return `<div class="aibub" style="background:#059669"><div style="font-size:10px;font-weight:900;margin-bottom:4px">✓ 예약 확정 안내 (M-04)</div><div>${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.date)}</div><span class="b2" style="color:#D1FAE5">D-1 리마인드 예약됨</span></div>`;
-  if(m.w==='remind')return `<div class="aibub" style="background:#D97706"><div style="font-size:10px;font-weight:900;margin-bottom:4px">⏰ D-1 리마인드 (M-06)</div><div>${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.dateTxt||'')}</div><span class="b2" style="color:#FEF3C7">자동 발송됨</span></div>`;
-  if(m.w==='noshow')return `<div class="aibub" style="background:#DC2626"><div style="font-size:10px;font-weight:900;margin-bottom:4px">↺ 노쇼 재접촉 (M-11)</div><div>${esc(m.hosp)} · ${esc(m.proc)}</div><span class="b2" style="color:#FECACA">${m.resp==='rebook'?'환자 재예약 원함':m.resp==='later'?'나중에':'응답 대기'}</span></div>`;
-  if(m.w==='aftercare')return `<div class="aibub" style="background:#0B3B36"><div style="font-size:10px;font-weight:900;margin-bottom:4px">🩹 사후 안내 (M-12)</div><div>${esc(m.hosp)} · ${esc(m.proc)}</div><span class="b2" style="color:#BDF0E7">3일 후 팔로업 예약</span></div>`;
-  if(m.w==='follow')return `<div class="aibub" style="background:#7C3AED"><div style="font-size:10px;font-weight:900;margin-bottom:4px">💬 사후 팔로업 (M-10)</div><div>${esc(m.hosp)} · ${esc(m.proc)}</div><span class="b2" style="color:#EDE9FE">${m.resp==='good'?'이상 없음':m.resp==='bad'?'불편 호소 — 검수함':'응답 대기'}</span></div>`;
+  if(m.w==='p')return `<div class="pbub">${esc(m.orig)}<div class="k">${m.ko?esc(m.ko):m.koLow!=null?'번역 신뢰도 낮음('+m.koLow+'%) — 웹에서 확인':'번역 대기'}${mts(m)?' · '+hm(mts(m)):''}</div></div>`;
+  if(m.w==='ai')return `<div class="aibub"${fl?' style="outline:2px solid var(--danger)"':''}><span class="t">AI 발송</span><div style="${st}">${esc(m.txt)}</div>${trLine(m,u)}<span class="b2">근거 · ${esc(m.basis||'-')}${tl?' · '+esc(tl):''}</span></div>`;
+  if(m.w==='me')return `<div class="aibub" style="background:var(--primary)${fl?';outline:2px solid var(--danger)':''}"><div style="${st}">${esc(m.txt)}</div>${trLine(m,u)}<span class="b2" style="color:#fff">${esc(m.by||'직원')} · ${m.tr||m.zh?'환자 언어로 번역 발송':m.trWait?'번역 대기':'번역 미연결 — 한국어로 전달됨'}${tl?' · '+esc(tl):''}</span></div>`;
+  if(m.w==='sys')return `<div style="text-align:center;font-size:12px;color:#1E40AF;background:var(--blueBg);border-radius:12px;padding:6px 12px;margin-bottom:10px">${esc(m.t)}${mts(m)?' · '+hm(mts(m)):''}</div>`;
+  if(m.w==='offer')return card('#0B3B36','예약 제안 카드',`${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.date)} · 약 ${esc(m.price)}만원`,m.resp==='accept'?'환자 수락':m.resp==='other'?'다른 날짜 요청':'응답 대기');
+  if(m.w==='confirm')return card('#059669','예약 확정 안내 (M-04)',`${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.date)}`,'D-1 리마인드 예약됨');
+  if(m.w==='remind')return card('#D97706','D-1 리마인드 (M-06)',`${esc(m.hosp)} · ${esc(m.proc)} · ${esc(m.dateTxt||'')}`,'자동 발송');
+  if(m.w==='noshow')return card('#DC2626','노쇼 재접촉 (M-11)',`${esc(m.hosp)} · ${esc(m.proc)}`,m.resp==='rebook'?'환자 재예약 원함':m.resp==='later'?'나중에':'응답 대기');
+  if(m.w==='aftercare')return card('#0B3B36','사후 안내 (M-12)',`${esc(m.hosp)} · ${esc(m.proc)}`,'24시간 뒤 팔로업 예약');
+  if(m.w==='follow')return card('#7C3AED','사후 팔로업 (M-10)',`${esc(m.hosp)} · ${esc(m.proc)}`,m.resp==='good'?'이상 없음':m.resp==='bad'?'불편 호소 — 검수함':'응답 대기');
   return '';}).join('')}</div>
  <div style="display:flex;gap:8px;padding:4px 20px 14px">
-  <input id="m-in" placeholder="짧은 답장 — 입력하면 AI 발송 멈춤" style="flex:1;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:12px;font-family:inherit" onfocus="mTake('${c.id}')">
-  <button style="background:var(--primary);color:#fff;border-radius:13px;padding:0 17px;font-weight:700" onclick="mSend('${c.id}')">▲</button></div>
+  <input id="m-in" ${off?'disabled':''} placeholder="${!online?'오프라인 — 연결되면 보낼 수 있어요':lk?'읽기 전용 — '+esc(lk.by)+' 님 응대 중':'짧은 답장 — 입력하면 AI 발송 멈춤'}" style="flex:1;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:13px;font-family:inherit" onfocus="mTake('${c.id}')">
+  <button ${off?'disabled':''} style="background:var(--primary);color:#fff;border-radius:13px;padding:0 17px;font-weight:700" onclick="mSend('${c.id}')">▲</button></div>
  <div class="hbar"></div>`;
 }
-function mTake(id){const c=S.convs.find(x=>x.id===id);if(c.st==='ai'){c.st='human';save();toast('AI 발송이 멈췄습니다 — 사람 처리 중');}}
-function mSend(id){const i=document.getElementById('m-in');const t=i.value.trim();if(!t)return;
- const banned=(S.banned||[]).find(b=>t.includes(b));
- if(banned){toast('발송 차단 — 금지 표현 "'+banned+'"','red');return;}
- const c=S.convs.find(x=>x.id===id);c.msgs.push({w:'me',txt:t});c.st='human';save();i.value='';render();}
+function mTake(id){if(!online)return;const c=S.convs.find(x=>x.id===id);if(!c||lockedByOther(c))return;touchLock(c);
+ if(c.st==='ai'){c.st='human';c.by=ME;save();toast('AI 발송이 멈췄습니다 — 사람 처리 중');}else save();}
+function mSend(id){if(!online){toast('오프라인 — 연결되면 보낼 수 있어요','red');return;}
+ const i=document.getElementById('m-in');const t=i.value.trim();if(!t)return;
+ if(!load())return;const c=S.convs.find(x=>x.id===id);if(!c)return;
+ if(lockedByOther(c)){roToast(c);return;}
+ const banned=XBAN.hit(t,S.banned);const u=cust(c.cust);
+ if(banned){S.cnt.blocked=(S.cnt.blocked||0)+1;
+  enterReview(c,'금지 표현 "'+banned+'"',t,'직원 작성 — 금지 표현 차단');
+  c.msgs.push({w:'sys',t:'발송 차단 — 금지 표현 "'+banned+'" · 검수함으로 이동 (모바일 '+ME+')',ts:Date.now(),at:Date.now()});
+  notify('risk','발송 차단 — '+u.nm+' 상담, 금지 표현 "'+banned+'" · 검수 대기','#/review?c='+c.id);
+  save();i.value='';toast('발송 차단 — 금지 표현 "'+banned+'" · 검수함으로 보냈습니다','red');render();return;}
+ touchLock(c);c.st=c.st==='review'?'review':'human';c.by=ME;save();i.value='';
+ outMsg(id,t,{what:'직원 답장',why:'모바일 짧은 답장'},r=>{
+  if(r.review){toast('번역 확인 필요 — 보내지 않았습니다 · 검수함으로','red');render();return;}
+  toast(r.failed?'발송 실패 — '+u.ch+' 끊김 · 웹 콘솔에서 재시도':r.m.tr?'보냄 — 환자 언어로 번역':'보냄 — 번역 미연결, 한국어로 전달됨',r.failed?'red':'');render();});
+}
 /* ===== 주간 성과 ===== */
 function vPerf(){
- return `<div class="status">14:02</div>
+ const W=thisWeek(),M=W.m,P=W.p;const mx=Math.max(1,...M.day);const today=(new Date().getDay()+6)%7;
+ const dlt=M.auto!=null&&P.auto!=null?Math.round(M.auto*100)-Math.round(P.auto*100):null;
+ return `${stBar()}
  <div class="hd2"><span class="back" onclick="go('home')">‹</span><h1>주간 성과</h1>
-  <span style="margin-left:auto;font-size:10px;color:var(--faint)">11/17 – 11/23</span></div>
- <div class="subt">S-29 계산식 동일 · 전체는 웹에서</div>
- <div class="ban"><span class="pg">이번 주</span><div class="v">자동화 <b>82%</b> 달성</div><div class="s">목표 80% · 전주 +2%p</div><div class="obj"><img src="assets/chart.png"></div></div>
+  <span style="margin-left:auto;font-size:12px;color:var(--sub)">${wkLabel(W.f)}</span></div>
+ <div class="subt">콘솔 지표와 같은 계산 · 전체는 웹에서</div>
+ <div class="ban"><span class="pg">이번 주</span><div class="v">자동화 <b>${pct(M.auto)}</b></div>
+  <div class="s">목표 ${GOAL}%${dlt==null?'':' · 전주 '+(dlt>=0?'+':'')+dlt+'%p'} · AI 답 ${M.ai} / 발신 ${M.out}</div><div class="obj"><img src="assets/chart.png"></div></div>
  <div class="card"><div class="stat">
-  <div><b>42건</b><span>내 처리</span></div><div><b>9분</b><span>평균 응답</span></div><div><b>31%</b><span>예약 전환</span></div><div><b>0건</b><span>정정</span></div></div></div>
- <div class="card"><div style="font-size:12.5px;font-weight:700;margin-bottom:14px">일별 처리</div>
-  <div style="display:flex;align-items:flex-end;gap:12px;height:96px">
-  ${[38,46,42,54,58,30,24].map((h,i)=>`<div style="flex:1;text-align:center"><div style="height:${h}px;background:${i===4?'var(--primary)':'#B9E4DD'};border-radius:5px 5px 0 0"></div><span style="font-size:9px;color:var(--sub)">${['월','화','수','목','금','토','일'][i]}</span></div>`).join('')}</div></div>
+  <div><b>${M.mine}건</b><span>내 발신</span></div><div><b>${dur(M.frt)}</b><span>첫 응답</span></div><div><b>${pct(M.conv)}</b><span>예약 전환</span></div><div><b>${M.corr}건</b><span>정정</span></div></div></div>
+ <div class="card"><div class="stat">
+  <div><b>${pct(M.hitl)}</b><span>검수 전환</span></div><div><b>${M.revN}건</b><span>검수 처리</span></div><div><b>${dur(M.revAvg)}</b><span>검수 시간</span></div><div><b>${pct(M.slaOk)}</b><span>SLA 준수</span></div></div></div>
+ <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:14px">일별 발신 <span style="font-weight:400;color:var(--sub)">AI 답 + 직원 답</span></div>
+  <div style="display:flex;align-items:flex-end;gap:12px;height:110px">
+  ${M.day.map((n,i)=>`<div style="flex:1;text-align:center"><span style="font-size:11px;color:var(--sub)">${n||''}</span><div style="height:${n?Math.max(4,Math.round(n/mx*76)):0}px;background:${i===today?'var(--primary)':'#B9E4DD'};border-radius:5px 5px 0 0"></div><span style="font-size:11px;color:var(--sub)">${['월','화','수','목','금','토','일'][i]}</span></div>`).join('')}</div></div>
+ <div class="subt" style="font-size:12px;line-height:1.6">자동화 = AI 답 / 발신 · 첫 응답 = 환자 메시지 → 다음 발신 · 검수 전환 = 검수함을 거친 대화 / 움직인 대화 · 예약 전환 = 예약 있는 대화 / 움직인 대화</div>
  <div class="hbar"></div>`;
 }
-if(load()){
- render();
+/* ===== 시동 — sync.js 가 실린 뒤 (XSYNC 사용) ===== */
+function setOnline(v){online=v;if(view==='rev'&&selRev)clearTimeout(holdT);render();toast(v?'다시 연결됨 — 처리할 수 있어요':'오프라인 — 처리 버튼이 잠깁니다',v?'':'red');}
+window.addEventListener('online',()=>setOnline(true));
+window.addEventListener('offline',()=>setOnline(false));
+/* 다른 탭(콘솔)에서 바뀐 상태 반영 — 입력 중이면 다시 그리지 않음 */
+window.addEventListener('storage',e=>{if(e.key!==LS)return;if(document.querySelector('.sheetw')||document.activeElement&&document.activeElement.id==='m-in')return;load();render();watchNotis();});
+window.addEventListener('hashchange',()=>{if(S&&ME&&location.hash)openHash(location.hash);});
+document.addEventListener('DOMContentLoaded',()=>{
+ if(!load())return;
+ registerDevice();
+ const lastOpen=parseInt(localStorage.getItem(OPENK)||'0',10);
+ localStorage.setItem(OPENK,String(Date.now()));
+ if(!localStorage.getItem(SEENK))localStorage.setItem(SEENK,String(Date.now())); // 첫 실행: 예전 알림은 띄우지 않음
+ if(location.hash&&parseHash(location.hash)&&ME)openHash(location.hash);
+ else{
+  /* 다시 열면 잠금 화면 없이: 지난번 이후 새 위험 알림이 있으면 그 카드로 바로 */
+  const live=n=>{const id=parseHash(n[3]).q.c;return S.convs.find(x=>x.id===id&&x.st==='review'&&!holdOn(x));};
+  const n=ME&&(S.notis||[]).find(n=>n[5]&&n[5]>lastOpen&&(n[0]==='red'||n[4]==='escalate')&&/^#\/review\?c=/.test(n[3]||'')&&live(n));
+  const c=n&&live(n);
+  if(c&&lastOpen){view='rev';selRev=c.id;render();}else render();
+ }
  if(!sessionStorage.getItem('xm_sp')){sessionStorage.setItem('xm_sp','1');
   const sp=document.createElement('div');sp.className='splash';
   sp.innerHTML='<div class="mk">X</div><b>XENER</b><span>상담 운영 플랫폼</span>';
   document.body.appendChild(sp);setTimeout(()=>sp.remove(),1400);}
-}
+ /* 30초마다: 시계·SLA 표시·새 알림 확인 (입력 중엔 건너뜀) */
+ setInterval(()=>{if(!S)return;if(document.querySelector('.sheetw')||(document.activeElement&&document.activeElement.id==='m-in'))return;load();render();watchNotis();},30000);
+ setTimeout(watchNotis,3000);
+});
 </script>
 <script src="sync.js"></script>
 </body>
