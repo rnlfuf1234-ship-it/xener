@@ -1,0 +1,5 @@
+/* XENER 글꼴 — 앱 안에 넣어 둔 파일이라 인터넷이 끊겨도 같은 글꼴로 보입니다.
+   Noto Sans KR / Noto Sans SC (SIL Open Font License 1.1), 굵기 400~900 가변 글꼴을 쓰는 글자만 추려 담음.
+   다시 만들 때: tools/mkfonts.py */
+@font-face{font-family:'Noto Sans KR';src:url('NotoSansKR.woff') format('woff');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Sans SC';src:url('NotoSansSC.woff') format('woff');font-weight:400 900;font-style:normal;font-display:swap}
