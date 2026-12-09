@@ -2,10 +2,10 @@
 
 혁신 소상공인 AI 활용지원(STEP2) · ㈜제너 × 플레이업파트너스
 
-- 입구(대문): https://rnlfuf1234-ship-it.github.io/xener/
-- 운영 콘솔 (B2B): https://rnlfuf1234-ship-it.github.io/xener/b2b/
-- 직원 앱 (B2B 모바일): https://rnlfuf1234-ship-it.github.io/xener/b2b/mobile.html
-- 환자 상담 앱 (B2C): https://rnlfuf1234-ship-it.github.io/xener/b2c/
+- 입구(대문): https://xener.cloud/
+- 운영 콘솔 (B2B): https://xener.cloud/b2b/
+- 직원 앱 (B2B 모바일): https://xener.cloud/b2b/mobile.html
+- 환자 상담 앱 (B2C): https://xener.cloud/b2c/
 
 데모 계정(콘솔): kim / op / ceo @xener.co.kr · 비밀번호 1234
 
